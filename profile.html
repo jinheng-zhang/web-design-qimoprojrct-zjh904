@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>有谱么 · 恒星 — 张敬恒 24001010904</title>
+  <link rel="icon" type="image/svg+xml" href="assets/images/logo.svg">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+<!-- 张敬恒 24001010904 · 二级页面：我的个人页（按截图复刻：恒星/地球 + Pu龄统计 + 作品 Tab） -->
+<div class="zhangjingheng_phone">
+
+  <!-- 状态栏（截图样式：时间 + 灵动岛 + 信号电量） -->
+  <div class="zhangjingheng_statusbar">
+    <span class="zhangjingheng_statusbar_time">9:41</span>
+    <span class="zhangjingheng_dynamic_island">
+      <img src="assets/images/avatar-6.svg" alt="">
+      <i class="zhangjingheng_island_dot"></i>
+    </span>
+    <span class="zhangjingheng_statusbar_icons">
+      <svg class="zj_ic"><use href="#zj-signal"/></svg>
+      <span class="zhangjingheng_statusbar_battery">48</span>
+    </span>
+  </div>
+
+  <!-- 页面头部：返回 + 恒星 + 更多 -->
+  <header class="zhangjingheng_header">
+    <button class="zhangjingheng_header_btn" id="zhangjingheng_btn_back" aria-label="返回">
+      <svg class="zj_ic"><use href="#zj-back"/></svg>
+    </button>
+    <div class="zhangjingheng_header_title">恒星</div>
+    <button class="zhangjingheng_header_btn" id="zhangjingheng_btn_more" aria-label="更多">
+      <svg class="zj_ic"><use href="#zj-more"/></svg>
+    </button>
+  </header>
+
+  <main class="zhangjingheng_page">
+    <div class="zhangjingheng_content">
+
+      <!-- 资料区：头像 + 恒星 / 地球 -->
+      <section class="zhangjingheng_profile_top">
+        <img class="zhangjingheng_profile_avatar" src="assets/images/avatar-6.svg" alt="恒星头像">
+        <div>
+          <b>恒星</b>
+          <small>地球</small>
+        </div>
+      </section>
+
+      <!-- Pu龄统计 -->
+      <section class="zhangjingheng_profile_stats">
+        <div><b>1.5年</b><small>Pu龄</small></div>
+        <div><b>-</b><small>Pu主榜</small></div>
+        <div><b>-</b><small>原创</small></div>
+        <div><b>-</b><small>被收藏</small></div>
+      </section>
+
+      <!-- 作品分类 Tab -->
+      <div class="zhangjingheng_profile_tabs" id="zhangjingheng_profile_tabs">
+        <button class="zj_active" data-ptab="all">全部</button>
+        <button data-ptab="tab">六线谱</button>
+        <button data-ptab="chord">和弦谱</button>
+        <button data-ptab="finger">指弹谱</button>
+        <span class="zj_flex1"></span>
+        <button class="zhangjingheng_profile_tabs_icon" id="zhangjingheng_btn_viewmode" aria-label="切换视图">
+          <svg class="zj_ic"><use href="#zj-list"/></svg>
+        </button>
+      </div>
+
+      <!-- 空态 -->
+      <div class="zhangjingheng_profile_empty">
+        <svg width="130" height="130" viewBox="0 0 130 130" aria-hidden="true">
+          <path d="M64 22c-2-3 1.5-4.5.5-7.5-1-3 2-4 2-7" fill="none" stroke="#b7b0a4" stroke-width="2" stroke-linecap="round"/>
+          <circle cx="66" cy="23" r="3.2" fill="none" stroke="#b7b0a4" stroke-width="2"/>
+          <path d="M38 100c2-28 12-44 22-44s20 16 22 44z" fill="#f6f3ec" stroke="#4a443b" stroke-width="2.5" stroke-linejoin="round"/>
+          <path d="M60 56c-4.5 4.5-7.5 7.5-7.5 12h15c0-4.5-3-7.5-7.5-12z" fill="#d63c2f"/>
+          <circle cx="54" cy="78" r="2.4" fill="#4a443b"/>
+          <circle cx="66" cy="78" r="2.4" fill="#4a443b"/>
+          <path d="M39 80 28 86M81 80l11 6" stroke="#4a443b" stroke-width="2.5" stroke-linecap="round"/>
+          <path d="M54 100v9M66 100v9" stroke="#4a443b" stroke-width="2.5" stroke-linecap="round"/>
+        </svg>
+        <p>哎呀，没有...</p>
+      </div>
+
+    </div>
+  </main>
+
+</div>
+
+<script src="js/common.js"></script>
+<script src="js/profile.js"></script>
+</body>
+</html>

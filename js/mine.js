@@ -69,9 +69,6 @@
    * 其他入口
    * ============================================================ */
   function bindEntries() {
-    yoopu.$('#zhangjingheng_btn_profile').addEventListener('click', function () {
-      yoopu.toast('我的个人页（演示）');
-    });
     yoopu.$('#zhangjingheng_btn_edit').addEventListener('click', function () {
       yoopu.toast('编辑个人信息（演示）');
     });

@@ -91,19 +91,42 @@
   }
 
   /* ============================================================
-   * 乐器分类九宫格（分类 Tab）
+   * 分类 Tab：艺人分类 chips + 艺人卡片列表（按 App 截图复刻）
    * ============================================================ */
-  function renderCategories(categories) {
-    yoopu.$('#zhangjingheng_catgrid').innerHTML = categories.map(function (cat) {
-      return '<a class="zhangjingheng_catgrid_item" href="category.html?type=' + cat.id + '">' +
-        '<i>' + yoopu.icon(cat.icon, 'zj_ic_lg') + '</i>' +
-        '<span>' + yoopu.escapeHTML(cat.name) + '</span>' +
-        '<span>' + yoopu.formatCount(cat.count) + ' 首</span></a>';
+  var artistGroups = [];
+  var allArtists = [];
+  var currentGroup = 'artist';
+
+  function renderArtistChips() {
+    yoopu.$('#zhangjingheng_artchips').innerHTML = artistGroups.map(function (group) {
+      return '<button class="zhangjingheng_artchip' + (group.key === currentGroup ? ' zj_active' : '') +
+        '" data-group="' + group.key + '">' + group.name + '</button>';
     }).join('');
+
+    yoopu.$$('#zhangjingheng_artchips .zhangjingheng_artchip').forEach(function (chip) {
+      chip.addEventListener('click', function () {
+        currentGroup = chip.dataset.group;
+        yoopu.$$('#zhangjingheng_artchips .zhangjingheng_artchip').forEach(function (c) { c.classList.remove('zj_active'); });
+        chip.classList.add('zj_active');
+        renderArtistList();
+      });
+    });
+  }
+
+  function renderArtistList() {
+    var list = allArtists.filter(function (artist) {
+      return (artist.tags || []).indexOf(currentGroup) !== -1;
+    }).sort(function (a, b) { return b.scoreCount - a.scoreCount; });
+
+    yoopu.$('#zhangjingheng_artistlist').innerHTML = list.map(function (artist) {
+      return '<a class="zhangjingheng_artistcard" href="category.html?artist=' + encodeURIComponent(artist.name) + '">' +
+        '<b>' + yoopu.escapeHTML(artist.name) + '</b>' +
+        '<span>' + artist.songCount + '歌曲 · ' + artist.scoreCount + '曲谱</span></a>';
+    }).join('') || '<p class="zj_text_sm" style="padding:30px 16px;text-align:center">该分类下暂无艺人</p>';
   }
 
   /* ============================================================
-   * 数据加载（3 处 fetch 接口）
+   * 数据加载（fetch 接口：songs / artists）
    * ============================================================ */
   function loadAll() {
     yoopu.fetchJSON('data/songs.json').then(function (data) {
@@ -112,12 +135,12 @@
     }).catch(function (err) { console.error('songs 接口失败', err); });
 
     yoopu.fetchJSON('data/artists.json').then(function (data) {
+      allArtists = data.artists;
+      artistGroups = data.groups;
       renderArtists(data.artists);
+      renderArtistChips();
+      renderArtistList();
     }).catch(function (err) { console.error('artists 接口失败', err); });
-
-    yoopu.fetchJSON('data/categories.json').then(function (data) {
-      renderCategories(data.instruments);
-    }).catch(function (err) { console.error('categories 接口失败', err); });
   }
 
   bindTabs();

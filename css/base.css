@@ -86,6 +86,27 @@ ul, ol { list-style: none; }
 }
 .zhangjingheng_statusbar_icons { display: flex; align-items: center; gap: 5px; }
 .zhangjingheng_statusbar_icons .zj_ic { width: 17px; height: 17px; }
+.zhangjingheng_statusbar_time { font-variant-numeric: tabular-nums; min-width: 34px; }
+.zhangjingheng_statusbar_battery { font-size: 12px; font-weight: 600; }
+
+/* 灵动岛（截图样式：黑色胶囊 + 头像 + 绿色圆点） */
+.zhangjingheng_dynamic_island {
+  position: absolute;
+  left: 50%;
+  top: 8px;
+  transform: translateX(-50%);
+  height: 30px;
+  min-width: 104px;
+  border-radius: 18px;
+  background: #000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 0 14px;
+}
+.zhangjingheng_dynamic_island img { width: 20px; height: 20px; border-radius: 50%; display: block; }
+.zhangjingheng_island_dot { width: 11px; height: 11px; border-radius: 50%; background: #34c759; display: block; }
 
 /* ---------- 页面滚动容器 ---------- */
 .zhangjingheng_page { flex: 1; overflow-y: auto; overflow-x: hidden; position: relative; }

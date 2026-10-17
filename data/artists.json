@@ -1,14 +1,25 @@
 {
   "artists": [
-    { "id": 1, "name": "梁静茹", "songCount": 141, "scoreCount": 595, "icon": "zj-me" },
-    { "id": 2, "name": "赵雷", "songCount": 68, "scoreCount": 312, "icon": "zj-guitar" },
-    { "id": 3, "name": "周杰伦", "songCount": 236, "scoreCount": 1284, "icon": "zj-me" },
-    { "id": 4, "name": "Beyond", "songCount": 152, "scoreCount": 706, "icon": "zj-guitar" },
-    { "id": 5, "name": "宋冬野", "songCount": 41, "scoreCount": 138, "icon": "zj-guitar" },
-    { "id": 6, "name": "朴树", "songCount": 57, "scoreCount": 224, "icon": "zj-me" },
-    { "id": 7, "name": "马頔", "songCount": 33, "scoreCount": 96, "icon": "zj-guitar" },
-    { "id": 8, "name": "蔡健雅", "songCount": 118, "scoreCount": 452, "icon": "zj-me" },
-    { "id": 9, "name": "陈奕迅", "songCount": 205, "scoreCount": 918, "icon": "zj-me" },
-    { "id": 10, "name": "卓文萱", "songCount": 62, "scoreCount": 173, "icon": "zj-me" }
+    { "id": 1, "name": "周杰伦", "songCount": 630, "scoreCount": 4185, "icon": "zj-me", "tags": ["artist", "hot", "classic"] },
+    { "id": 2, "name": "陈奕迅", "songCount": 409, "scoreCount": 1848, "icon": "zj-me", "tags": ["artist", "hot"] },
+    { "id": 3, "name": "林俊杰", "songCount": 371, "scoreCount": 1680, "icon": "zj-me", "tags": ["artist", "hot", "classic"] },
+    { "id": 4, "name": "BEYOND", "songCount": 350, "scoreCount": 1482, "icon": "zj-guitar", "tags": ["artist", "hot", "finger"] },
+    { "id": 5, "name": "赵雷", "songCount": 170, "scoreCount": 1462, "icon": "zj-guitar", "tags": ["artist", "hot", "rookie", "finger"] },
+    { "id": 6, "name": "许巍", "songCount": 160, "scoreCount": 1075, "icon": "zj-guitar", "tags": ["artist", "rookie"] },
+    { "id": 7, "name": "五月天", "songCount": 232, "scoreCount": 1020, "icon": "zj-me", "tags": ["artist", "hot"] },
+    { "id": 8, "name": "梁静茹", "songCount": 141, "scoreCount": 595, "icon": "zj-me", "tags": ["artist"] },
+    { "id": 9, "name": "朴树", "songCount": 57, "scoreCount": 224, "icon": "zj-me", "tags": ["artist", "rookie", "finger"] },
+    { "id": 10, "name": "蔡健雅", "songCount": 118, "scoreCount": 452, "icon": "zj-me", "tags": ["artist", "rookie"] },
+    { "id": 11, "name": "宋冬野", "songCount": 41, "scoreCount": 138, "icon": "zj-guitar", "tags": ["artist", "rookie", "finger"] },
+    { "id": 12, "name": "马頔", "songCount": 33, "scoreCount": 96, "icon": "zj-guitar", "tags": ["artist", "rookie", "finger"] },
+    { "id": 13, "name": "卓文萱", "songCount": 62, "scoreCount": 173, "icon": "zj-me", "tags": ["artist", "classic"] }
+  ],
+  "groups": [
+    { "key": "artist", "name": "艺人" },
+    { "key": "hot", "name": "热门" },
+    { "key": "rookie", "name": "新手" },
+    { "key": "finger", "name": "指弹" },
+    { "key": "classic", "name": "古典" },
+    { "key": "guofeng", "name": "古风" }
   ]
 }

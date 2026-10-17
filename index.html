@@ -12,13 +12,16 @@
 <!-- 张敬恒 24001010904 · 网站首页（一级页面）：发现 -->
 <div class="zhangjingheng_phone">
 
-  <!-- 状态栏 -->
+  <!-- 状态栏（截图样式：时间 + 灵动岛 + 信号电量） -->
   <div class="zhangjingheng_statusbar">
-    <span>9:41</span>
+    <span class="zhangjingheng_statusbar_time">9:41</span>
+    <span class="zhangjingheng_dynamic_island">
+      <img src="assets/images/avatar-6.svg" alt="">
+      <i class="zhangjingheng_island_dot"></i>
+    </span>
     <span class="zhangjingheng_statusbar_icons">
       <svg class="zj_ic"><use href="#zj-signal"/></svg>
-      <svg class="zj_ic"><use href="#zj-wifi"/></svg>
-      <svg class="zj_ic"><use href="#zj-battery"/></svg>
+      <span class="zhangjingheng_statusbar_battery">48</span>
     </span>
   </div>
 
@@ -26,7 +29,7 @@
   <nav class="zhangjingheng_topnav">
     <button class="zhangjingheng_topnav_tab zj_active" data-tab="recommend">推荐</button>
     <button class="zhangjingheng_topnav_tab" data-tab="category">分类</button>
-    <a class="zhangjingheng_askbtn" href="community.html">求谱</a>
+    <a class="zhangjingheng_askbtn" href="community.html">＋ 求谱</a>
   </nav>
 
   <!-- 页面滚动区 -->
@@ -45,38 +48,16 @@
         </section>
       </div>
 
-      <!-- 分类 Tab：乐器分类 -->
+      <!-- 分类 Tab：艺人分类 chips + 艺人卡片列表（按截图复刻） -->
       <div id="zhangjingheng_tab_category" style="display:none">
-        <section class="zhangjingheng_section" style="margin-top:14px">
-          <div class="zhangjingheng_section_head">
-            <h2 class="zhangjingheng_section_title">乐器分类</h2>
-            <a class="zhangjingheng_section_more" href="category.html">全部曲谱 <svg class="zj_ic zj_ic_sm"><use href="#zj-chevron"/></svg></a>
-          </div>
-          <div class="zhangjingheng_catgrid" id="zhangjingheng_catgrid"></div>
-        </section>
+        <div class="zhangjingheng_artchips" id="zhangjingheng_artchips"></div>
+        <div class="zhangjingheng_artistlist" id="zhangjingheng_artistlist"></div>
 
-        <section class="zhangjingheng_section">
-          <div class="zhangjingheng_section_head">
-            <h2 class="zhangjingheng_section_title">常用工具</h2>
-          </div>
-          <div class="zhangjingheng_mine_group">
-            <a class="zj_listrow" href="category.html#chords">
-              <span class="zj_listrow_icon"><svg class="zj_ic"><use href="#zj-chord"/></svg></span>
-              <span class="zj_flex1">和弦查询</span>
-              <span class="zj_listrow_arrow"><svg class="zj_ic zj_ic_sm"><use href="#zj-chevron"/></svg></span>
-            </a>
-            <a class="zj_listrow" href="metronome.html">
-              <span class="zj_listrow_icon"><svg class="zj_ic"><use href="#zj-metronome"/></svg></span>
-              <span class="zj_flex1">节拍器</span>
-              <span class="zj_listrow_arrow"><svg class="zj_ic zj_ic_sm"><use href="#zj-chevron"/></svg></span>
-            </a>
-            <a class="zj_listrow" href="ranking.html">
-              <span class="zj_listrow_icon"><svg class="zj_ic"><use href="#zj-trophy"/></svg></span>
-              <span class="zj_flex1">有谱排行榜</span>
-              <span class="zj_listrow_arrow"><svg class="zj_ic zj_ic_sm"><use href="#zj-chevron"/></svg></span>
-            </a>
-          </div>
-        </section>
+        <a class="zj_listrow" href="category.html" style="margin:14px;border-radius:14px;box-shadow:var(--zj-shadow)">
+          <span class="zhangjingheng_minerow_icon zj_orange"><svg class="zj_ic"><use href="#zj-guitar"/></svg></span>
+          <span class="zj_flex1" style="font-size:15px">全部乐器与曲谱分类</span>
+          <span class="zhangjingheng_minerow_arrow"><svg class="zj_ic"><use href="#zj-chevron"/></svg></span>
+        </a>
       </div>
 
     </div>

@@ -109,6 +109,34 @@
 .zhangjingheng_artistitem b { font-size: 13px; display: block; }
 .zhangjingheng_artistitem span { font-size: 10px; color: var(--zj-ink-3); }
 
+/* 分类 Tab：艺人分类 chips */
+.zhangjingheng_artchips { display: flex; gap: 9px; overflow-x: auto; padding: 14px 14px 4px; scrollbar-width: none; }
+.zhangjingheng_artchips::-webkit-scrollbar { display: none; }
+.zhangjingheng_artchip {
+  flex: none;
+  height: 30px;
+  padding: 0 15px;
+  border-radius: 15px;
+  background: #f1ede4;
+  font-size: 13px;
+  color: var(--zj-ink-2);
+  display: inline-flex;
+  align-items: center;
+}
+.zhangjingheng_artchip.zj_active { background: var(--zj-red); color: #fff; font-weight: 600; }
+
+/* 分类 Tab：艺人卡片列表 */
+.zhangjingheng_artistlist { padding: 12px 14px 0; display: flex; flex-direction: column; gap: 12px; }
+.zhangjingheng_artistcard {
+  background: var(--zj-card);
+  border-radius: 14px;
+  box-shadow: var(--zj-shadow);
+  padding: 17px 18px 15px;
+  display: block;
+}
+.zhangjingheng_artistcard b { font-size: 18px; font-weight: 800; display: block; }
+.zhangjingheng_artistcard span { font-size: 12px; color: var(--zj-ink-3); display: block; margin-top: 5px; }
+
 /* ============================================================
  * 收藏页（Tab 页）：练琴统计 + 曲谱/谱单/最近浏览
  * ============================================================ */
@@ -125,7 +153,7 @@
 .zhangjingheng_ring_text { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
 .zhangjingheng_ring_text small { font-size: 11px; color: var(--zj-ink-2); }
 .zhangjingheng_ring_text b { font-size: 22px; font-weight: 800; }
-.zhangjingheng_month { margin-left: auto; text-align: right; }
+.zhangjingheng_month { margin-left: auto; text-align: right; display: block; }
 .zhangjingheng_month small { font-size: 13px; color: var(--zj-ink-2); }
 .zhangjingheng_month_row { display: flex; align-items: center; gap: 4px; justify-content: flex-end; }
 .zhangjingheng_month_row b { font-size: 26px; font-weight: 800; }
@@ -169,6 +197,60 @@
 
 /* 下拉刷新提示 */
 .zhangjingheng_refresh_tip { text-align: center; font-size: 11px; color: var(--zj-ink-3); padding: 18px 0 26px; letter-spacing: 1px; }
+
+/* ============================================================
+ * 练琴记录页（二级页面）：月份切换 + 统计 + 打卡日历 + 练习排名
+ * ============================================================ */
+.zhangjingheng_practice_monthbar { display: flex; align-items: center; padding: 16px 16px 12px; }
+.zhangjingheng_practice_month { font-size: 17px; font-weight: 700; }
+.zhangjingheng_practice_nav {
+  height: 28px;
+  padding: 0 12px;
+  border-radius: 14px;
+  border: 1px solid var(--zj-line);
+  background: var(--zj-card);
+  font-size: 12px;
+  color: var(--zj-ink-2);
+  margin-left: 8px;
+}
+.zhangjingheng_practice_stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  background: var(--zj-card);
+  border-radius: 14px;
+  box-shadow: var(--zj-shadow);
+  margin: 0 14px;
+  padding: 16px 6px 14px;
+}
+.zhangjingheng_pstat { text-align: center; }
+.zhangjingheng_pstat small { font-size: 11px; color: var(--zj-ink-3); display: block; }
+.zhangjingheng_pstat small .zj_ic { width: 10px; height: 10px; display: inline; vertical-align: -1px; }
+.zhangjingheng_pstat b { font-size: 22px; font-weight: 800; display: block; margin: 4px 0 1px; }
+.zhangjingheng_pstat b.zj_red { color: var(--zj-red); }
+.zhangjingheng_pstat i { font-size: 10px; color: var(--zj-ink-3); font-style: normal; display: block; }
+
+/* 打卡日历 */
+.zhangjingheng_practice_cal {
+  background: var(--zj-card);
+  border-radius: 14px;
+  box-shadow: var(--zj-shadow);
+  margin: 14px;
+  padding: 14px 8px 12px;
+}
+.zhangjingheng_pcal_head { display: grid; grid-template-columns: repeat(7, 1fr); text-align: center; font-size: 12px; color: var(--zj-ink-3); padding-bottom: 8px; }
+.zhangjingheng_pcal_grid { display: grid; grid-template-columns: repeat(7, 1fr); row-gap: 6px; }
+.zhangjingheng_pcal_day { height: 36px; display: flex; align-items: center; justify-content: center; font-size: 14px; }
+.zhangjingheng_pcal_day > span { width: 30px; height: 30px; border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+.zhangjingheng_pcal_day.zj_done > span { border: 1.5px solid var(--zj-red); color: var(--zj-red); font-weight: 700; }
+.zhangjingheng_pcal_day.zj_today > span { border: 1.5px dashed var(--zj-red); color: var(--zj-red); font-weight: 700; }
+
+/* 练习排名 */
+.zhangjingheng_prow { display: flex; align-items: center; padding: 14px 16px; }
+.zhangjingheng_prow + .zhangjingheng_prow { border-top: 1px solid var(--zj-line); }
+.zhangjingheng_prow b { font-size: 15px; font-weight: 600; display: block; }
+.zhangjingheng_prow small { font-size: 12px; color: var(--zj-ink-3); display: block; margin-top: 1px; }
+.zhangjingheng_prow_min { margin-left: auto; text-align: right; font-size: 14px; font-weight: 700; flex: none; }
+.zhangjingheng_prow_min small { font-size: 11px; color: var(--zj-ink-3); font-weight: 400; margin-top: 2px; }
 
 /* ============================================================
  * 搜索页（三级页面）：搜索历史 + 热门搜索
@@ -224,8 +306,8 @@
   padding: 18px 18px;
 }
 .zhangjingheng_beanhead_num { font-size: 38px; font-weight: 800; line-height: 1; }
-.zhangjingheng_beanhead_label { font-size: 12px; color: var(--zj-ink-2); margin-left: 6px; }
-.zhangjingheng_beanhead_label .zj_ic { width: 12px; height: 12px; display: inline; vertical-align: -1px; }
+.zhangjingheng_beanhead_label { font-size: 15px; color: var(--zj-ink-2); margin-left: 10px; font-weight: 600; display: inline-flex; align-items: center; gap: 2px; }
+.zhangjingheng_beanhead_label .zj_ic { width: 14px; height: 14px; color: var(--zj-ink-3); }
 .zhangjingheng_recharge {
   margin-left: auto;
   height: 30px;
@@ -271,7 +353,7 @@
 .zhangjingheng_good_body h5 { font-size: 14px; font-weight: 700; }
 .zhangjingheng_good_body p { font-size: 11px; color: var(--zj-ink-3); margin: 2px 0 9px; }
 .zhangjingheng_good_buy { display: flex; align-items: center; }
-.zhangjingheng_good_price { font-size: 15px; font-weight: 800; color: #e8930c; }
+.zhangjingheng_good_price { font-size: 15px; font-weight: 800; color: var(--zj-ink); }
 .zhangjingheng_good_price small { font-size: 10px; font-weight: 400; color: var(--zj-ink-3); margin-left: 2px; }
 .zhangjingheng_good_btn {
   margin-left: auto;
@@ -343,6 +425,43 @@
 .zhangjingheng_minerow_arrow .zj_ic { width: 16px; height: 16px; }
 .zhangjingheng_minerow_dot { width: 7px; height: 7px; border-radius: 50%; background: var(--zj-red); flex: none; }
 .zhangjingheng_mine_footer { text-align: center; font-size: 11px; color: var(--zj-ink-3); padding: 4px 0 18px; }
+
+/* ============================================================
+ * 我的个人页（二级页面）：恒星资料 + Pu龄统计 + 作品 Tab
+ * ============================================================ */
+.zhangjingheng_profile_top { display: flex; align-items: center; gap: 16px; padding: 22px 18px 18px; }
+.zhangjingheng_profile_avatar { width: 64px; height: 64px; border-radius: 50%; object-fit: cover; flex: none; }
+.zhangjingheng_profile_top b { font-size: 20px; font-weight: 800; display: block; }
+.zhangjingheng_profile_top small { font-size: 13px; color: var(--zj-ink-3); display: block; margin-top: 3px; }
+
+.zhangjingheng_profile_stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  background: var(--zj-card);
+  border-radius: 14px;
+  box-shadow: var(--zj-shadow);
+  margin: 0 14px;
+  padding: 15px 6px;
+}
+.zhangjingheng_profile_stats > div { text-align: center; }
+.zhangjingheng_profile_stats b { font-size: 17px; font-weight: 800; display: block; }
+.zhangjingheng_profile_stats small { font-size: 11px; color: var(--zj-ink-3); display: block; margin-top: 2px; }
+
+.zhangjingheng_profile_tabs { display: flex; align-items: center; gap: 8px; padding: 18px 14px 8px; }
+.zhangjingheng_profile_tabs button[data-ptab] {
+  font-size: 14px;
+  color: var(--zj-ink-2);
+  height: 30px;
+  padding: 0 14px;
+  border-radius: 15px;
+  background: #f1ede4;
+}
+.zhangjingheng_profile_tabs button[data-ptab].zj_active { background: var(--zj-red); color: #fff; font-weight: 600; }
+.zhangjingheng_profile_tabs_icon { color: var(--zj-ink-3); padding: 6px; flex: none; }
+
+.zhangjingheng_profile_empty { text-align: center; padding: 70px 0 40px; color: var(--zj-ink-3); }
+.zhangjingheng_profile_empty svg { margin: 0 auto 16px; display: block; }
+.zhangjingheng_profile_empty p { font-size: 14px; }
 
 /* ========== 分段选项卡（排行榜等） ========== */
 .zhangjingheng_tabs {

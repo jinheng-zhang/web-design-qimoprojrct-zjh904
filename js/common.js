@@ -77,7 +77,9 @@
     'zj-pluscircle': '<circle cx="12" cy="12" r="8.5"/><path d="M12 8.2v7.6M8.2 12h7.6"/>',
     'zj-list': '<path d="M8.5 6h12M8.5 12h12M8.5 18h12"/><circle cx="4.4" cy="6" r="1.2" fill="currentColor" stroke="none"/><circle cx="4.4" cy="12" r="1.2" fill="currentColor" stroke="none"/><circle cx="4.4" cy="18" r="1.2" fill="currentColor" stroke="none"/>',
     'zj-moon': '<path d="M20.2 13.6A8.6 8.6 0 0 1 10.4 3.8 8.6 8.6 0 1 0 20.2 13.6z"/>',
-    'zj-vip': '<path d="M4 17.5 5.5 8l5 4L12 6.5l1.5 5.5 5-4L20 17.5z"/><path d="M6.5 20.5h11"/>'
+    'zj-vip': '<path d="M4 17.5 5.5 8l5 4L12 6.5l1.5 5.5 5-4L20 17.5z"/><path d="M6.5 20.5h11"/>',
+    'zj-redpack': '<rect x="4" y="3.5" width="16" height="17" rx="2.5"/><circle cx="12" cy="9.5" r="3.4"/><path d="M12 12.9c1.6 1.2 3 1.5 4.6 1.3"/><path d="M8.4 15.8c1.1.7 2.3 1 3.6 1s2.5-.3 3.6-1"/>',
+    'zj-doc': '<path d="M6 3.5h8L19 8.5V20a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4.5a1 1 0 0 1 1-1z"/><path d="M13.5 3.5V9H19"/><path d="M8.8 12.5h6.4M8.8 16h4.2"/>'
   };
 
   /* 注入 SVG 图标库到文档 */
@@ -273,10 +275,27 @@
   }
 
   /* ============================================================
+   * 状态栏：显示真实当前时间（与截图灵动岛样式配套）
+   * ============================================================ */
+  function initStatusbarClock() {
+    var el = document.querySelector('.zhangjingheng_statusbar_time');
+    if (!el) { return; }
+    function paint() {
+      var d = new Date();
+      var h = d.getHours();
+      var m = d.getMinutes() < 10 ? '0' + d.getMinutes() : d.getMinutes();
+      el.textContent = h + ':' + m;
+    }
+    paint();
+    setInterval(paint, 20000);
+  }
+
+  /* ============================================================
    * 启动
    * ============================================================ */
   injectIconSprite();
   initTabbar();
+  initStatusbarClock();
 
   /* 暴露公共 API 给各页面脚本使用 */
   window.yoopu = {

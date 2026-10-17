@@ -9,42 +9,41 @@
   <link rel="stylesheet" href="css/pages.css">
 </head>
 <body>
-<!-- 张敬恒 24001010904 · 个人页面：谱豆（Tab 页） -->
+<!-- 张敬恒 24001010904 · 个人页面：谱豆（Tab 页，按截图复刻：0 谱豆 + 赚取/使用） -->
 <div class="zhangjingheng_phone">
 
-  <!-- 状态栏 -->
+  <!-- 状态栏（截图样式：时间 + 灵动岛 + 信号电量） -->
   <div class="zhangjingheng_statusbar">
-    <span>9:41</span>
+    <span class="zhangjingheng_statusbar_time">9:41</span>
+    <span class="zhangjingheng_dynamic_island">
+      <img src="assets/images/avatar-6.svg" alt="">
+      <i class="zhangjingheng_island_dot"></i>
+    </span>
     <span class="zhangjingheng_statusbar_icons">
       <svg class="zj_ic"><use href="#zj-signal"/></svg>
-      <svg class="zj_ic"><use href="#zj-wifi"/></svg>
-      <svg class="zj_ic"><use href="#zj-battery"/></svg>
+      <span class="zhangjingheng_statusbar_battery">48</span>
     </span>
   </div>
 
   <main class="zhangjingheng_page">
     <div class="zhangjingheng_content">
 
-      <!-- 谱豆余额 -->
+      <!-- 谱豆余额：0 谱豆 > + 充值 -->
       <section class="zhangjingheng_beanhead">
         <span class="zhangjingheng_beanhead_num" id="zhangjingheng_bean_num">0</span>
-        <span class="zhangjingheng_beanhead_label">
-          <svg class="zj_ic"><use href="#zj-bean"/></svg> 我的谱豆
-        </span>
+        <a class="zhangjingheng_beanhead_label" href="javascript:void(0)" id="zhangjingheng_bean_detail">
+          谱豆 <svg class="zj_ic zj_ic_sm"><use href="#zj-chevron"/></svg>
+        </a>
         <button class="zhangjingheng_recharge" id="zhangjingheng_btn_recharge">充值</button>
       </section>
 
-      <!-- 赚谱豆任务 -->
-      <h3 class="zhangjingheng_ptitle">赚谱豆任务</h3>
+      <!-- 赚取谱豆 -->
+      <h3 class="zhangjingheng_ptitle">赚取谱豆</h3>
       <div class="zhangjingheng_taskrows" id="zhangjingheng_task_list"></div>
 
-      <!-- 兑换商城 -->
-      <h3 class="zhangjingheng_ptitle">谱豆兑换</h3>
+      <!-- 使用谱豆 -->
+      <h3 class="zhangjingheng_ptitle">使用谱豆</h3>
       <div class="zhangjingheng_goods" id="zhangjingheng_goods_list"></div>
-
-      <!-- 谱豆明细 -->
-      <h3 class="zhangjingheng_ptitle">谱豆明细</h3>
-      <div class="zhangjingheng_taskrows" id="zhangjingheng_bean_log"></div>
 
     </div>
   </main>

@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>有谱么 · 练琴记录 — 张敬恒 24001010904</title>
+  <link rel="icon" type="image/svg+xml" href="assets/images/logo.svg">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+<!-- 张敬恒 24001010904 · 二级页面：练琴记录（收藏页「本月练琴」箭头跳入，按截图复刻） -->
+<div class="zhangjingheng_phone">
+
+  <!-- 状态栏（截图样式：时间 + 灵动岛 + 信号电量） -->
+  <div class="zhangjingheng_statusbar">
+    <span class="zhangjingheng_statusbar_time">9:41</span>
+    <span class="zhangjingheng_dynamic_island">
+      <img src="assets/images/avatar-6.svg" alt="">
+      <i class="zhangjingheng_island_dot"></i>
+    </span>
+    <span class="zhangjingheng_statusbar_icons">
+      <svg class="zj_ic"><use href="#zj-signal"/></svg>
+      <span class="zhangjingheng_statusbar_battery">48</span>
+    </span>
+  </div>
+
+  <!-- 页面头部：返回 + 练琴记录 -->
+  <header class="zhangjingheng_header">
+    <button class="zhangjingheng_header_btn" id="zhangjingheng_btn_back" aria-label="返回">
+      <svg class="zj_ic"><use href="#zj-back"/></svg>
+    </button>
+    <div class="zhangjingheng_header_title">练琴记录</div>
+    <span class="zhangjingheng_header_btn"></span>
+  </header>
+
+  <main class="zhangjingheng_page">
+    <div class="zhangjingheng_content">
+
+      <!-- 月份切换 -->
+      <div class="zhangjingheng_practice_monthbar">
+        <span class="zhangjingheng_practice_month" id="zhangjingheng_p_month">2026年10月</span>
+        <span class="zj_flex1"></span>
+        <button class="zhangjingheng_practice_nav" id="zhangjingheng_p_prev">上个月</button>
+        <button class="zhangjingheng_practice_nav" id="zhangjingheng_p_next">下个月</button>
+      </div>
+
+      <!-- 当日统计 -->
+      <section class="zhangjingheng_practice_stats">
+        <div class="zhangjingheng_pstat">
+          <small>当日练琴</small>
+          <b class="zj_red" id="zhangjingheng_p_today">0</b>
+          <i>分钟</i>
+        </div>
+        <div class="zhangjingheng_pstat">
+          <small>每日目标 <svg class="zj_ic zj_ic_xs"><use href="#zj-chevron"/></svg></small>
+          <b id="zhangjingheng_p_goal">10</b>
+          <i>分钟</i>
+        </div>
+        <div class="zhangjingheng_pstat">
+          <small>当月累计</small>
+          <b id="zhangjingheng_p_total">52</b>
+          <i>分钟</i>
+        </div>
+        <div class="zhangjingheng_pstat">
+          <small>练琴榜</small>
+          <b id="zhangjingheng_p_rank">-</b>
+          <i>&nbsp;</i>
+        </div>
+      </section>
+
+      <!-- 打卡日历 -->
+      <section class="zhangjingheng_practice_cal">
+        <div class="zhangjingheng_pcal_head">
+          <span>日</span><span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span>
+        </div>
+        <div class="zhangjingheng_pcal_grid" id="zhangjingheng_p_cal"></div>
+      </section>
+
+      <!-- 练习排名 -->
+      <h3 class="zhangjingheng_ptitle">练习排名</h3>
+      <div class="zhangjingheng_taskrows" id="zhangjingheng_p_ranking"></div>
+
+    </div>
+  </main>
+
+</div>
+
+<script src="js/common.js"></script>
+<script src="js/practice.js"></script>
+</body>
+</html>
