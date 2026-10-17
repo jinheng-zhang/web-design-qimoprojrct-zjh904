@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>有谱么 · 排行榜 — 张敬恒 24001010904</title>
+  <link rel="icon" type="image/svg+xml" href="assets/images/logo.svg">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+<!-- 张敬恒 24001010904 · 栏目首页（二级页面）：排行榜 -->
+<div class="zhangjingheng_phone">
+
+  <!-- 状态栏 -->
+  <div class="zhangjingheng_statusbar">
+    <span>9:41</span>
+    <span class="zhangjingheng_statusbar_icons">
+      <svg class="zj_ic"><use href="#zj-signal"/></svg>
+      <svg class="zj_ic"><use href="#zj-wifi"/></svg>
+      <svg class="zj_ic"><use href="#zj-battery"/></svg>
+    </span>
+  </div>
+
+  <!-- 页面头部 -->
+  <header class="zhangjingheng_header">
+    <button class="zhangjingheng_header_btn" id="zhangjingheng_btn_back" aria-label="返回">
+      <svg class="zj_ic"><use href="#zj-back"/></svg>
+    </button>
+    <div class="zhangjingheng_header_title">排行榜</div>
+    <button class="zhangjingheng_header_btn" id="zhangjingheng_btn_rule" aria-label="榜单规则">
+      <svg class="zj_ic"><use href="#zj-more"/></svg>
+    </button>
+  </header>
+
+  <main class="zhangjingheng_page">
+    <div class="zhangjingheng_content">
+
+      <!-- 榜单切换 -->
+      <div class="zhangjingheng_tabs" id="zhangjingheng_rank_tabs">
+        <button class="zj_chip zj_active" data-tab="hot">热门曲谱</button>
+        <button class="zj_chip" data-tab="practice">练琴榜</button>
+        <button class="zj_chip" data-tab="collect">收藏榜</button>
+      </div>
+
+      <!-- 榜单列表 -->
+      <div class="zhangjingheng_section" style="margin-top:8px">
+        <div id="zhangjingheng_rank_list"></div>
+      </div>
+
+    </div>
+  </main>
+
+  <div class="zhangjingheng_homebar" style="margin:8px auto 10px"></div>
+</div>
+
+<script src="js/common.js"></script>
+<script src="js/ranking.js"></script>
+</body>
+</html>

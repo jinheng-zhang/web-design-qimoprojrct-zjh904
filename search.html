@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>有谱么 · 搜索 — 张敬恒 24001010904</title>
+  <link rel="icon" type="image/svg+xml" href="assets/images/logo.svg">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+<!-- 张敬恒 24001010904 · 内容页面（三级页面）：搜索 -->
+<div class="zhangjingheng_phone">
+
+  <!-- 状态栏 -->
+  <div class="zhangjingheng_statusbar">
+    <span>9:41</span>
+    <span class="zhangjingheng_statusbar_icons">
+      <svg class="zj_ic"><use href="#zj-signal"/></svg>
+      <svg class="zj_ic"><use href="#zj-wifi"/></svg>
+      <svg class="zj_ic"><use href="#zj-battery"/></svg>
+    </span>
+  </div>
+
+  <!-- 搜索头部 -->
+  <header class="zhangjingheng_header" style="gap:4px">
+    <button class="zhangjingheng_header_btn" id="zhangjingheng_btn_back" aria-label="返回">
+      <svg class="zj_ic"><use href="#zj-back"/></svg>
+    </button>
+    <label class="zhangjingheng_searchbar">
+      <svg class="zj_ic zj_ic_sm"><use href="#zj-search"/></svg>
+      <input id="zhangjingheng_search_input" type="search" placeholder="搜歌曲 / 歌手 / 谱友" autocomplete="off">
+    </label>
+    <button class="zhangjingheng_search_cancel" id="zhangjingheng_search_cancel">取消</button>
+  </header>
+
+  <main class="zhangjingheng_page">
+    <div class="zhangjingheng_content">
+
+      <!-- 搜索发现（默认态） -->
+      <div id="zhangjingheng_search_discover">
+        <section class="zhangjingheng_section" id="zhangjingheng_hot_sec">
+          <div class="zhangjingheng_section_head">
+            <h2 class="zhangjingheng_section_title">热门搜索</h2>
+          </div>
+          <div class="zj_row" style="flex-wrap:wrap;gap:8px" id="zhangjingheng_hot_list"></div>
+        </section>
+
+        <section class="zhangjingheng_section" id="zhangjingheng_history_sec" style="display:none">
+          <div class="zhangjingheng_history_head">
+            <h2 class="zhangjingheng_section_title">搜索历史</h2>
+            <button class="zj_text_sm" id="zhangjingheng_history_clear">清空</button>
+          </div>
+          <div class="zj_row" style="flex-wrap:wrap;gap:8px" id="zhangjingheng_history_list"></div>
+        </section>
+      </div>
+
+      <!-- 搜索结果 -->
+      <div class="zhangjingheng_section" id="zhangjingheng_result_sec" style="display:none">
+        <div class="zhangjingheng_section_head">
+          <h2 class="zhangjingheng_section_title">搜索结果</h2>
+          <span class="zj_text_sm" id="zhangjingheng_result_count"></span>
+        </div>
+        <div class="zhangjingheng_search_result" id="zhangjingheng_result_list"></div>
+      </div>
+
+    </div>
+  </main>
+
+  <div class="zhangjingheng_homebar" style="margin:8px auto 10px"></div>
+</div>
+
+<script src="js/common.js"></script>
+<script src="js/search.js"></script>
+</body>
+</html>

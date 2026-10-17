@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>有谱么 · 动态详情 — 张敬恒 24001010904</title>
+  <link rel="icon" type="image/svg+xml" href="assets/images/logo.svg">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+<!-- 张敬恒 24001010904 · 内容页面（三级页面）：社区动态详情 -->
+<div class="zhangjingheng_phone">
+
+  <!-- 状态栏 -->
+  <div class="zhangjingheng_statusbar">
+    <span>9:41</span>
+    <span class="zhangjingheng_statusbar_icons">
+      <svg class="zj_ic"><use href="#zj-signal"/></svg>
+      <svg class="zj_ic"><use href="#zj-wifi"/></svg>
+      <svg class="zj_ic"><use href="#zj-battery"/></svg>
+    </span>
+  </div>
+
+  <!-- 页面头部 -->
+  <header class="zhangjingheng_header">
+    <button class="zhangjingheng_header_btn" id="zhangjingheng_btn_back" aria-label="返回">
+      <svg class="zj_ic"><use href="#zj-back"/></svg>
+    </button>
+    <div class="zhangjingheng_header_title">动态详情</div>
+    <button class="zhangjingheng_header_btn" id="zhangjingheng_btn_follow" aria-label="关注">
+      <svg class="zj_ic"><use href="#zj-pluscircle"/></svg>
+    </button>
+  </header>
+
+  <main class="zhangjingheng_page">
+    <div class="zhangjingheng_content">
+
+      <!-- 动态正文 -->
+      <section class="zhangjingheng_section" id="zhangjingheng_post_detail"></section>
+
+      <!-- 评论列表 -->
+      <section class="zhangjingheng_section">
+        <div class="zhangjingheng_section_head">
+          <h2 class="zhangjingheng_section_title">评论 <span id="zhangjingheng_comment_count"></span></h2>
+        </div>
+        <div class="zj_card" id="zhangjingheng_comment_list"></div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- 底部评论输入栏 -->
+  <div class="zhangjingheng_cmtbar">
+    <input id="zhangjingheng_comment_input" type="text" placeholder="说点什么吧…" maxlength="60">
+    <button class="zj_btn" id="zhangjingheng_comment_send" style="height:36px;padding:0 16px">发送</button>
+  </div>
+
+  <div class="zhangjingheng_homebar" style="margin:6px auto 8px"></div>
+</div>
+
+<script src="js/common.js"></script>
+<script src="js/post.js"></script>
+</body>
+</html>

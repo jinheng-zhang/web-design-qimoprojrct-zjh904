@@ -1,0 +1,103 @@
+/* ============================================================
+ * 有谱么 APP 一比一复刻 · 搜索页脚本
+ * 姓名：张敬恒  学号：24001010904  课程：高级网页设计 I
+ * 数据接口：data/songs.json（曲名/歌手实时模糊检索）
+ * 功能：热门搜索、搜索历史（本地存储）、输入防抖实时结果
+ * ============================================================ */
+(function () {
+  'use strict';
+  var yoopu = window.yoopu;
+
+  var allSongs = [];
+  var hotSearch = [];
+  var debounceTimer = null;
+
+  /* 历史记录读写 */
+  function getHistory() { return yoopu.store.get('searchHistory', []); }
+
+  function saveHistory(keyword) {
+    if (!keyword) { return; }
+    var history = getHistory().filter(function (k) { return k !== keyword; });
+    history.unshift(keyword);
+    yoopu.store.set('searchHistory', history.slice(0, 10));
+    renderHistory();
+  }
+
+  function renderHistory() {
+    var history = getHistory();
+    yoopu.$('#zhangjingheng_history_sec').style.display = history.length ? '' : 'none';
+    yoopu.$('#zhangjingheng_history_list').innerHTML = history.map(function (k) {
+      return '<button class="zj_chip" data-keyword="' + yoopu.escapeHTML(k) + '">' + yoopu.escapeHTML(k) + '</button>';
+    }).join('');
+    bindKeywordChips(yoopu.$$('#zhangjingheng_history_list .zj_chip'));
+  }
+
+  function renderHot() {
+    yoopu.$('#zhangjingheng_hot_list').innerHTML = hotSearch.map(function (k) {
+      return '<button class="zj_chip" data-keyword="' + yoopu.escapeHTML(k) + '">' + yoopu.escapeHTML(k) + '</button>';
+    }).join('');
+    bindKeywordChips(yoopu.$$('#zhangjingheng_hot_list .zj_chip'));
+  }
+
+  function bindKeywordChips(chips) {
+    chips.forEach(function (chip) {
+      chip.addEventListener('click', function () {
+        yoopu.$('#zhangjingheng_search_input').value = chip.dataset.keyword;
+        doSearch(chip.dataset.keyword);
+      });
+    });
+  }
+
+  /* 实时搜索（防抖 200ms） */
+  function doSearch(keyword) {
+    keyword = keyword.trim();
+    if (!keyword) {
+      yoopu.$('#zhangjingheng_search_discover').style.display = '';
+      yoopu.$('#zhangjingheng_result_sec').style.display = 'none';
+      return;
+    }
+    var lower = keyword.toLowerCase();
+    var matched = allSongs.filter(function (song) {
+      return song.name.toLowerCase().indexOf(lower) !== -1 ||
+        song.artist.toLowerCase().indexOf(lower) !== -1 ||
+        song.types.some(function (t) { return t.toLowerCase().indexOf(lower) !== -1; });
+    });
+    yoopu.$('#zhangjingheng_search_discover').style.display = 'none';
+    yoopu.$('#zhangjingheng_result_sec').style.display = '';
+    yoopu.$('#zhangjingheng_result_count').textContent = '共 ' + matched.length + ' 首';
+    yoopu.$('#zhangjingheng_result_list').innerHTML = matched.length
+      ? matched.map(function (song) { return yoopu.songRowHTML(song, keyword); }).join('')
+      : '<div class="zj_empty">' + yoopu.icon('zj-search') + '<p>没有找到「' + yoopu.escapeHTML(keyword) + '」相关曲谱</p><p class="zj_text_sm">换个关键词试试，或去社区求谱</p></div>';
+  }
+
+  function bindInput() {
+    var input = yoopu.$('#zhangjingheng_search_input');
+    input.addEventListener('input', function () {
+      clearTimeout(debounceTimer);
+      debounceTimer = setTimeout(function () { doSearch(input.value); }, 200);
+    });
+    input.addEventListener('keydown', function (event) {
+      if (event.key === 'Enter') { saveHistory(input.value.trim()); }
+    });
+    yoopu.$('#zhangjingheng_search_cancel').addEventListener('click', function () {
+      if (history.length > 1) { history.back(); } else { location.href = 'index.html'; }
+    });
+    yoopu.$('#zhangjingheng_history_clear').addEventListener('click', function () {
+      yoopu.store.set('searchHistory', []);
+      renderHistory();
+      yoopu.toast('搜索历史已清空');
+    });
+  }
+
+  yoopu.$('#zhangjingheng_btn_back').addEventListener('click', function () { history.back(); });
+  bindInput();
+
+  yoopu.fetchJSON('data/songs.json').then(function (data) {
+    allSongs = data.songs;
+    hotSearch = data.hotSearch || [];
+    renderHot();
+    renderHistory();
+  }).catch(function (err) {
+    console.error('songs 接口失败', err);
+  });
+})();

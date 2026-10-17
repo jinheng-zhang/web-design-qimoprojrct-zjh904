@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>有谱么 · 曲谱分类 — 张敬恒 24001010904</title>
+  <link rel="icon" type="image/svg+xml" href="assets/images/logo.svg">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+<!-- 张敬恒 24001010904 · 栏目首页（二级页面）：曲谱分类 + 和弦查询 -->
+<div class="zhangjingheng_phone">
+
+  <!-- 状态栏 -->
+  <div class="zhangjingheng_statusbar">
+    <span>9:41</span>
+    <span class="zhangjingheng_statusbar_icons">
+      <svg class="zj_ic"><use href="#zj-signal"/></svg>
+      <svg class="zj_ic"><use href="#zj-wifi"/></svg>
+      <svg class="zj_ic"><use href="#zj-battery"/></svg>
+    </span>
+  </div>
+
+  <!-- 页面头部 -->
+  <header class="zhangjingheng_header">
+    <button class="zhangjingheng_header_btn" id="zhangjingheng_btn_back" aria-label="返回">
+      <svg class="zj_ic"><use href="#zj-back"/></svg>
+    </button>
+    <div class="zhangjingheng_header_title">曲谱分类</div>
+    <button class="zhangjingheng_header_btn" id="zhangjingheng_btn_search" aria-label="搜索">
+      <svg class="zj_ic"><use href="#zj-search"/></svg>
+    </button>
+  </header>
+
+  <main class="zhangjingheng_page">
+    <div class="zhangjingheng_content">
+
+      <!-- 乐器类型筛选 -->
+      <div class="zhangjingheng_cat_chips" id="zhangjingheng_type_chips"></div>
+
+      <!-- 曲谱列表 -->
+      <div class="zhangjingheng_section" style="margin-top:4px">
+        <div class="zhangjingheng_search_result" id="zhangjingheng_song_list"></div>
+      </div>
+
+      <!-- 和弦查询 -->
+      <section class="zhangjingheng_section" id="chords">
+        <div class="zhangjingheng_section_head">
+          <h2 class="zhangjingheng_section_title">和弦查询</h2>
+          <span class="zj_text_sm">点击和弦查看指法图</span>
+        </div>
+        <div class="zhangjingheng_chordgrid" id="zhangjingheng_chord_grid"></div>
+      </section>
+
+    </div>
+  </main>
+
+  <div class="zhangjingheng_homebar" style="margin:8px auto 10px"></div>
+</div>
+
+<script src="js/common.js"></script>
+<script src="js/category.js"></script>
+</body>
+</html>

@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>有谱么 · 社区 — 张敬恒 24001010904</title>
+  <link rel="icon" type="image/svg+xml" href="assets/images/logo.svg">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+<!-- 张敬恒 24001010904 · 栏目首页（二级页面）：社区（Tab 页） -->
+<div class="zhangjingheng_phone">
+
+  <!-- 状态栏 -->
+  <div class="zhangjingheng_statusbar">
+    <span>9:41</span>
+    <span class="zhangjingheng_statusbar_icons">
+      <svg class="zj_ic"><use href="#zj-signal"/></svg>
+      <svg class="zj_ic"><use href="#zj-wifi"/></svg>
+      <svg class="zj_ic"><use href="#zj-battery"/></svg>
+    </span>
+  </div>
+
+  <!-- 社区头部 + 话题切换 -->
+  <header class="zhangjingheng_index_top">
+    <div class="zhangjingheng_logo">
+      <img src="assets/images/logo.svg" alt="有谱么图标">
+      <span>谱友社区</span>
+    </div>
+    <span class="zj_flex1"></span>
+    <button class="zhangjingheng_header_btn" id="zhangjingheng_btn_notice" aria-label="社区公告">
+      <svg class="zj_ic"><use href="#zj-fire"/></svg>
+    </button>
+  </header>
+
+  <main class="zhangjingheng_page">
+    <div class="zhangjingheng_content">
+
+      <!-- 话题切换 -->
+      <div class="zhangjingheng_tabs" id="zhangjingheng_topic_tabs" style="position:static;background:transparent">
+        <button class="zj_chip zj_active" data-topic="recommend">推荐</button>
+        <button class="zj_chip" data-topic="latest">最新</button>
+        <button class="zj_chip" data-topic="ask">求谱</button>
+      </div>
+
+      <!-- 动态列表 -->
+      <div class="zhangjingheng_section" style="margin-top:8px" id="zhangjingheng_post_list"></div>
+
+    </div>
+  </main>
+
+  <!-- 发帖悬浮按钮 -->
+  <button class="zhangjingheng_fab" id="zhangjingheng_fab_post" aria-label="发布动态">
+    <svg class="zj_ic zj_ic_lg"><use href="#zj-edit"/></svg>
+  </button>
+
+  <!-- 底部导航 -->
+  <nav class="zhangjingheng_tabbar" aria-label="底部导航">
+    <div class="zhangjingheng_tabbar_items">
+      <a class="zhangjingheng_tabbar_item" href="index.html">
+        <svg class="zj_ic"><use href="#zj-home"/></svg><span>发现</span>
+      </a>
+      <a class="zhangjingheng_tabbar_item" href="community.html">
+        <svg class="zj_ic"><use href="#zj-community"/></svg><span>社区</span>
+      </a>
+      <a class="zhangjingheng_tabbar_item" href="favorite.html">
+        <svg class="zj_ic"><use href="#zj-heart"/></svg><span>收藏</span>
+      </a>
+      <a class="zhangjingheng_tabbar_item" href="pudou.html">
+        <svg class="zj_ic"><use href="#zj-bean"/></svg><span>谱豆</span>
+      </a>
+      <a class="zhangjingheng_tabbar_item" href="mine.html">
+        <svg class="zj_ic"><use href="#zj-user"/></svg><span>我的</span>
+      </a>
+    </div>
+    <div class="zhangjingheng_homebar"></div>
+  </nav>
+
+</div>
+
+<script src="js/common.js"></script>
+<script src="js/community.js"></script>
+</body>
+</html>
