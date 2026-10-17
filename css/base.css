@@ -91,12 +91,12 @@ ul, ol { list-style: none; }
 .zhangjingheng_page { flex: 1; overflow-y: auto; overflow-x: hidden; position: relative; }
 .zhangjingheng_content { padding-bottom: 28px; }
 
-/* ---------- 底部导航（发现/社区/收藏/谱豆/我的） ---------- */
+/* ---------- 底部导航（发现/收藏/搜索/谱豆/我，中间为红色圆形搜索） ---------- */
 .zhangjingheng_tabbar {
   position: relative;
   background: var(--zj-card);
   border-top: 1px solid var(--zj-line);
-  padding: 8px 6px 0;
+  padding: 7px 6px 0;
   z-index: 20;
 }
 .zhangjingheng_tabbar_items { display: flex; }
@@ -108,10 +108,21 @@ ul, ol { list-style: none; }
   gap: 2px;
   font-size: 10px;
   color: var(--zj-ink-2);
-  padding-bottom: 6px;
+  padding-bottom: 5px;
 }
 .zhangjingheng_tabbar_item.zj_active { color: var(--zj-red); font-weight: 600; }
 .zhangjingheng_tabbar_item.zj_active .zj_ic { stroke-width: 2.2; }
+.zhangjingheng_tabbar_search .zhangjingheng_searchbtn {
+  width: 42px; height: 42px;
+  border-radius: 50%;
+  background: var(--zj-red);
+  color: #fff;
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 4px 10px rgba(214, 60, 47, 0.35);
+  margin-top: -16px;
+}
+.zhangjingheng_tabbar_search .zhangjingheng_searchbtn .zj_ic { width: 22px; height: 22px; stroke-width: 2.4; }
+.zhangjingheng_tabbar_search.zj_active { color: var(--zj-red); }
 .zhangjingheng_homebar {
   width: 130px;
   height: 5px;

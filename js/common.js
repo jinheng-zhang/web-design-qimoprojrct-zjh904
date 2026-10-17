@@ -11,6 +11,17 @@
    * ============================================================ */
   var ICONS = {
     'zj-home': '<path d="M3.5 10.5 12 3l8.5 7.5"/><path d="M5.5 9.5V20a1 1 0 0 0 1 1h11a1 1 0 0 0 1-1V9.5"/><path d="M9.5 21v-6h5v6"/>',
+    'zj-discover': '<circle cx="12" cy="12" r="8"/><path d="M8.8 15.2 14.4 9.6"/><path d="M14.4 9.6l2.8-.6-.6 2.8"/>',
+    'zj-collect': '<rect x="5" y="4" width="14" height="16" rx="2.5"/><path d="M9.5 16.5v-6.2a2.5 2.5 0 0 1 5 0v6.2"/>',
+    'zj-bean': '<ellipse cx="9.8" cy="9.8" rx="5.2" ry="6"/><ellipse cx="14.2" cy="14.2" rx="5.2" ry="6"/>',
+    'zj-me': '<circle cx="12" cy="8.2" r="3.6"/><path d="M5.2 20c.7-3.6 3.5-5.4 6.8-5.4s6.1 1.8 6.8 5.4"/>',
+    'zj-bell': '<path d="M6 9.5a6 6 0 0 1 12 0c0 4.8 1.8 5.8 1.8 5.8H4.2S6 14.3 6 9.5"/><path d="M10.2 18.5a2 2 0 0 0 3.6 0"/>',
+    'zj-service': '<path d="M4.5 13a7.5 7.5 0 0 1 15 0"/><rect x="3.5" y="12.5" width="3.6" height="5.5" rx="1.8"/><rect x="16.9" y="12.5" width="3.6" height="5.5" rx="1.8"/>',
+    'zj-pc': '<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M9 20h6M12 16v4"/>',
+    'zj-info': '<circle cx="12" cy="12" r="8.5"/><path d="M12 11v5"/><circle cx="12" cy="7.8" r="0.5" fill="currentColor" stroke="none"/>',
+    'zj-sort': '<path d="M4 6.5h16M4 12h10M4 17.5h6"/><path d="M17.5 13.5V20M14.8 16.7l2.7 2.7 2.7-2.7"/>',
+    'zj-clipboard': '<rect x="5" y="4.5" width="14" height="16" rx="2"/><path d="M9 4.5V3h6v1.5"/><path d="M8.8 10.5h6.4M8.8 14h4.2"/>',
+    'zj-sortupdown': '<path d="M8 4v16M8 4 4.5 7.5M8 4l3.5 3.5"/><path d="M16 20V4M16 20l3.5-3.5M16 20l-3.5-3.5"/>',
     'zj-community': '<circle cx="9" cy="8.2" r="3.2"/><path d="M3.4 19.5c.6-3.2 2.8-4.9 5.6-4.9s5 1.7 5.6 4.9"/><circle cx="16.8" cy="9" r="2.6"/><path d="M15.9 14.8c2.5.3 4.2 1.9 4.7 4.7"/>',
     'zj-heart': '<path d="M12 20.2S4.6 15.7 2.8 11.3A5.3 5.3 0 0 1 12 6.7a5.3 5.3 0 0 1 9.2 4.6c-1.8 4.4-9.2 8.9-9.2 8.9z"/>',
     'zj-bean': '<circle cx="12" cy="12" r="8.5"/><ellipse cx="12" cy="12" rx="2.8" ry="4.2" transform="rotate(22 12 12)"/>',
@@ -64,7 +75,9 @@
     'zj-phone': '<rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M10.5 5.2h3"/>',
     'zj-lock': '<rect x="5" y="10.5" width="14" height="9.5" rx="2"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/>',
     'zj-pluscircle': '<circle cx="12" cy="12" r="8.5"/><path d="M12 8.2v7.6M8.2 12h7.6"/>',
-    'zj-list': '<path d="M8.5 6h12M8.5 12h12M8.5 18h12"/><circle cx="4.4" cy="6" r="1.2" fill="currentColor" stroke="none"/><circle cx="4.4" cy="12" r="1.2" fill="currentColor" stroke="none"/><circle cx="4.4" cy="18" r="1.2" fill="currentColor" stroke="none"/>'
+    'zj-list': '<path d="M8.5 6h12M8.5 12h12M8.5 18h12"/><circle cx="4.4" cy="6" r="1.2" fill="currentColor" stroke="none"/><circle cx="4.4" cy="12" r="1.2" fill="currentColor" stroke="none"/><circle cx="4.4" cy="18" r="1.2" fill="currentColor" stroke="none"/>',
+    'zj-moon': '<path d="M20.2 13.6A8.6 8.6 0 0 1 10.4 3.8 8.6 8.6 0 1 0 20.2 13.6z"/>',
+    'zj-vip': '<path d="M4 17.5 5.5 8l5 4L12 6.5l1.5 5.5 5-4L20 17.5z"/><path d="M6.5 20.5h11"/>'
   };
 
   /* 注入 SVG 图标库到文档 */

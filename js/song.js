@@ -418,6 +418,10 @@
     yoopu.fetchJSON('data/songs.json').then(function (data) {
       state.song = data.songs.filter(function (s) { return s.id === id; })[0] || data.songs[0];
       state.tempo = state.song.tempo;
+      /* 记录最近浏览（收藏页「最近浏览」选项卡数据源） */
+      var recent = yoopu.store.get('recentViews', []).filter(function (rid) { return rid !== state.song.id; });
+      recent.unshift(state.song.id);
+      yoopu.store.set('recentViews', recent.slice(0, 20));
       renderHero();
       refreshControls();
       renderScore();

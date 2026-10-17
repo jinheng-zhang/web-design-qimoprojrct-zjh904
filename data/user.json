@@ -1,11 +1,11 @@
 {
   "profile": {
-    "name": "张敬恒",
+    "name": "zjh",
     "studentNo": "24001010904",
     "avatar": "assets/images/avatar-6.svg",
     "signature": "随身的曲谱书，随时开练",
     "level": "吉他熟手",
-    "beans": 328,
+    "beans": 0,
     "totalMinutes": 1260,
     "instruments": ["木吉他", "尤克里里"]
   },

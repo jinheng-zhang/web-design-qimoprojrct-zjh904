@@ -9,7 +9,7 @@
   <link rel="stylesheet" href="css/pages.css">
 </head>
 <body>
-<!-- 张敬恒 24001010904 · 栏目首页（二级页面）：社区（Tab 页） -->
+<!-- 张敬恒 24001010904 · 栏目首页（二级页面）：社区（由发现页「求谱」按钮推入，无底部导航） -->
 <div class="zhangjingheng_phone">
 
   <!-- 状态栏 -->
@@ -22,13 +22,12 @@
     </span>
   </div>
 
-  <!-- 社区头部 + 话题切换 -->
-  <header class="zhangjingheng_index_top">
-    <div class="zhangjingheng_logo">
-      <img src="assets/images/logo.svg" alt="有谱么图标">
-      <span>谱友社区</span>
-    </div>
-    <span class="zj_flex1"></span>
+  <!-- 社区头部：返回 + 标题 + 公告 -->
+  <header class="zhangjingheng_header">
+    <button class="zhangjingheng_header_btn" id="zhangjingheng_btn_back" aria-label="返回">
+      <svg class="zj_ic"><use href="#zj-back"/></svg>
+    </button>
+    <div class="zhangjingheng_header_title">谱友社区</div>
     <button class="zhangjingheng_header_btn" id="zhangjingheng_btn_notice" aria-label="社区公告">
       <svg class="zj_ic"><use href="#zj-fire"/></svg>
     </button>
@@ -55,27 +54,7 @@
     <svg class="zj_ic zj_ic_lg"><use href="#zj-edit"/></svg>
   </button>
 
-  <!-- 底部导航 -->
-  <nav class="zhangjingheng_tabbar" aria-label="底部导航">
-    <div class="zhangjingheng_tabbar_items">
-      <a class="zhangjingheng_tabbar_item" href="index.html">
-        <svg class="zj_ic"><use href="#zj-home"/></svg><span>发现</span>
-      </a>
-      <a class="zhangjingheng_tabbar_item" href="community.html">
-        <svg class="zj_ic"><use href="#zj-community"/></svg><span>社区</span>
-      </a>
-      <a class="zhangjingheng_tabbar_item" href="favorite.html">
-        <svg class="zj_ic"><use href="#zj-heart"/></svg><span>收藏</span>
-      </a>
-      <a class="zhangjingheng_tabbar_item" href="pudou.html">
-        <svg class="zj_ic"><use href="#zj-bean"/></svg><span>谱豆</span>
-      </a>
-      <a class="zhangjingheng_tabbar_item" href="mine.html">
-        <svg class="zj_ic"><use href="#zj-user"/></svg><span>我的</span>
-      </a>
-    </div>
-    <div class="zhangjingheng_homebar"></div>
-  </nav>
+  <div class="zhangjingheng_homebar" style="margin:8px auto 10px"></div>
 
 </div>
 

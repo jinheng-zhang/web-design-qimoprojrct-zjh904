@@ -1,23 +1,188 @@
 /* ============================================================
- * 有谱么 APP 一比一复刻 · 各页面样式（首页/榜单/分类/搜索/社区/收藏/谱豆/我的/登录/节拍器）
+ * 有谱么 APP 一比一复刻 · 各页面样式
  * 姓名：张敬恒  学号：24001010904  课程：高级网页设计 I
+ * 版本：按 App 真实截图复刻（发现/收藏/搜索/谱豆/我的）
  * ============================================================ */
 
-/* ========== 首页 · 发现 ========== */
-.zhangjingheng_index_top {
+/* ============================================================
+ * 发现页（一级页面）：推荐 / 分类 + 歌曲分组卡片流
+ * ============================================================ */
+.zhangjingheng_topnav {
+  display: flex;
+  align-items: center;
+  padding: 14px 16px 10px;
+  background: var(--zj-card);
   position: sticky;
   top: 0;
   z-index: 15;
-  background: var(--zj-card);
-  padding: 8px 14px 10px;
+}
+.zhangjingheng_topnav_tab {
+  font-size: 17px;
+  color: var(--zj-ink-3);
+  margin-right: 22px;
+  position: relative;
+  padding-bottom: 4px;
+  font-weight: 500;
+}
+.zhangjingheng_topnav_tab.zj_active { color: var(--zj-ink); font-weight: 700; }
+.zhangjingheng_topnav_tab.zj_active::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  transform: translateX(-50%);
+  width: 16px;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--zj-red);
+}
+.zhangjingheng_askbtn {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  height: 26px;
+  padding: 0 11px;
+  border-radius: 13px;
+  border: 1px solid var(--zj-red);
+  color: var(--zj-red);
+  font-size: 12px;
+  font-weight: 600;
+  background: #fff;
+}
+
+/* 歌曲区块 */
+.zhangjingheng_songblock { background: var(--zj-card); border-radius: 14px; box-shadow: var(--zj-shadow); margin: 12px 14px 0; padding: 14px 12px 12px; }
+.zhangjingheng_songblock_head { display: flex; align-items: baseline; gap: 8px; padding: 0 2px; }
+.zhangjingheng_songblock_name { font-size: 19px; font-weight: 800; }
+.zhangjingheng_songblock_count { font-size: 12px; color: var(--zj-ink-3); }
+.zhangjingheng_songblock_arrow { color: var(--zj-ink-3); margin-left: 2px; }
+.zhangjingheng_songblock_artist { font-size: 12px; color: var(--zj-ink-3); padding: 2px 2px 12px; }
+
+/* 三列曲谱版本卡 */
+.zhangjingheng_vercards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.zhangjingheng_vercard {
+  background: #f7f5f0;
+  border-radius: 10px;
+  padding: 10px 8px 9px;
+  display: flex;
+  flex-direction: column;
+  min-height: 148px;
+}
+.zhangjingheng_vercard_type {
+  font-size: 11px;
+  color: var(--zj-ink-2);
+  line-height: 1.45;
+  min-height: 32px;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.zhangjingheng_vercard_note { color: #d8d2c6; margin: 4px auto; }
+.zhangjingheng_vercard_note .zj_ic { width: 30px; height: 30px; }
+.zhangjingheng_vercard_stats { font-size: 11px; color: var(--zj-ink-2); display: flex; align-items: center; gap: 3px; }
+.zhangjingheng_vercard_stats .zj_ic { width: 12px; height: 12px; }
+.zhangjingheng_vercard_rate { color: var(--zj-gold); font-weight: 700; }
+.zhangjingheng_vercard_user { display: flex; align-items: center; gap: 5px; margin-top: 7px; }
+.zhangjingheng_vercard_user img { width: 18px; height: 18px; border-radius: 50%; }
+.zhangjingheng_vercard_user span {
+  font-size: 11px; color: var(--zj-ink-2);
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+
+/* 歌手横滑区 */
+.zhangjingheng_artistblock { margin: 18px 0 8px; }
+.zhangjingheng_artistblock_title { font-size: 17px; font-weight: 700; padding: 0 16px 2px; }
+.zhangjingheng_artistblock_sub { font-size: 12px; color: var(--zj-ink-3); padding: 0 16px 12px; }
+.zhangjingheng_artiststrip { display: flex; gap: 12px; overflow-x: auto; padding: 2px 16px 8px; scrollbar-width: none; }
+.zhangjingheng_artiststrip::-webkit-scrollbar { display: none; }
+.zhangjingheng_artistitem { flex: none; width: 84px; text-align: center; }
+.zhangjingheng_artistitem_icon {
+  width: 64px; height: 64px; border-radius: 50%;
+  background: linear-gradient(135deg, #f3ede0, #e9e1d0);
+  color: var(--zj-red);
+  display: flex; align-items: center; justify-content: center;
+  margin: 0 auto 7px;
+}
+.zhangjingheng_artistitem_icon .zj_ic { width: 26px; height: 26px; }
+.zhangjingheng_artistitem b { font-size: 13px; display: block; }
+.zhangjingheng_artistitem span { font-size: 10px; color: var(--zj-ink-3); }
+
+/* ============================================================
+ * 收藏页（Tab 页）：练琴统计 + 曲谱/谱单/最近浏览
+ * ============================================================ */
+.zhangjingheng_practice_hero {
   display: flex;
   align-items: center;
-  gap: 10px;
+  padding: 26px 24px 22px;
+  background: var(--zj-card);
+}
+.zhangjingheng_ring { position: relative; width: 96px; height: 96px; flex: none; }
+.zhangjingheng_ring svg { transform: rotate(-90deg); }
+.zhangjingheng_ring_track { stroke: #f0ece2; }
+.zhangjingheng_ring_fill { stroke: var(--zj-red); stroke-linecap: round; transition: stroke-dashoffset 0.5s; }
+.zhangjingheng_ring_text { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.zhangjingheng_ring_text small { font-size: 11px; color: var(--zj-ink-2); }
+.zhangjingheng_ring_text b { font-size: 22px; font-weight: 800; }
+.zhangjingheng_month { margin-left: auto; text-align: right; }
+.zhangjingheng_month small { font-size: 13px; color: var(--zj-ink-2); }
+.zhangjingheng_month_row { display: flex; align-items: center; gap: 4px; justify-content: flex-end; }
+.zhangjingheng_month_row b { font-size: 26px; font-weight: 800; }
+.zhangjingheng_month_row .zj_ic { width: 16px; height: 16px; color: var(--zj-ink-3); }
+
+/* 收藏 Tab */
+.zhangjingheng_favtabs {
+  display: flex;
+  align-items: center;
+  background: var(--zj-card);
+  border-bottom: 1px solid var(--zj-line);
+  padding: 0 16px;
+}
+.zhangjingheng_favtab {
+  font-size: 14px;
+  color: var(--zj-ink-2);
+  padding: 12px 0 10px;
+  margin-right: 26px;
+  position: relative;
+}
+.zhangjingheng_favtab.zj_active { color: var(--zj-red); font-weight: 700; }
+.zhangjingheng_favtab.zj_active::after {
+  content: "";
+  position: absolute;
+  left: 50%; bottom: 0;
+  transform: translateX(-50%);
+  width: 18px; height: 3px;
+  border-radius: 2px;
+  background: var(--zj-red);
+}
+.zhangjingheng_favsort { margin-left: auto; color: var(--zj-ink-3); padding: 8px; }
+
+/* 收藏列表行 */
+.zhangjingheng_favrow { display: flex; align-items: center; gap: 12px; padding: 15px 16px; background: var(--zj-card); }
+.zhangjingheng_favrow + .zhangjingheng_favrow { border-top: 1px solid var(--zj-line); }
+.zhangjingheng_favrow_cover { width: 46px; height: 46px; border-radius: 8px; object-fit: cover; flex: none; }
+.zhangjingheng_favrow_title { font-size: 15px; font-weight: 600; }
+.zhangjingheng_favrow_artist { font-size: 12px; color: var(--zj-ink-2); margin-top: 1px; }
+.zhangjingheng_favrow_meta { font-size: 12px; color: var(--zj-ink-3); margin-top: 1px; }
+.zhangjingheng_favrow_more { color: var(--zj-ink-3); padding: 6px; flex: none; }
+
+/* 下拉刷新提示 */
+.zhangjingheng_refresh_tip { text-align: center; font-size: 11px; color: var(--zj-ink-3); padding: 18px 0 26px; letter-spacing: 1px; }
+
+/* ============================================================
+ * 搜索页（三级页面）：搜索历史 + 热门搜索
+ * ============================================================ */
+.zhangjingheng_searchpage_head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  background: var(--zj-card);
   border-bottom: 1px solid var(--zj-line);
 }
-.zhangjingheng_logo { display: flex; align-items: center; gap: 7px; font-weight: 800; font-size: 18px; }
-.zhangjingheng_logo img { width: 30px; height: 30px; border-radius: 8px; }
-.zhangjingheng_searchbox {
+.zhangjingheng_searchpage_back { width: 36px; height: 36px; display: flex; align-items: center; justify-content: center; flex: none; }
+.zhangjingheng_searchpage_box {
   flex: 1;
   height: 36px;
   border-radius: 18px;
@@ -29,89 +194,157 @@
   color: var(--zj-ink-3);
   font-size: 13px;
 }
+.zhangjingheng_searchpage_box input { flex: 1; min-width: 0; font-size: 13px; color: var(--zj-ink); }
+.zhangjingheng_searchpage_box input::placeholder { color: var(--zj-ink-3); }
+.zhangjingheng_hishead { display: flex; align-items: center; justify-content: space-between; margin: 18px 16px 12px; }
+.zhangjingheng_hishead h2 { font-size: 15px; font-weight: 700; }
+.zhangjingheng_hishead button { font-size: 12px; color: var(--zj-ink-3); }
+.zhangjingheng_hotchips { display: flex; flex-wrap: wrap; gap: 9px; padding: 0 16px; }
+.zhangjingheng_hotchip {
+  height: 30px;
+  padding: 0 13px;
+  border-radius: 6px;
+  background: #f1ede4;
+  font-size: 13px;
+  color: var(--zj-ink);
+  display: inline-flex;
+  align-items: center;
+}
 
-/* 轮播图 */
-.zhangjingheng_banner { margin: 14px 14px 0; border-radius: var(--zj-radius); overflow: hidden; position: relative; box-shadow: var(--zj-shadow); }
-.zhangjingheng_banner_track { display: flex; transition: transform 0.4s ease; }
-.zhangjingheng_banner_slide { position: relative; flex: none; width: 100%; height: 148px; }
-.zhangjingheng_banner_slide img { width: 100%; height: 100%; object-fit: cover; }
-.zhangjingheng_banner_text { position: absolute; left: 16px; bottom: 14px; right: 16px; color: #fff; text-shadow: 0 1px 6px rgba(0, 0, 0, 0.45); }
-.zhangjingheng_banner_text h3 { font-size: 17px; font-weight: 700; }
-.zhangjingheng_banner_text p { font-size: 12px; opacity: 0.92; }
-.zhangjingheng_banner_dots { position: absolute; right: 14px; bottom: 12px; display: flex; gap: 5px; }
-.zhangjingheng_banner_dots i { width: 6px; height: 6px; border-radius: 50%; background: rgba(255, 255, 255, 0.55); transition: all 0.25s; }
-.zhangjingheng_banner_dots i.zj_active { width: 16px; border-radius: 3px; background: #fff; }
-
-/* 工具箱快捷入口 */
-.zhangjingheng_quick { display: flex; background: var(--zj-card); margin: 14px 14px 0; border-radius: var(--zj-radius); box-shadow: var(--zj-shadow); padding: 16px 0 12px; }
-.zhangjingheng_quick_item { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 7px; font-size: 12px; color: var(--zj-ink); }
-.zhangjingheng_quick_item i {
-  width: 46px; height: 46px;
+/* ============================================================
+ * 谱豆页（Tab 页）：余额 + 任务 + 兑换商品
+ * ============================================================ */
+.zhangjingheng_beanhead {
+  display: flex;
+  align-items: center;
+  background: var(--zj-card);
+  margin: 14px;
   border-radius: 14px;
-  display: flex; align-items: center; justify-content: center;
+  box-shadow: var(--zj-shadow);
+  padding: 18px 18px;
+}
+.zhangjingheng_beanhead_num { font-size: 38px; font-weight: 800; line-height: 1; }
+.zhangjingheng_beanhead_label { font-size: 12px; color: var(--zj-ink-2); margin-left: 6px; }
+.zhangjingheng_beanhead_label .zj_ic { width: 12px; height: 12px; display: inline; vertical-align: -1px; }
+.zhangjingheng_recharge {
+  margin-left: auto;
+  height: 30px;
+  padding: 0 16px;
+  border-radius: 15px;
+  border: 1px solid var(--zj-red);
+  color: var(--zj-red);
+  font-size: 13px;
+  font-weight: 600;
+  background: #fff;
+}
+.zhangjingheng_ptitle { font-size: 16px; font-weight: 700; margin: 20px 16px 12px; }
+.zhangjingheng_taskrows { background: var(--zj-card); margin: 0 14px; border-radius: 14px; box-shadow: var(--zj-shadow); overflow: hidden; }
+.zhangjingheng_taskrow { display: flex; align-items: center; gap: 12px; padding: 14px 16px; }
+.zhangjingheng_taskrow + .zhangjingheng_taskrow { border-top: 1px solid var(--zj-line); }
+.zhangjingheng_taskrow_icon { width: 38px; height: 38px; border-radius: 10px; display: flex; align-items: center; justify-content: center; flex: none; }
+.zhangjingheng_taskrow_icon.zj_blue { background: #e8f1f8; color: #3f7f9e; }
+.zhangjingheng_taskrow_icon.zj_green { background: #e9f4ec; color: #3d8a52; }
+.zhangjingheng_taskrow_name { font-size: 14px; font-weight: 600; }
+.zhangjingheng_taskrow_desc { font-size: 12px; color: var(--zj-ink-3); margin-top: 1px; }
+.zhangjingheng_taskrow_btn {
+  margin-left: auto;
+  height: 28px;
+  padding: 0 14px;
+  border-radius: 14px;
+  background: #f1ede4;
+  font-size: 12px;
+  color: var(--zj-ink-2);
+  flex: none;
+}
+
+/* 兑换商品卡 */
+.zhangjingheng_goods { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; padding: 0 14px; }
+.zhangjingheng_good { background: var(--zj-card); border-radius: 14px; box-shadow: var(--zj-shadow); overflow: hidden; }
+.zhangjingheng_good_banner { position: relative; height: 86px; padding: 14px 14px 0; color: #fff; }
+.zhangjingheng_good_banner.zj_green { background: linear-gradient(135deg, #58b37a, #2e8f57); }
+.zhangjingheng_good_banner.zj_red { background: linear-gradient(135deg, #ef6a5a, #d63c2f); }
+.zhangjingheng_good_banner b { font-size: 24px; font-weight: 800; display: block; line-height: 1.15; }
+.zhangjingheng_good_banner span { font-size: 12px; opacity: 0.92; }
+.zhangjingheng_good_banner_icon { position: absolute; right: 12px; bottom: 10px; opacity: 0.9; }
+.zhangjingheng_good_banner_icon .zj_ic { width: 34px; height: 34px; }
+.zhangjingheng_good_body { padding: 11px 12px 12px; }
+.zhangjingheng_good_body h5 { font-size: 14px; font-weight: 700; }
+.zhangjingheng_good_body p { font-size: 11px; color: var(--zj-ink-3); margin: 2px 0 9px; }
+.zhangjingheng_good_buy { display: flex; align-items: center; }
+.zhangjingheng_good_price { font-size: 15px; font-weight: 800; color: #e8930c; }
+.zhangjingheng_good_price small { font-size: 10px; font-weight: 400; color: var(--zj-ink-3); margin-left: 2px; }
+.zhangjingheng_good_btn {
+  margin-left: auto;
+  height: 26px;
+  padding: 0 13px;
+  border-radius: 13px;
+  background: #f1ede4;
+  font-size: 12px;
+  color: var(--zj-ink-2);
+}
+
+/* ============================================================
+ * 我的页面（Tab 页）：昵称 + 会员横幅 + 设置列表
+ * ============================================================ */
+.zhangjingheng_mine_top { display: flex; align-items: flex-start; padding: 22px 18px 16px; }
+.zhangjingheng_mine_nick { font-size: 23px; font-weight: 800; }
+.zhangjingheng_mine_link { font-size: 12px; color: var(--zj-ink-3); margin-top: 3px; display: inline-flex; align-items: center; gap: 2px; }
+.zhangjingheng_mine_link .zj_ic { width: 12px; height: 12px; }
+.zhangjingheng_mine_avatar { margin-left: auto; text-align: center; }
+.zhangjingheng_mine_avatar img { width: 58px; height: 58px; border-radius: 50%; object-fit: cover; margin: 0 auto; }
+.zhangjingheng_mine_avatar span { font-size: 11px; color: var(--zj-ink-2); margin-top: 5px; display: inline-flex; align-items: center; gap: 3px; }
+.zhangjingheng_mine_avatar .zj_ic { width: 11px; height: 11px; }
+
+/* VIP 会员横幅 */
+.zhangjingheng_vipbanner {
+  margin: 4px 14px 0;
+  border-radius: 14px;
+  background: linear-gradient(100deg, #f2a49a, #d63c2f 60%, #b52f24);
   color: #fff;
+  padding: 15px 16px;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  box-shadow: 0 6px 14px rgba(214, 60, 47, 0.25);
 }
-.zhangjingheng_quick_item:active i { transform: scale(0.92); }
-.zhangjingheng_quick_item i { transition: transform 0.15s; }
-.zhangjingheng_quick_item:nth-child(1) i { background: linear-gradient(135deg, #e05a48, #b52f24); }
-.zhangjingheng_quick_item:nth-child(2) i { background: linear-gradient(135deg, #3f7f9e, #22566e); }
-.zhangjingheng_quick_item:nth-child(3) i { background: linear-gradient(135deg, #c9973f, #8a6524); }
-.zhangjingheng_quick_item:nth-child(4) i { background: linear-gradient(135deg, #5b4a8a, #332a5e); }
-
-/* 每日推荐大卡 */
-.zhangjingheng_pick { display: flex; gap: 12px; align-items: stretch; }
-.zhangjingheng_pick_cover { width: 108px; height: 108px; border-radius: 12px; object-fit: cover; flex: none; }
-.zhangjingheng_pick_info { flex: 1; min-width: 0; display: flex; flex-direction: column; }
-.zhangjingheng_pick_info h4 { font-size: 16px; }
-.zhangjingheng_pick_meta { font-size: 12px; color: var(--zj-ink-2); margin: 4px 0 8px; }
-.zhangjingheng_pick_btns { margin-top: auto; display: flex; gap: 8px; }
-
-/* 热门曲谱横滑 */
-.zhangjingheng_hotscroll { display: flex; gap: 12px; overflow-x: auto; padding: 2px 14px 6px; scrollbar-width: none; }
-.zhangjingheng_hotscroll::-webkit-scrollbar { display: none; }
-.zhangjingheng_hotitem { flex: none; width: 116px; }
-.zhangjingheng_hotitem_cover { position: relative; width: 116px; height: 116px; border-radius: 12px; object-fit: cover; box-shadow: var(--zj-shadow); }
-.zhangjingheng_hotitem_rank {
-  position: absolute; left: 6px; top: 6px;
-  min-width: 22px; height: 22px; border-radius: 11px;
-  background: rgba(20, 17, 14, 0.66); color: #fff;
-  font-size: 12px; font-weight: 700;
+.zhangjingheng_vipbanner_icon {
+  width: 40px; height: 40px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.22);
   display: flex; align-items: center; justify-content: center;
-  padding: 0 6px;
+  flex: none;
 }
-.zhangjingheng_hotitem_rank.zj_top { background: var(--zj-red); }
-.zhangjingheng_hotitem h5 { font-size: 14px; margin-top: 8px; }
-.zhangjingheng_hotitem p { font-size: 12px; color: var(--zj-ink-2); }
+.zhangjingheng_vipbanner_icon .zj_ic { width: 22px; height: 22px; }
+.zhangjingheng_vipbanner b { font-size: 16px; font-weight: 700; display: block; }
+.zhangjingheng_vipbanner_desc { font-size: 11px; opacity: 0.9; margin-top: 2px; }
+.zhangjingheng_vipbanner_go { margin-left: auto; font-size: 12px; opacity: 0.95; display: flex; align-items: center; gap: 3px; flex: none; }
+.zhangjingheng_vipbanner_go .zj_ic { width: 13px; height: 13px; }
 
-/* 乐器分类九宫格 */
-.zhangjingheng_catgrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px 6px; background: var(--zj-card); border-radius: var(--zj-radius); box-shadow: var(--zj-shadow); padding: 16px 6px; }
-.zhangjingheng_catgrid_item { display: flex; flex-direction: column; align-items: center; gap: 7px; font-size: 12px; }
-.zhangjingheng_catgrid_item i {
-  width: 48px; height: 48px; border-radius: 14px;
+/* 设置分组列表 */
+.zhangjingheng_minelist { background: var(--zj-card); border-radius: 14px; box-shadow: var(--zj-shadow); margin: 14px; overflow: hidden; }
+.zhangjingheng_minerow { display: flex; align-items: center; gap: 12px; padding: 13px 15px; width: 100%; text-align: left; }
+.zhangjingheng_minelist .zhangjingheng_minerow + .zhangjingheng_minerow { border-top: 1px solid var(--zj-line); }
+.zhangjingheng_minerow_icon {
+  width: 34px; height: 34px; border-radius: 9px;
   display: flex; align-items: center; justify-content: center;
-  background: #f6f1e6; color: var(--zj-red);
+  flex: none; color: #fff;
 }
-.zhangjingheng_catgrid_item:active i { transform: scale(0.92); }
-.zhangjingheng_catgrid_item i { transition: transform 0.15s; }
-.zhangjingheng_catgrid_item span { color: var(--zj-ink-2); font-size: 11px; }
+.zhangjingheng_minerow_icon .zj_ic { width: 19px; height: 19px; }
+.zhangjingheng_minerow_icon.zj_blue { background: #3f7f9e; }
+.zhangjingheng_minerow_icon.zj_purple { background: #7a6bb5; }
+.zhangjingheng_minerow_icon.zj_green { background: #3d8a52; }
+.zhangjingheng_minerow_icon.zj_orange { background: #d98a3d; }
+.zhangjingheng_minerow_icon.zj_gray { background: #9a938a; }
+.zhangjingheng_minerow_icon.zj_red { background: #d63c2f; }
+.zhangjingheng_minerow_name { font-size: 15px; }
+.zhangjingheng_minerow_value { margin-left: auto; font-size: 13px; color: var(--zj-ink-2); display: flex; align-items: center; gap: 4px; }
+.zhangjingheng_minerow_value .zj_ic { width: 14px; height: 14px; color: var(--zj-ink-3); }
+.zhangjingheng_minerow_arrow { margin-left: auto; color: var(--zj-ink-3); }
+.zhangjingheng_minerow_arrow .zj_ic { width: 16px; height: 16px; }
+.zhangjingheng_minerow_dot { width: 7px; height: 7px; border-radius: 50%; background: var(--zj-red); flex: none; }
+.zhangjingheng_mine_footer { text-align: center; font-size: 11px; color: var(--zj-ink-3); padding: 4px 0 18px; }
 
-/* 社区精选预览 */
-.zhangjingheng_cpost { display: flex; gap: 10px; padding: 12px 0; }
-.zhangjingheng_cpost + .zhangjingheng_cpost { border-top: 1px solid var(--zj-line); }
-.zhangjingheng_cpost img { width: 38px; height: 38px; border-radius: 50%; flex: none; }
-.zhangjingheng_cpost_body { flex: 1; min-width: 0; }
-.zhangjingheng_cpost_body h5 { font-size: 13px; color: var(--zj-ink-2); font-weight: 600; }
-.zhangjingheng_cpost_body p { font-size: 13px; margin: 2px 0 4px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-.zhangjingheng_cpost_stats { font-size: 11px; color: var(--zj-ink-3); display: flex; gap: 12px; }
-
-/* 排行榜入口条 */
-.zhangjingheng_rankstrip { display: flex; align-items: center; gap: 8px; background: linear-gradient(100deg, #f9efe6, #f6ece9); }
-.zhangjingheng_rankstrip_title { font-size: 14px; font-weight: 700; display: flex; align-items: center; gap: 6px; }
-.zhangjingheng_rankstrip_avatars { display: flex; }
-.zhangjingheng_rankstrip_avatars img { width: 26px; height: 26px; border-radius: 50%; border: 2px solid #fff; }
-.zhangjingheng_rankstrip_avatars img + img { margin-left: -8px; }
-
-/* ========== 分段选项卡 ========== */
+/* ========== 分段选项卡（排行榜等） ========== */
 .zhangjingheng_tabs {
   display: flex;
   gap: 8px;
@@ -153,18 +386,6 @@
 .zhangjingheng_chordcard p { font-size: 10px; color: var(--zj-ink-3); margin-top: 2px; }
 .zhangjingheng_chordcard svg { margin: 4px auto 0; }
 
-/* ========== 搜索页 ========== */
-.zhangjingheng_searchbar { flex: 1; height: 38px; border-radius: 19px; background: #f1ede4; display: flex; align-items: center; padding: 0 14px; gap: 6px; }
-.zhangjingheng_searchbar input { flex: 1; font-size: 14px; }
-.zhangjingheng_searchbar input::placeholder { color: var(--zj-ink-3); }
-.zhangjingheng_search_cancel { font-size: 14px; color: var(--zj-ink-2); padding: 0 6px; }
-.zhangjingheng_history_head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
-.zhangjingheng_search_result { background: var(--zj-card); border-radius: var(--zj-radius); box-shadow: var(--zj-shadow); overflow: hidden; }
-.zhangjingheng_search_item { display: flex; align-items: center; gap: 12px; padding: 11px 14px; }
-.zhangjingheng_search_item + .zhangjingheng_search_item { border-top: 1px solid var(--zj-line); }
-.zhangjingheng_search_item img { width: 44px; height: 44px; border-radius: 8px; object-fit: cover; }
-.zhangjingheng_search_item mark { background: none; color: var(--zj-red); font-weight: 700; }
-
 /* ========== 社区 ========== */
 .zhangjingheng_post { background: var(--zj-card); border-radius: var(--zj-radius); box-shadow: var(--zj-shadow); padding: 14px; }
 .zhangjingheng_post + .zhangjingheng_post { margin-top: 12px; }
@@ -186,7 +407,7 @@
 .zhangjingheng_post_stat.zj_liked .zj_ic { fill: currentColor; }
 .zhangjingheng_fab {
   position: absolute;
-  right: 18px; bottom: 96px;
+  right: 18px; bottom: 24px;
   width: 50px; height: 50px; border-radius: 50%;
   background: var(--zj-red); color: #fff;
   display: flex; align-items: center; justify-content: center;
@@ -194,6 +415,7 @@
   z-index: 30;
 }
 .zhangjingheng_fab:active { transform: scale(0.92); }
+.zhangjingheng_fab.zj_above_tabbar { bottom: 96px; }
 
 /* ========== 帖子详情 ========== */
 .zhangjingheng_comment { display: flex; gap: 10px; padding: 14px 0; }
@@ -210,87 +432,6 @@
   border-top: 1px solid var(--zj-line);
 }
 .zhangjingheng_cmtbar input { flex: 1; height: 36px; border-radius: 18px; background: #f1ede4; padding: 0 16px; font-size: 14px; }
-
-/* ========== 收藏页 ========== */
-.zhangjingheng_favitem { display: flex; align-items: center; gap: 12px; padding: 12px 14px; background: var(--zj-card); }
-.zhangjingheng_favitem + .zhangjingheng_favitem { border-top: 1px solid var(--zj-line); }
-.zhangjingheng_favitem img { width: 54px; height: 54px; border-radius: 10px; object-fit: cover; }
-.zhangjingheng_favitem_remove { color: var(--zj-ink-3); padding: 8px; }
-
-/* ========== 谱豆页 ========== */
-.zhangjingheng_beanhero {
-  margin: 14px;
-  border-radius: 18px;
-  background: linear-gradient(135deg, #e8b659, #b57f22);
-  color: #fff;
-  padding: 22px 20px;
-  box-shadow: 0 8px 20px rgba(181, 127, 34, 0.28);
-  position: relative;
-  overflow: hidden;
-}
-.zhangjingheng_beanhero::after {
-  content: "";
-  position: absolute; right: -30px; top: -30px;
-  width: 130px; height: 130px; border-radius: 50%;
-  background: rgba(255, 255, 255, 0.14);
-}
-.zhangjingheng_beanhero_num { font-size: 38px; font-weight: 800; line-height: 1.1; }
-.zhangjingheng_beanhero_label { font-size: 13px; opacity: 0.9; }
-.zhangjingheng_checkin {
-  margin-top: 14px;
-  display: flex; align-items: center; gap: 10px;
-  background: rgba(255, 255, 255, 0.2);
-  border-radius: 12px; padding: 10px 14px;
-  font-size: 13px;
-}
-.zhangjingheng_checkin button { margin-left: auto; background: #fff; color: #b57f22; font-weight: 700; font-size: 13px; height: 32px; padding: 0 16px; border-radius: 16px; }
-.zhangjingheng_taskitem { display: flex; align-items: center; gap: 12px; padding: 13px 14px; background: var(--zj-card); }
-.zhangjingheng_taskitem + .zhangjingheng_taskitem { border-top: 1px solid var(--zj-line); }
-.zhangjingheng_taskitem_icon { width: 38px; height: 38px; border-radius: 10px; display: flex; align-items: center; justify-content: center; background: #faf3e0; color: var(--zj-gold); flex: none; }
-.zhangjingheng_taskitem_btn { margin-left: auto; font-size: 12px; height: 28px; padding: 0 14px; border-radius: 14px; background: var(--zj-gold); color: #fff; font-weight: 600; }
-.zhangjingheng_taskitem_btn.zj_done { background: #f1ede4; color: var(--zj-ink-3); }
-.zhangjingheng_exchange { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
-.zhangjingheng_exchange_item { background: var(--zj-card); border-radius: 12px; box-shadow: var(--zj-shadow); padding: 12px; }
-.zhangjingheng_exchange_item h5 { font-size: 14px; }
-.zhangjingheng_exchange_item p { font-size: 12px; color: var(--zj-ink-2); margin: 2px 0 8px; }
-.zhangjingheng_exchange_item button { width: 100%; height: 30px; border-radius: 15px; background: #faf3e0; color: var(--zj-gold); font-size: 12px; font-weight: 700; }
-.zhangjingheng_beanlog { display: flex; justify-content: space-between; font-size: 13px; padding: 10px 2px; }
-.zhangjingheng_beanlog + .zhangjingheng_beanlog { border-top: 1px dashed var(--zj-line); }
-.zhangjingheng_beanlog b { color: var(--zj-gold); }
-
-/* ========== 我的 ========== */
-.zhangjingheng_minehero {
-  margin: 14px;
-  border-radius: 18px;
-  background: linear-gradient(135deg, #e05a48, #a3231b);
-  color: #fff;
-  padding: 22px 18px;
-  box-shadow: 0 8px 20px rgba(163, 35, 27, 0.28);
-}
-.zhangjingheng_minehero_top { display: flex; align-items: center; gap: 14px; }
-.zhangjingheng_minehero_top img { width: 62px; height: 62px; border-radius: 50%; border: 3px solid rgba(255, 255, 255, 0.5); }
-.zhangjingheng_minehero_name { font-size: 19px; font-weight: 800; }
-.zhangjingheng_minehero_sub { font-size: 12px; opacity: 0.85; margin-top: 2px; }
-.zhangjingheng_minehero_stats { display: flex; margin-top: 18px; background: rgba(255, 255, 255, 0.16); border-radius: 12px; padding: 12px 0; }
-.zhangjingheng_minehero_stat { flex: 1; text-align: center; }
-.zhangjingheng_minehero_stat + .zhangjingheng_minehero_stat { border-left: 1px solid rgba(255, 255, 255, 0.25); }
-.zhangjingheng_minehero_stat b { font-size: 18px; display: block; }
-.zhangjingheng_minehero_stat span { font-size: 11px; opacity: 0.85; }
-.zhangjingheng_mine_group { background: var(--zj-card); border-radius: var(--zj-radius); box-shadow: var(--zj-shadow); overflow: hidden; }
-.zhangjingheng_switch { position: relative; width: 46px; height: 26px; flex: none; }
-.zhangjingheng_switch input { display: none; }
-.zhangjingheng_switch i {
-  position: absolute; inset: 0; border-radius: 13px;
-  background: #e3ddd2; transition: background 0.25s;
-}
-.zhangjingheng_switch i::after {
-  content: ""; position: absolute; left: 3px; top: 3px;
-  width: 20px; height: 20px; border-radius: 50%;
-  background: #fff; transition: transform 0.25s;
-  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);
-}
-.zhangjingheng_switch input:checked + i { background: var(--zj-red); }
-.zhangjingheng_switch input:checked + i::after { transform: translateX(20px); }
 
 /* ========== 登录页 ========== */
 .zhangjingheng_login_brand { text-align: center; padding: 52px 0 34px; }

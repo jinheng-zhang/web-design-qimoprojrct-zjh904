@@ -97,6 +97,7 @@
     });
   }
 
+  yoopu.$('#zhangjingheng_btn_back').addEventListener('click', function () { history.back(); });
   yoopu.$('#zhangjingheng_btn_notice').addEventListener('click', function () {
     yoopu.toast('社区公告：文明交流，禁止盗传商业曲谱');
   });

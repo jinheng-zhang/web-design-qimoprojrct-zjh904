@@ -1,0 +1,14 @@
+{
+  "artists": [
+    { "id": 1, "name": "梁静茹", "songCount": 141, "scoreCount": 595, "icon": "zj-me" },
+    { "id": 2, "name": "赵雷", "songCount": 68, "scoreCount": 312, "icon": "zj-guitar" },
+    { "id": 3, "name": "周杰伦", "songCount": 236, "scoreCount": 1284, "icon": "zj-me" },
+    { "id": 4, "name": "Beyond", "songCount": 152, "scoreCount": 706, "icon": "zj-guitar" },
+    { "id": 5, "name": "宋冬野", "songCount": 41, "scoreCount": 138, "icon": "zj-guitar" },
+    { "id": 6, "name": "朴树", "songCount": 57, "scoreCount": 224, "icon": "zj-me" },
+    { "id": 7, "name": "马頔", "songCount": 33, "scoreCount": 96, "icon": "zj-guitar" },
+    { "id": 8, "name": "蔡健雅", "songCount": 118, "scoreCount": 452, "icon": "zj-me" },
+    { "id": 9, "name": "陈奕迅", "songCount": 205, "scoreCount": 918, "icon": "zj-me" },
+    { "id": 10, "name": "卓文萱", "songCount": 62, "scoreCount": 173, "icon": "zj-me" }
+  ]
+}

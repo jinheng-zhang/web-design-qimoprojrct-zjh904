@@ -2,7 +2,7 @@
  * 有谱么 APP 一比一复刻 · 搜索页脚本
  * 姓名：张敬恒  学号：24001010904  课程：高级网页设计 I
  * 数据接口：data/songs.json（曲名/歌手实时模糊检索）
- * 功能：热门搜索、搜索历史（本地存储）、输入防抖实时结果
+ * 功能：搜索历史（本地存储）、热门搜索、输入防抖实时结果
  * ============================================================ */
 (function () {
   'use strict';
@@ -23,20 +23,20 @@
     renderHistory();
   }
 
+  function chipHTML(keyword) {
+    return '<button class="zhangjingheng_hotchip" data-keyword="' + yoopu.escapeHTML(keyword) + '">' + yoopu.escapeHTML(keyword) + '</button>';
+  }
+
   function renderHistory() {
     var history = getHistory();
     yoopu.$('#zhangjingheng_history_sec').style.display = history.length ? '' : 'none';
-    yoopu.$('#zhangjingheng_history_list').innerHTML = history.map(function (k) {
-      return '<button class="zj_chip" data-keyword="' + yoopu.escapeHTML(k) + '">' + yoopu.escapeHTML(k) + '</button>';
-    }).join('');
-    bindKeywordChips(yoopu.$$('#zhangjingheng_history_list .zj_chip'));
+    yoopu.$('#zhangjingheng_history_list').innerHTML = history.map(chipHTML).join('');
+    bindKeywordChips(yoopu.$$('#zhangjingheng_history_list .zhangjingheng_hotchip'));
   }
 
   function renderHot() {
-    yoopu.$('#zhangjingheng_hot_list').innerHTML = hotSearch.map(function (k) {
-      return '<button class="zj_chip" data-keyword="' + yoopu.escapeHTML(k) + '">' + yoopu.escapeHTML(k) + '</button>';
-    }).join('');
-    bindKeywordChips(yoopu.$$('#zhangjingheng_hot_list .zj_chip'));
+    yoopu.$('#zhangjingheng_hot_list').innerHTML = hotSearch.map(chipHTML).join('');
+    bindKeywordChips(yoopu.$$('#zhangjingheng_hot_list .zhangjingheng_hotchip'));
   }
 
   function bindKeywordChips(chips) {
@@ -50,7 +50,7 @@
 
   /* 实时搜索（防抖 200ms） */
   function doSearch(keyword) {
-    keyword = keyword.trim();
+    keyword = (keyword || '').trim();
     if (!keyword) {
       yoopu.$('#zhangjingheng_search_discover').style.display = '';
       yoopu.$('#zhangjingheng_result_sec').style.display = 'none';
@@ -97,6 +97,8 @@
     hotSearch = data.hotSearch || [];
     renderHot();
     renderHistory();
+    /* 进入页面自动聚焦搜索框 */
+    yoopu.$('#zhangjingheng_search_input').focus();
   }).catch(function (err) {
     console.error('songs 接口失败', err);
   });

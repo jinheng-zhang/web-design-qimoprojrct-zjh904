@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>有谱么 · 我的收藏 — 张敬恒 24001010904</title>
+  <title>有谱么 · 收藏 — 张敬恒 24001010904</title>
   <link rel="icon" type="image/svg+xml" href="assets/images/logo.svg">
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/pages.css">
@@ -27,38 +27,80 @@
     <button class="zhangjingheng_header_btn" id="zhangjingheng_btn_back" aria-label="返回">
       <svg class="zj_ic"><use href="#zj-back"/></svg>
     </button>
-    <div class="zhangjingheng_header_title">我的收藏</div>
+    <div class="zhangjingheng_header_title">收藏</div>
     <button class="zhangjingheng_header_btn" id="zhangjingheng_btn_manage" aria-label="管理收藏">
       <span style="font-size:14px" id="zhangjingheng_manage_text">管理</span>
     </button>
   </header>
 
-  <main class="zhangjingheng_page">
+  <main class="zhangjingheng_page" id="zhangjingheng_fav_page">
     <div class="zhangjingheng_content">
-      <!-- 收藏列表 -->
-      <div class="zhangjingheng_section" style="margin-top:12px">
-        <div class="zj_card" style="padding:0;overflow:hidden" id="zhangjingheng_fav_list"></div>
+
+      <!-- 练琴统计 -->
+      <section class="zhangjingheng_practice_hero">
+        <div class="zhangjingheng_ring">
+          <svg width="96" height="96" viewBox="0 0 96 96">
+            <circle class="zhangjingheng_ring_track" cx="48" cy="48" r="40" fill="none" stroke-width="9"/>
+            <circle class="zhangjingheng_ring_fill" id="zhangjingheng_ring_fill" cx="48" cy="48" r="40" fill="none" stroke-width="9"
+              stroke-dasharray="251.3" stroke-dashoffset="251.3"/>
+          </svg>
+          <div class="zhangjingheng_ring_text">
+            <small>本周已练</small>
+            <b id="zhangjingheng_ring_min">0</b>
+            <small>分钟</small>
+          </div>
+        </div>
+        <div class="zhangjingheng_month">
+          <small>本月练琴</small>
+          <div class="zhangjingheng_month_row">
+            <b id="zhangjingheng_month_days">0</b>
+            <span class="zj_text_sm">天</span>
+            <svg class="zj_ic"><use href="#zj-chevron"/></svg>
+          </div>
+          <small id="zhangjingheng_month_min" style="display:block;margin-top:2px">累计 0 分钟</small>
+        </div>
+      </section>
+
+      <!-- 收藏选项卡 -->
+      <div class="zhangjingheng_favtabs">
+        <button class="zhangjingheng_favtab zj_active" data-favtab="score">曲谱</button>
+        <button class="zhangjingheng_favtab" data-favtab="playlist">谱单</button>
+        <button class="zhangjingheng_favtab" data-favtab="recent">最近浏览</button>
+        <button class="zhangjingheng_favsort" id="zhangjingheng_fav_sort" aria-label="排序">
+          <svg class="zj_ic zj_ic_sm"><use href="#zj-sortupdown"/></svg>
+        </button>
       </div>
+
+      <!-- 列表区 -->
+      <div id="zhangjingheng_fav_list"></div>
+
+      <p class="zhangjingheng_refresh_tip" id="zhangjingheng_refresh_tip">下拉刷新</p>
+
     </div>
   </main>
 
-  <!-- 底部导航 -->
+  <!-- 右下 + 按钮 -->
+  <button class="zhangjingheng_fab zj_above_tabbar" id="zhangjingheng_fav_add" aria-label="新建">
+    <svg class="zj_ic"><use href="#zj-plus"/></svg>
+  </button>
+
+  <!-- 底部导航：发现 / 收藏 / 搜索 / 谱豆 / 我 -->
   <nav class="zhangjingheng_tabbar" aria-label="底部导航">
     <div class="zhangjingheng_tabbar_items">
       <a class="zhangjingheng_tabbar_item" href="index.html">
-        <svg class="zj_ic"><use href="#zj-home"/></svg><span>发现</span>
-      </a>
-      <a class="zhangjingheng_tabbar_item" href="community.html">
-        <svg class="zj_ic"><use href="#zj-community"/></svg><span>社区</span>
+        <svg class="zj_ic"><use href="#zj-discover"/></svg><span>发现</span>
       </a>
       <a class="zhangjingheng_tabbar_item" href="favorite.html">
-        <svg class="zj_ic"><use href="#zj-heart"/></svg><span>收藏</span>
+        <svg class="zj_ic"><use href="#zj-collect"/></svg><span>收藏</span>
+      </a>
+      <a class="zhangjingheng_tabbar_item zhangjingheng_tabbar_search" href="search.html">
+        <span class="zhangjingheng_searchbtn"><svg class="zj_ic"><use href="#zj-search"/></svg></span>
       </a>
       <a class="zhangjingheng_tabbar_item" href="pudou.html">
         <svg class="zj_ic"><use href="#zj-bean"/></svg><span>谱豆</span>
       </a>
       <a class="zhangjingheng_tabbar_item" href="mine.html">
-        <svg class="zj_ic"><use href="#zj-user"/></svg><span>我的</span>
+        <svg class="zj_ic"><use href="#zj-me"/></svg><span>我</span>
       </a>
     </div>
     <div class="zhangjingheng_homebar"></div>
