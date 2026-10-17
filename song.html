@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>有谱么 · 曲谱详情 — 张敬恒 24001010904</title>
+  <link rel="icon" type="image/svg+xml" href="assets/images/logo.svg">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <link rel="stylesheet" href="css/song.css">
+</head>
+<body>
+<!-- 张敬恒 24001010904 · 内容页面（三级页面）：曲谱详情 -->
+<div class="zhangjingheng_phone">
+
+  <!-- 状态栏 -->
+  <div class="zhangjingheng_statusbar">
+    <span>9:41</span>
+    <span class="zhangjingheng_statusbar_icons">
+      <svg class="zj_ic"><use href="#zj-signal"/></svg>
+      <svg class="zj_ic"><use href="#zj-wifi"/></svg>
+      <svg class="zj_ic"><use href="#zj-battery"/></svg>
+    </span>
+  </div>
+
+  <!-- 页面头部 -->
+  <header class="zhangjingheng_header">
+    <button class="zhangjingheng_header_btn" id="zhangjingheng_btn_back" aria-label="返回">
+      <svg class="zj_ic"><use href="#zj-back"/></svg>
+    </button>
+    <div class="zhangjingheng_header_title" id="zhangjingheng_header_title">曲谱详情</div>
+    <button class="zhangjingheng_header_btn" id="zhangjingheng_btn_share" aria-label="分享">
+      <svg class="zj_ic"><use href="#zj-share"/></svg>
+    </button>
+    <button class="zhangjingheng_header_btn" id="zhangjingheng_btn_print" aria-label="打印">
+      <svg class="zj_ic"><use href="#zj-print"/></svg>
+    </button>
+  </header>
+
+  <!-- 页面滚动区 -->
+  <main class="zhangjingheng_page" id="zhangjingheng_page">
+    <div class="zhangjingheng_content">
+
+      <!-- 曲谱信息 -->
+      <section class="zhangjingheng_song_hero" id="zhangjingheng_song_hero"></section>
+
+      <!-- 曲谱控制条：曲调 / 变调夹 / 拍速 / 显示 -->
+      <div class="zhangjingheng_song_controls">
+        <button class="zhangjingheng_ctrl" id="zhangjingheng_ctrl_key">
+          <svg class="zj_ic"><use href="#zj-transpose"/></svg>
+          <b id="zhangjingheng_key_val">C</b><span>曲调</span>
+        </button>
+        <button class="zhangjingheng_ctrl" id="zhangjingheng_ctrl_capo">
+          <svg class="zj_ic"><use href="#zj-capo"/></svg>
+          <b id="zhangjingheng_capo_val">0</b><span>变调夹</span>
+        </button>
+        <button class="zhangjingheng_ctrl" id="zhangjingheng_ctrl_tempo">
+          <svg class="zj_ic"><use href="#zj-tempo"/></svg>
+          <b id="zhangjingheng_tempo_val">92</b><span>拍速</span>
+        </button>
+        <button class="zhangjingheng_ctrl" id="zhangjingheng_ctrl_display">
+          <svg class="zj_ic"><use href="#zj-eye"/></svg>
+          <b id="zhangjingheng_display_val">名称</b><span>显示</span>
+        </button>
+      </div>
+
+      <!-- 段落进度条 + 练琴计时 -->
+      <div class="zhangjingheng_song_progress">
+        <span class="zhangjingheng_progress_label" id="zhangjingheng_progress_label">前奏</span>
+        <div class="zhangjingheng_progress_track"><div class="zhangjingheng_progress_fill" id="zhangjingheng_progress_fill"></div></div>
+        <span class="zhangjingheng_progress_label" id="zhangjingheng_practice_clock">00:00</span>
+      </div>
+      <div class="zhangjingheng_sections" id="zhangjingheng_sections"></div>
+
+      <!-- 练琴时长与谱豆提示 -->
+      <div class="zhangjingheng_practice">
+        <svg class="zj_ic zj_ic_sm"><use href="#zj-clock"/></svg>
+        <span>本次练琴 <b id="zhangjingheng_practice_time">00:00</b></span>
+        <span class="zj_flex1" style="text-align:right">可领谱豆 <b id="zhangjingheng_practice_beans">0</b></span>
+      </div>
+
+      <!-- 曲谱正文 -->
+      <article class="zhangjingheng_score" id="zhangjingheng_score"></article>
+
+    </div>
+  </main>
+
+  <!-- 自动滚屏悬浮按钮 -->
+  <button class="zhangjingheng_scrollfab" id="zhangjingheng_scroll_fab" aria-label="自动滚屏">
+    <svg class="zj_ic"><use href="#zj-scroll"/></svg>
+  </button>
+
+  <!-- 底部动作面板 -->
+  <div class="zhangjingheng_mask" id="zhangjingheng_mask"></div>
+  <div class="zhangjingheng_sheet" id="zhangjingheng_sheet">
+    <div class="zhangjingheng_sheet_grip"></div>
+    <div class="zhangjingheng_sheet_title" id="zhangjingheng_sheet_title"></div>
+    <div id="zhangjingheng_sheet_body"></div>
+  </div>
+
+  <div class="zhangjingheng_homebar" style="margin:8px auto 10px"></div>
+</div>
+
+<script src="js/common.js"></script>
+<script src="js/song.js"></script>
+</body>
+</html>
