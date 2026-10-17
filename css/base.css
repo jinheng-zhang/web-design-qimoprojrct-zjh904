@@ -1,0 +1,280 @@
+/* ============================================================
+ * 有谱么 APP 一比一复刻 · 公共基础样式
+ * 姓名：张敬恒  学号：24001010904  课程：高级网页设计 I
+ * 说明：设计变量、手机外壳、状态栏、底部导航、页面通用组件
+ * ============================================================ */
+
+/* ---------- 设计变量 ---------- */
+:root {
+  --zj-red: #d63c2f;          /* 品牌主色 · 曲谱红 */
+  --zj-red-deep: #b52f24;     /* 主色按压态 */
+  --zj-paper: #f7f4ee;        /* 曲谱纸底色 */
+  --zj-card: #ffffff;         /* 卡片底色 */
+  --zj-ink: #2a2521;          /* 主文字 · 墨色 */
+  --zj-ink-2: #8a8178;        /* 次要文字 */
+  --zj-ink-3: #b9b1a6;        /* 辅助文字 */
+  --zj-line: #ece6dc;         /* 分隔线 */
+  --zj-gold: #c9973f;         /* 谱豆金 */
+  --zj-shadow: 0 2px 12px rgba(42, 37, 33, 0.08);
+  --zj-radius: 14px;
+}
+
+/* ---------- 基础重置 ---------- */
+* { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html { font-size: 16px; }
+body {
+  font-family: -apple-system, "PingFang SC", "HarmonyOS Sans SC", "Microsoft YaHei", sans-serif;
+  background: #e7e1d6;
+  color: var(--zj-ink);
+  line-height: 1.6;
+}
+img, svg { display: block; }
+a { color: inherit; text-decoration: none; }
+button { font-family: inherit; border: none; background: none; cursor: pointer; color: inherit; padding: 0; }
+input, textarea { font-family: inherit; outline: none; border: none; background: none; color: inherit; }
+ul, ol { list-style: none; }
+
+/* ---------- 图标默认尺寸 ---------- */
+.zj_ic { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+.zj_ic_sm { width: 16px; height: 16px; }
+.zj_ic_lg { width: 28px; height: 28px; }
+.zj_ic_fill { fill: currentColor; stroke: none; }
+
+/* ============================================================
+ * 手机外壳：桌面端呈现为手机，移动端自动全屏
+ * ============================================================ */
+.zhangjingheng_phone {
+  position: relative;
+  width: 100%;
+  max-width: 400px;
+  margin: 0 auto;
+  min-height: 100vh;
+  background: var(--zj-paper);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+@media (min-width: 560px) {
+  body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 28px 0;
+    background: radial-gradient(circle at 30% 20%, #4a4238, #2a2521 70%);
+  }
+  .zhangjingheng_phone {
+    height: min(858px, calc(100vh - 56px));
+    min-height: 0;
+    border-radius: 46px;
+    box-shadow: 0 0 0 12px #17140f, 0 0 0 14px #453f37, 0 36px 70px rgba(0, 0, 0, 0.45);
+  }
+}
+
+/* ---------- 状态栏 ---------- */
+.zhangjingheng_statusbar {
+  height: 46px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 26px 0 30px;
+  font-size: 14px;
+  font-weight: 600;
+  background: var(--zj-card);
+  position: relative;
+  z-index: 20;
+}
+.zhangjingheng_statusbar_icons { display: flex; align-items: center; gap: 5px; }
+.zhangjingheng_statusbar_icons .zj_ic { width: 17px; height: 17px; }
+
+/* ---------- 页面滚动容器 ---------- */
+.zhangjingheng_page { flex: 1; overflow-y: auto; overflow-x: hidden; position: relative; }
+.zhangjingheng_content { padding-bottom: 28px; }
+
+/* ---------- 底部导航（发现/社区/收藏/谱豆/我的） ---------- */
+.zhangjingheng_tabbar {
+  position: relative;
+  background: var(--zj-card);
+  border-top: 1px solid var(--zj-line);
+  padding: 8px 6px 0;
+  z-index: 20;
+}
+.zhangjingheng_tabbar_items { display: flex; }
+.zhangjingheng_tabbar_item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  font-size: 10px;
+  color: var(--zj-ink-2);
+  padding-bottom: 6px;
+}
+.zhangjingheng_tabbar_item.zj_active { color: var(--zj-red); font-weight: 600; }
+.zhangjingheng_tabbar_item.zj_active .zj_ic { stroke-width: 2.2; }
+.zhangjingheng_homebar {
+  width: 130px;
+  height: 5px;
+  border-radius: 3px;
+  background: var(--zj-ink);
+  opacity: 0.85;
+  margin: 0 auto 8px;
+}
+
+/* ---------- 页面头部 ---------- */
+.zhangjingheng_header {
+  height: 50px;
+  display: flex;
+  align-items: center;
+  padding: 0 6px;
+  background: var(--zj-card);
+  border-bottom: 1px solid var(--zj-line);
+  position: sticky;
+  top: 0;
+  z-index: 15;
+}
+.zhangjingheng_header_title { flex: 1; text-align: center; font-size: 16px; font-weight: 600; }
+.zhangjingheng_header_btn {
+  width: 44px; height: 44px;
+  display: flex; align-items: center; justify-content: center;
+  color: var(--zj-ink);
+}
+.zhangjingheng_header_btn:active { opacity: 0.5; }
+
+/* ---------- 通用组件 ---------- */
+.zhangjingheng_section { margin: 18px 14px 0; }
+.zhangjingheng_section_head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+.zhangjingheng_section_title { font-size: 17px; font-weight: 700; display: flex; align-items: center; gap: 7px; }
+.zhangjingheng_section_title::before { content: ""; width: 4px; height: 16px; border-radius: 2px; background: var(--zj-red); }
+.zhangjingheng_section_more { font-size: 12px; color: var(--zj-ink-2); display: flex; align-items: center; gap: 2px; }
+
+.zj_card {
+  background: var(--zj-card);
+  border-radius: var(--zj-radius);
+  box-shadow: var(--zj-shadow);
+  padding: 14px;
+}
+
+.zj_btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 40px;
+  padding: 0 20px;
+  border-radius: 20px;
+  font-size: 14px;
+  font-weight: 600;
+  background: var(--zj-red);
+  color: #fff;
+}
+.zj_btn:active { background: var(--zj-red-deep); }
+.zj_btn_plain { background: #f6ece9; color: var(--zj-red); }
+.zj_btn_block { display: flex; width: 100%; }
+.zj_btn[disabled] { background: var(--zj-ink-3); pointer-events: none; }
+
+.zj_chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 30px;
+  padding: 0 13px;
+  border-radius: 15px;
+  background: #f1ede4;
+  font-size: 13px;
+  color: var(--zj-ink);
+}
+.zj_chip.zj_active { background: var(--zj-red); color: #fff; font-weight: 600; }
+
+.zj_tag {
+  display: inline-block;
+  padding: 1px 8px;
+  border-radius: 4px;
+  font-size: 11px;
+  background: #f6ece9;
+  color: var(--zj-red);
+  margin-right: 6px;
+}
+
+.zj_row { display: flex; align-items: center; gap: 10px; }
+.zj_flex1 { flex: 1; min-width: 0; }
+.zj_ellipsis { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.zj_text_2 { font-size: 13px; color: var(--zj-ink-2); }
+.zj_text_sm { font-size: 12px; color: var(--zj-ink-2); }
+
+/* ---------- Toast 轻提示 ---------- */
+.zhangjingheng_toast {
+  position: absolute;
+  left: 50%;
+  top: 45%;
+  transform: translate(-50%, -50%) scale(0.9);
+  background: rgba(30, 26, 22, 0.88);
+  color: #fff;
+  font-size: 14px;
+  padding: 10px 20px;
+  border-radius: 10px;
+  z-index: 200;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s, transform 0.25s;
+  max-width: 80%;
+  text-align: center;
+}
+.zhangjingheng_toast.zj_show { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+
+/* ---------- 骨架屏加载 ---------- */
+.zj_skeleton {
+  border-radius: 8px;
+  background: linear-gradient(90deg, #efeae0 25%, #f7f3ea 50%, #efeae0 75%);
+  background-size: 200% 100%;
+  animation: zj_loading 1.2s infinite;
+}
+@keyframes zj_loading { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
+
+/* ---------- 空状态 ---------- */
+.zj_empty { text-align: center; padding: 60px 0; color: var(--zj-ink-3); }
+.zj_empty .zj_ic { width: 52px; height: 52px; margin: 0 auto 10px; }
+
+/* ---------- 列表行 ---------- */
+.zj_listrow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 14px;
+  background: var(--zj-card);
+}
+.zj_listrow + .zj_listrow { border-top: 1px solid var(--zj-line); }
+.zj_listrow_icon {
+  width: 36px; height: 36px;
+  border-radius: 10px;
+  background: #f6ece9;
+  color: var(--zj-red);
+  display: flex; align-items: center; justify-content: center;
+  flex: none;
+}
+.zj_listrow_arrow { color: var(--zj-ink-3); }
+
+/* ---------- 弹层（底部动作面板） ---------- */
+.zhangjingheng_mask {
+  position: absolute;
+  inset: 0;
+  background: rgba(20, 17, 14, 0.5);
+  z-index: 100;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s;
+}
+.zhangjingheng_mask.zj_show { opacity: 1; pointer-events: auto; }
+.zhangjingheng_sheet {
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  background: var(--zj-card);
+  border-radius: 20px 20px 0 0;
+  z-index: 101;
+  transform: translateY(100%);
+  transition: transform 0.3s;
+  padding: 8px 0 18px;
+}
+.zhangjingheng_sheet.zj_show { transform: translateY(0); }
+.zhangjingheng_sheet_title { text-align: center; font-size: 15px; font-weight: 600; padding: 12px 0 6px; }
+.zhangjingheng_sheet_grip { width: 36px; height: 4px; border-radius: 2px; background: var(--zj-line); margin: 8px auto 0; }

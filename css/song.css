@@ -1,0 +1,111 @@
+/* ============================================================
+ * 有谱么 APP 一比一复刻 · 曲谱详情页样式（转调/变调夹/拍速/图示/级数/自动滚屏）
+ * 姓名：张敬恒  学号：24001010904  课程：高级网页设计 I
+ * ============================================================ */
+
+/* ---------- 曲谱信息头 ---------- */
+.zhangjingheng_song_hero { display: flex; gap: 14px; padding: 16px 14px; background: var(--zj-card); }
+.zhangjingheng_song_hero img { width: 104px; height: 104px; border-radius: 12px; object-fit: cover; box-shadow: var(--zj-shadow); flex: none; }
+.zhangjingheng_song_hero h2 { font-size: 19px; font-weight: 800; }
+.zhangjingheng_song_artist { font-size: 13px; color: var(--zj-ink-2); margin: 3px 0 8px; }
+.zhangjingheng_song_stats { font-size: 12px; color: var(--zj-ink-3); display: flex; gap: 14px; margin-top: 8px; }
+.zhangjingheng_song_hero_btns { margin-top: auto; display: flex; gap: 8px; }
+.zhangjingheng_song_hero_btns .zj_btn { height: 34px; padding: 0 14px; font-size: 13px; border-radius: 17px; }
+
+/* ---------- 曲谱控制条（转调/变调夹/拍速/显示） ---------- */
+.zhangjingheng_song_controls { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 14px; }
+.zhangjingheng_ctrl {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+  background: var(--zj-card); border-radius: 12px; padding: 10px 0 8px;
+  box-shadow: var(--zj-shadow); font-size: 11px; color: var(--zj-ink-2);
+}
+.zhangjingheng_ctrl:active { background: #faf3ef; }
+.zhangjingheng_ctrl .zj_ic { color: var(--zj-red); }
+.zhangjingheng_ctrl b { font-size: 14px; color: var(--zj-ink); font-weight: 700; }
+
+/* ---------- 段落进度条 ---------- */
+.zhangjingheng_song_progress { display: flex; align-items: center; gap: 8px; padding: 0 14px; }
+.zhangjingheng_progress_track { flex: 1; height: 6px; border-radius: 3px; background: #e9e2d5; position: relative; overflow: hidden; }
+.zhangjingheng_progress_fill { position: absolute; left: 0; top: 0; bottom: 0; width: 0; border-radius: 3px; background: var(--zj-red); transition: width 0.2s; }
+.zhangjingheng_progress_label { font-size: 11px; color: var(--zj-ink-2); white-space: nowrap; }
+.zhangjingheng_sections { display: flex; gap: 8px; overflow-x: auto; padding: 12px 14px 2px; scrollbar-width: none; }
+.zhangjingheng_sections::-webkit-scrollbar { display: none; }
+.zhangjingheng_sec_chip {
+  flex: none; height: 28px; padding: 0 13px; border-radius: 14px;
+  background: #f1ede4; font-size: 12px; color: var(--zj-ink);
+  display: inline-flex; align-items: center; gap: 4px;
+}
+.zhangjingheng_sec_chip.zj_active { background: var(--zj-red); color: #fff; font-weight: 600; }
+
+/* ---------- 练琴计时 ---------- */
+.zhangjingheng_practice {
+  margin: 12px 14px 0;
+  display: flex; align-items: center; gap: 8px;
+  background: linear-gradient(100deg, #f9efe6, #f6ece9);
+  border-radius: 12px; padding: 10px 14px;
+  font-size: 13px; color: var(--zj-ink);
+}
+.zhangjingheng_practice b { color: var(--zj-red); font-size: 15px; font-variant-numeric: tabular-nums; }
+.zhangjingheng_practice .zj_ic { color: var(--zj-red); }
+
+/* ---------- 曲谱正文 ---------- */
+.zhangjingheng_score { background: var(--zj-card); margin: 14px; border-radius: var(--zj-radius); box-shadow: var(--zj-shadow); padding: 20px 16px 90px; }
+.zhangjingheng_songsec { margin-bottom: 28px; }
+.zhangjingheng_songsec_title {
+  display: flex; align-items: center; gap: 8px;
+  font-size: 13px; font-weight: 700; color: var(--zj-red);
+  margin-bottom: 14px;
+}
+.zhangjingheng_songsec_title::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--zj-red); }
+.zhangjingheng_songsec_title span { font-size: 11px; color: var(--zj-ink-3); font-weight: 400; }
+.zhangjingheng_line { margin-bottom: 16px; }
+.zhangjingheng_line:last-child { margin-bottom: 0; }
+.zhangjingheng_seg { display: inline-block; position: relative; padding-top: 21px; vertical-align: top; }
+.zhangjingheng_seg_chord {
+  position: absolute; top: 0; left: 0;
+  font-size: 13px; font-weight: 700; color: var(--zj-red);
+  font-family: "DIN Alternate", "Arial Narrow", Arial, sans-serif;
+  white-space: nowrap;
+}
+.zhangjingheng_seg_chord svg { display: block; }
+.zhangjingheng_seg_text { font-size: 16px; line-height: 1.7; letter-spacing: 0.5px; }
+.zhangjingheng_line.zj_inst .zhangjingheng_seg { padding-top: 0; }
+.zhangjingheng_line.zj_inst .zhangjingheng_seg_chord { position: static; margin-right: 14px; font-size: 15px; }
+.zhangjingheng_line.zj_inst .zhangjingheng_seg_text { display: none; }
+
+/* ---------- 自动滚屏悬浮按钮 ---------- */
+.zhangjingheng_scrollfab {
+  position: absolute; right: 16px; bottom: 104px;
+  width: 48px; height: 48px; border-radius: 50%;
+  background: var(--zj-red); color: #fff;
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 6px 16px rgba(214, 60, 47, 0.4);
+  z-index: 40;
+  transition: transform 0.2s;
+}
+.zhangjingheng_scrollfab:active { transform: scale(0.9); }
+.zhangjingheng_scrollfab.zj_scrolling { background: var(--zj-ink); }
+
+/* ---------- 底部动作面板选项 ---------- */
+.zhangjingheng_optrow { display: flex; align-items: center; gap: 12px; padding: 14px 18px; font-size: 15px; }
+.zhangjingheng_optrow + .zhangjingheng_optrow { border-top: 1px solid var(--zj-line); }
+.zhangjingheng_optrow .zj_ic { color: var(--zj-red); }
+.zhangjingheng_optrow.zj_active { color: var(--zj-red); font-weight: 700; }
+.zhangjingheng_optrow.zj_active::after { content: "✓"; margin-left: auto; color: var(--zj-red); font-weight: 700; }
+.zhangjingheng_stepper { display: flex; align-items: center; justify-content: center; gap: 22px; padding: 18px 0 22px; }
+.zhangjingheng_stepper button {
+  width: 44px; height: 44px; border-radius: 50%;
+  background: #f6ece9; color: var(--zj-red);
+  display: flex; align-items: center; justify-content: center;
+}
+.zhangjingheng_stepper_val { font-size: 30px; font-weight: 800; min-width: 74px; text-align: center; }
+.zhangjingheng_stepper_val small { display: block; font-size: 11px; color: var(--zj-ink-2); font-weight: 400; }
+.zhangjingheng_speedrows { padding: 8px 18px 18px; }
+.zhangjingheng_speedrow { display: flex; align-items: center; gap: 12px; padding: 11px 0; font-size: 14px; }
+.zhangjingheng_speedrow + .zhangjingheng_speedrow { border-top: 1px solid var(--zj-line); }
+.zhangjingheng_speedrow.zj_active { color: var(--zj-red); font-weight: 700; }
+.zhangjingheng_speedrow.zj_active::after { content: "✓"; margin-left: auto; }
+.zhangjingheng_tempo_slider { padding: 10px 18px 22px; }
+.zhangjingheng_tempo_slider input[type="range"] { width: 100%; accent-color: var(--zj-red); height: 32px; }
+.zhangjingheng_tempo_val { text-align: center; font-size: 24px; font-weight: 800; }
+.zhangjingheng_tempo_val small { font-size: 12px; color: var(--zj-ink-2); font-weight: 400; margin-left: 4px; }
