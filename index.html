@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>有谱么 · 发现 — 张敬恒 24001010904</title>
+  <link rel="icon" type="image/svg+xml" href="assets/images/logo.svg">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+<!-- 张敬恒 24001010904 · 网站首页（一级页面）：发现 -->
+<div class="zhangjingheng_phone">
+
+  <!-- 状态栏 -->
+  <div class="zhangjingheng_statusbar">
+    <span>9:41</span>
+    <span class="zhangjingheng_statusbar_icons">
+      <svg class="zj_ic"><use href="#zj-signal"/></svg>
+      <svg class="zj_ic"><use href="#zj-wifi"/></svg>
+      <svg class="zj_ic"><use href="#zj-battery"/></svg>
+    </span>
+  </div>
+
+  <!-- 页面滚动区 -->
+  <main class="zhangjingheng_page">
+    <div class="zhangjingheng_content">
+
+      <!-- 顶部：品牌 + 搜索入口 -->
+      <header class="zhangjingheng_index_top">
+        <a class="zhangjingheng_logo" href="index.html">
+          <img src="assets/images/logo.svg" alt="有谱么图标">
+          <span>有谱么</span>
+        </a>
+        <a class="zhangjingheng_searchbox" href="search.html">
+          <svg class="zj_ic zj_ic_sm"><use href="#zj-search"/></svg>
+          <span>搜歌曲 / 歌手 / 谱友</span>
+        </a>
+        <button class="zhangjingheng_header_btn" id="zhangjingheng_msg_btn" aria-label="消息">
+          <svg class="zj_ic"><use href="#zj-comment"/></svg>
+        </button>
+      </header>
+
+      <!-- 轮播图 -->
+      <section class="zhangjingheng_banner" id="zhangjingheng_banner" aria-label="推荐横幅">
+        <div class="zhangjingheng_banner_track" id="zhangjingheng_banner_track"></div>
+        <div class="zhangjingheng_banner_dots" id="zhangjingheng_banner_dots"></div>
+      </section>
+
+      <!-- 工具箱：和弦查询 / 节拍器 / 调音器 / 排行榜 -->
+      <nav class="zhangjingheng_quick" aria-label="工具箱">
+        <a class="zhangjingheng_quick_item" href="category.html#chords">
+          <i><svg class="zj_ic zj_ic_lg"><use href="#zj-chord"/></svg></i>
+          <span>和弦查询</span>
+        </a>
+        <a class="zhangjingheng_quick_item" href="metronome.html">
+          <i><svg class="zj_ic zj_ic_lg"><use href="#zj-metronome"/></svg></i>
+          <span>节拍器</span>
+        </a>
+        <a class="zhangjingheng_quick_item" id="zhangjingheng_tuner_entry">
+          <i><svg class="zj_ic zj_ic_lg"><use href="#zj-tuner"/></svg></i>
+          <span>调音器</span>
+        </a>
+        <a class="zhangjingheng_quick_item" href="ranking.html">
+          <i><svg class="zj_ic zj_ic_lg"><use href="#zj-trophy"/></svg></i>
+          <span>排行榜</span>
+        </a>
+      </nav>
+
+      <!-- 每日推荐 -->
+      <section class="zhangjingheng_section">
+        <div class="zhangjingheng_section_head">
+          <h2 class="zhangjingheng_section_title">每日推荐</h2>
+          <button class="zhangjingheng_section_more" id="zhangjingheng_pick_refresh">
+            换一批 <svg class="zj_ic zj_ic_sm"><use href="#zj-refresh"/></svg>
+          </button>
+        </div>
+        <div class="zj_card zhangjingheng_pick" id="zhangjingheng_pick"></div>
+      </section>
+
+      <!-- 热门曲谱（横向滑动） -->
+      <section class="zhangjingheng_section">
+        <div class="zhangjingheng_section_head">
+          <h2 class="zhangjingheng_section_title">热门曲谱</h2>
+          <a class="zhangjingheng_section_more" href="ranking.html">完整榜单 <svg class="zj_ic zj_ic_sm"><use href="#zj-chevron"/></svg></a>
+        </div>
+      </section>
+      <div class="zhangjingheng_hotscroll" id="zhangjingheng_hotscroll"></div>
+
+      <!-- 乐器分类 -->
+      <section class="zhangjingheng_section">
+        <div class="zhangjingheng_section_head">
+          <h2 class="zhangjingheng_section_title">乐器分类</h2>
+          <a class="zhangjingheng_section_more" href="category.html">全部 <svg class="zj_ic zj_ic_sm"><use href="#zj-chevron"/></svg></a>
+        </div>
+        <div class="zhangjingheng_catgrid" id="zhangjingheng_catgrid"></div>
+      </section>
+
+      <!-- 社区精选 -->
+      <section class="zhangjingheng_section">
+        <div class="zhangjingheng_section_head">
+          <h2 class="zhangjingheng_section_title">社区精选</h2>
+          <a class="zhangjingheng_section_more" href="community.html">更多动态 <svg class="zj_ic zj_ic_sm"><use href="#zj-chevron"/></svg></a>
+        </div>
+        <div class="zj_card" id="zhangjingheng_cposts"></div>
+      </section>
+
+      <!-- 练琴榜入口 -->
+      <section class="zhangjingheng_section">
+        <a class="zj_card zhangjingheng_rankstrip" href="ranking.html">
+          <span class="zhangjingheng_rankstrip_title">
+            <svg class="zj_ic zj_ic_sm"><use href="#zj-fire"/></svg>本周练琴榜
+          </span>
+          <span class="zhangjingheng_rankstrip_avatars" id="zhangjingheng_rankstrip_avatars"></span>
+          <span class="zj_text_sm zj_flex1" style="text-align:right">和 3.2 万琴友一起练琴</span>
+          <svg class="zj_ic zj_ic_sm"><use href="#zj-chevron"/></svg>
+        </a>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- 底部导航 -->
+  <nav class="zhangjingheng_tabbar" aria-label="底部导航">
+    <div class="zhangjingheng_tabbar_items">
+      <a class="zhangjingheng_tabbar_item" href="index.html">
+        <svg class="zj_ic"><use href="#zj-home"/></svg><span>发现</span>
+      </a>
+      <a class="zhangjingheng_tabbar_item" href="community.html">
+        <svg class="zj_ic"><use href="#zj-community"/></svg><span>社区</span>
+      </a>
+      <a class="zhangjingheng_tabbar_item" href="favorite.html">
+        <svg class="zj_ic"><use href="#zj-heart"/></svg><span>收藏</span>
+      </a>
+      <a class="zhangjingheng_tabbar_item" href="pudou.html">
+        <svg class="zj_ic"><use href="#zj-bean"/></svg><span>谱豆</span>
+      </a>
+      <a class="zhangjingheng_tabbar_item" href="mine.html">
+        <svg class="zj_ic"><use href="#zj-user"/></svg><span>我的</span>
+      </a>
+    </div>
+    <div class="zhangjingheng_homebar"></div>
+  </nav>
+
+</div>
+
+<script src="js/common.js"></script>
+<script src="js/index.js"></script>
+</body>
+</html>
