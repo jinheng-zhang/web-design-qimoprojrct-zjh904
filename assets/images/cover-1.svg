@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
+  <defs>
+    <linearGradient id="zj-c1" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e05a48"/>
+      <stop offset="1" stop-color="#a3231b"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="300" fill="url(#zj-c1)"/>
+  <g stroke="rgba(255,255,255,.28)" stroke-width="3">
+    <line x1="0" y1="70" x2="400" y2="70"/>
+    <line x1="0" y1="105" x2="400" y2="105"/>
+    <line x1="0" y1="140" x2="400" y2="140"/>
+    <line x1="0" y1="175" x2="400" y2="175"/>
+    <line x1="0" y1="210" x2="400" y2="210"/>
+  </g>
+  <g fill="none" stroke="#ffffff" stroke-width="9" stroke-linecap="round">
+    <path d="M150 190 V90"/>
+    <path d="M240 175 V70"/>
+    <path d="M150 98 L240 78"/>
+  </g>
+  <ellipse cx="131" cy="192" rx="24" ry="19" fill="#ffffff"/>
+  <ellipse cx="221" cy="177" rx="24" ry="19" fill="#ffffff"/>
+  <circle cx="330" cy="80" r="7" fill="rgba(255,255,255,.85)"/>
+  <circle cx="352" cy="110" r="5" fill="rgba(255,255,255,.6)"/>
+  <circle cx="318" cy="122" r="4" fill="rgba(255,255,255,.45)"/>
+</svg>

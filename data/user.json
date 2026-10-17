@@ -1,0 +1,29 @@
+{
+  "profile": {
+    "name": "张敬恒",
+    "studentNo": "24001010904",
+    "avatar": "assets/images/avatar-6.svg",
+    "signature": "随身的曲谱书，随时开练",
+    "level": "吉他熟手",
+    "beans": 328,
+    "totalMinutes": 1260,
+    "instruments": ["木吉他", "尤克里里"]
+  },
+  "practiceLog": [
+    { "date": "10-17", "songId": 1, "minutes": 35 },
+    { "date": "10-16", "songId": 4, "minutes": 42 },
+    { "date": "10-15", "songId": 3, "minutes": 28 },
+    { "date": "10-14", "songId": 6, "minutes": 51 },
+    { "date": "10-13", "songId": 2, "minutes": 22 },
+    { "date": "10-12", "songId": 8, "minutes": 33 },
+    { "date": "10-11", "songId": 11, "minutes": 19 },
+    { "date": "10-10", "songId": 9, "minutes": 26 }
+  ],
+  "beansLog": [
+    { "date": "10-17", "action": "每日签到", "amount": 5 },
+    { "date": "10-17", "action": "练琴 35 分钟", "amount": 35 },
+    { "date": "10-16", "action": "分享曲谱", "amount": 10 },
+    { "date": "10-16", "action": "每日签到", "amount": 5 },
+    { "date": "10-15", "action": "练琴 28 分钟", "amount": 28 }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "instruments": [
+    { "id": "guitar", "name": "吉他谱", "icon": "zj-guitar", "count": 32600 },
+    { "id": "ukulele", "name": "尤克里里谱", "icon": "zj-ukulele", "count": 9800 },
+    { "id": "piano", "name": "钢琴谱", "icon": "zj-piano", "count": 7600 },
+    { "id": "simple", "name": "简谱", "icon": "zj-note", "count": 15200 },
+    { "id": "finger", "name": "指弹谱", "icon": "zj-music", "count": 5400 },
+    { "id": "sing", "name": "弹唱谱", "icon": "zj-headphone", "count": 28900 },
+    { "id": "bass", "name": "贝斯谱", "icon": "zj-chart", "count": 1200 },
+    { "id": "drum", "name": "鼓谱", "icon": "zj-drum", "count": 860 },
+    { "id": "folk", "name": "民乐谱", "icon": "zj-star", "count": 2300 }
+  ],
+  "chords": [
+    { "name": "C", "fingering": "x32010" },
+    { "name": "D", "fingering": "xx0232" },
+    { "name": "Dm", "fingering": "xx0231" },
+    { "name": "E", "fingering": "022100" },
+    { "name": "Em", "fingering": "022000" },
+    { "name": "F", "fingering": "133211" },
+    { "name": "Fmaj7", "fingering": "xx3210" },
+    { "name": "G", "fingering": "320003" },
+    { "name": "G7", "fingering": "320001" },
+    { "name": "A", "fingering": "x02220" },
+    { "name": "Am", "fingering": "x02210" },
+    { "name": "A7", "fingering": "x02020" },
+    { "name": "Bm", "fingering": "x24432" },
+    { "name": "B7", "fingering": "x21202" },
+    { "name": "C7", "fingering": "x32310" },
+    { "name": "D7", "fingering": "xx0212" },
+    { "name": "E7", "fingering": "020100" }
+  ]
+}

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
+  <defs>
+    <linearGradient id="zj-c8" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#46508c"/>
+      <stop offset="1" stop-color="#222a52"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="300" fill="url(#zj-c8)"/>
+  <g fill="none" stroke="#ffd98a" stroke-width="8" stroke-linecap="round">
+    <path d="M120 200 V90"/>
+    <path d="M190 210 V70"/>
+    <path d="M260 195 V95"/>
+    <path d="M120 100 L190 80"/>
+    <path d="M190 82 L260 98"/>
+  </g>
+  <ellipse cx="104" cy="202" rx="20" ry="16" fill="#ffd98a"/>
+  <ellipse cx="174" cy="212" rx="20" ry="16" fill="#ffd98a"/>
+  <ellipse cx="244" cy="197" rx="20" ry="16" fill="#ffd98a"/>
+  <circle cx="330" cy="60" r="6" fill="rgba(255,217,138,.8)"/>
+  <circle cx="352" cy="90" r="4" fill="rgba(255,217,138,.55)"/>
+  <circle cx="316" cy="102" r="3" fill="rgba(255,217,138,.4)"/>
+</svg>

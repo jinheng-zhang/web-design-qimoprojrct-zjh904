@@ -1,0 +1,36 @@
+{
+  "banners": [
+    {
+      "id": 1,
+      "title": "每日推荐 · 今天练这首",
+      "subtitle": "《晴天》智能曲谱 一键转调",
+      "cover": "assets/images/cover-1.svg",
+      "link": "song.html?id=1",
+      "theme": "red"
+    },
+    {
+      "id": 2,
+      "title": "钢琴谱全新上线",
+      "subtitle": "五线谱 · 简谱 一网打尽",
+      "cover": "assets/images/cover-3.svg",
+      "link": "category.html?type=piano",
+      "theme": "blue"
+    },
+    {
+      "id": 3,
+      "title": "求谱社区 · 高手帮你做谱",
+      "subtitle": "有偿谱曲 快速接单",
+      "cover": "assets/images/cover-4.svg",
+      "link": "community.html",
+      "theme": "purple"
+    },
+    {
+      "id": 4,
+      "title": "练琴打卡领谱豆",
+      "subtitle": "坚持每天练琴 兑换会员好礼",
+      "cover": "assets/images/cover-7.svg",
+      "link": "pudou.html",
+      "theme": "gold"
+    }
+  ]
+}

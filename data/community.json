@@ -1,0 +1,78 @@
+{
+  "posts": [
+    {
+      "id": 1,
+      "user": { "name": "吉他小狂人", "avatar": "assets/images/avatar-1.svg" },
+      "time": "10分钟前",
+      "topic": "求谱",
+      "text": "求一首《我记得》赵雷的和弦谱，最好是C调的，找了一圈都没找到合适的版本，哪位谱友有？",
+      "songId": null,
+      "likes": 46,
+      "comments": [
+        { "user": "麻油叶", "text": "我上周刚做了一个，今晚上传" },
+        { "user": "小赵本人", "text": "蹲一个，记得艾特我" }
+      ]
+    },
+    {
+      "id": 2,
+      "user": { "name": "尤克里里阿姨", "avatar": "assets/images/avatar-2.svg" },
+      "time": "32分钟前",
+      "topic": "打卡",
+      "text": "打卡第 128 天！今天练《成都》副歌部分，终于能把大横按按响了，开心～",
+      "songId": 4,
+      "likes": 128,
+      "comments": [
+        { "user": "夜练琴", "text": "阿姨太强了，向您学习" }
+      ]
+    },
+    {
+      "id": 3,
+      "user": { "name": "夜练琴", "avatar": "assets/images/avatar-3.svg" },
+      "time": "1小时前",
+      "topic": "教程",
+      "text": "分享一个练换和弦的小技巧：先慢后快，用节拍器从 60 BPM 开始，每弹对 5 遍加 4 BPM，亲测有效！",
+      "songId": null,
+      "likes": 256,
+      "comments": [
+        { "user": "一指流沙", "text": "马克，晚上就试" },
+        { "user": "张敬恒", "text": "节拍器已就位" },
+        { "user": "鼓点阿伟", "text": "60起步太真实了" }
+      ]
+    },
+    {
+      "id": 4,
+      "user": { "name": "一指流沙", "avatar": "assets/images/avatar-5.svg" },
+      "time": "2小时前",
+      "topic": "翻唱",
+      "text": "用有谱么的《安河桥》指弹谱练了一周，今天录了个小片段，欢迎各位谱友指点～",
+      "songId": 6,
+      "likes": 89,
+      "comments": [
+        { "user": "吉他小狂人", "text": "前奏太顶了！" }
+      ]
+    },
+    {
+      "id": 5,
+      "user": { "name": "南山南的风", "avatar": "assets/images/avatar-4.svg" },
+      "time": "3小时前",
+      "topic": "求点评",
+      "text": "《平凡之路》转调成 G 调之后总感觉副歌差点意思，是变调夹夹二品好还是直接换 G 调和弦好？",
+      "songId": 2,
+      "likes": 34,
+      "comments": [
+        { "user": "夜练琴", "text": "夹二品，保留 C 调和弦手型更轻松" },
+        { "user": "一指流沙", "text": "看嗓音，嗓子高就 G 调" }
+      ]
+    },
+    {
+      "id": 6,
+      "user": { "name": "鼓点阿伟", "avatar": "assets/images/avatar-3.svg" },
+      "time": "5小时前",
+      "topic": "打卡",
+      "text": "鼓机节奏型「蹦擦擦」配《光辉岁月》简直绝了，自动滚屏一开，双手彻底解放。",
+      "songId": 3,
+      "likes": 67,
+      "comments": []
+    }
+  ]
+}

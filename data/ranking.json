@@ -1,0 +1,32 @@
+{
+  "hotSongs": [
+    { "rank": 1, "songId": 4, "score": "128.6万" },
+    { "rank": 2, "songId": 11, "score": "135万" },
+    { "rank": 3, "songId": 3, "score": "112万" },
+    { "rank": 4, "songId": 1, "score": "128.6万" },
+    { "rank": 5, "songId": 8, "score": "72.3万" },
+    { "rank": 6, "songId": 10, "score": "68.9万" },
+    { "rank": 7, "songId": 2, "score": "98.6万" },
+    { "rank": 8, "songId": 12, "score": "39.8万" }
+  ],
+  "practiceUsers": [
+    { "rank": 1, "name": "吉他小狂人", "avatar": "assets/images/avatar-1.svg", "minutes": 3280, "instrument": "木吉他" },
+    { "rank": 2, "name": "尤克里里阿姨", "avatar": "assets/images/avatar-2.svg", "minutes": 2960, "instrument": "尤克里里" },
+    { "rank": 3, "name": "夜练琴", "avatar": "assets/images/avatar-3.svg", "minutes": 2740, "instrument": "电吉他" },
+    { "rank": 4, "name": "南山南的风", "avatar": "assets/images/avatar-4.svg", "minutes": 2510, "instrument": "木吉他" },
+    { "rank": 5, "name": "张敬恒", "avatar": "assets/images/avatar-6.svg", "minutes": 1260, "instrument": "木吉他" },
+    { "rank": 6, "name": "一指流沙", "avatar": "assets/images/avatar-5.svg", "minutes": 1180, "instrument": "指弹" },
+    { "rank": 7, "name": "贝斯小红", "avatar": "assets/images/avatar-2.svg", "minutes": 990, "instrument": "贝斯" },
+    { "rank": 8, "name": "鼓点阿伟", "avatar": "assets/images/avatar-3.svg", "minutes": 870, "instrument": "架子鼓" }
+  ],
+  "collectSongs": [
+    { "rank": 1, "songId": 4, "score": "4.12万" },
+    { "rank": 2, "songId": 11, "score": "3.15万" },
+    { "rank": 3, "songId": 3, "score": "2.61万" },
+    { "rank": 4, "songId": 1, "score": "2.34万" },
+    { "rank": 5, "songId": 2, "score": "1.98万" },
+    { "rank": 6, "songId": 8, "score": "1.43万" },
+    { "rank": 7, "songId": 10, "score": "1.32万" },
+    { "rank": 8, "songId": 6, "score": "1.28万" }
+  ]
+}

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
+  <defs>
+    <linearGradient id="zj-c6" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3d6b4a"/>
+      <stop offset="1" stop-color="#1a3626"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="300" fill="url(#zj-c6)"/>
+  <g transform="translate(200 150) rotate(-18)">
+    <ellipse cx="0" cy="-58" rx="44" ry="50" fill="#d9a86c"/>
+    <ellipse cx="0" cy="58" rx="44" ry="50" fill="#d9a86c"/>
+    <rect x="-32" y="-48" width="64" height="96" fill="#b3814b"/>
+    <ellipse cx="0" cy="0" rx="19" ry="22" fill="#1a3626"/>
+    <rect x="-12" y="-112" width="24" height="66" rx="4" fill="#8a5f36"/>
+    <rect x="-8" y="-160" width="16" height="52" rx="4" fill="#3d3a3a"/>
+  </g>
+  <g stroke="rgba(255,255,255,.14)" stroke-width="2">
+    <line x1="0" y1="60" x2="400" y2="60"/>
+    <line x1="0" y1="120" x2="400" y2="120"/>
+    <line x1="0" y1="180" x2="400" y2="180"/>
+    <line x1="0" y1="240" x2="400" y2="240"/>
+  </g>
+</svg>

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
+  <defs>
+    <linearGradient id="zj-c7" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#a8863f"/>
+      <stop offset="1" stop-color="#5f4a1e"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="300" fill="url(#zj-c7)"/>
+  <g transform="translate(200 150)">
+    <path d="M-90 78 L0 -96 L90 78 Z" fill="#f2ead8"/>
+    <path d="M-90 78 L0 -96 L90 78 Z" fill="none" stroke="#b3814b" stroke-width="6" stroke-linejoin="round"/>
+    <path d="M-46 34 L0 -40 L46 34" fill="none" stroke="#b3814b" stroke-width="5"/>
+    <line x1="0" y1="-96" x2="0" y2="20" stroke="#b52f24" stroke-width="6" stroke-linecap="round"/>
+    <circle cx="0" cy="34" r="12" fill="#b52f24"/>
+    <rect x="-104" y="78" width="208" height="14" rx="6" fill="#8a5f36"/>
+  </g>
+  <g fill="none" stroke="rgba(255,255,255,.5)" stroke-width="4" stroke-linecap="round">
+    <path d="M60 50 v40"/>
+    <path d="M340 210 v40"/>
+    <path d="M60 58 L340 218"/>
+  </g>
+</svg>
