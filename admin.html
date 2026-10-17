@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>有谱么 · 后台管理 — 张敬恒 24001010904</title>
+  <link rel="icon" type="image/svg+xml" href="assets/images/logo.svg">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+<!-- 张敬恒 24001010904 · 后台管理页面：数据概览 / 曲谱管理 / 用户管理 / 社区管理 -->
+<div class="zhangjingheng_admin">
+
+  <!-- 侧边栏 -->
+  <aside class="zhangjingheng_admin_side">
+    <div class="zhangjingheng_admin_brand">
+      <img src="assets/images/logo.svg" alt="有谱么图标">
+      <span>有谱么后台</span>
+    </div>
+    <nav class="zhangjingheng_admin_nav" id="zhangjingheng_admin_nav">
+      <button class="zhangjingheng_admin_nav_item zj_active" data-panel="overview">
+        <svg class="zj_ic"><use href="#zj-chart"/></svg>数据概览
+      </button>
+      <button class="zhangjingheng_admin_nav_item" data-panel="songs">
+        <svg class="zj_ic"><use href="#zj-note"/></svg>曲谱管理
+      </button>
+      <button class="zhangjingheng_admin_nav_item" data-panel="users">
+        <svg class="zj_ic"><use href="#zj-user"/></svg>用户管理
+      </button>
+      <button class="zhangjingheng_admin_nav_item" data-panel="posts">
+        <svg class="zj_ic"><use href="#zj-comment"/></svg>社区管理
+      </button>
+      <button class="zhangjingheng_admin_nav_item" data-panel="beans">
+        <svg class="zj_ic"><use href="#zj-bean"/></svg>谱豆流水
+      </button>
+    </nav>
+    <div class="zhangjingheng_admin_side_foot">
+      高级网页设计 I 期末作品<br>张敬恒 · 24001010904<br>数据来源于本地 mock 接口
+    </div>
+  </aside>
+
+  <!-- 主内容区 -->
+  <main class="zhangjingheng_admin_main">
+    <div class="zhangjingheng_admin_top">
+      <div>
+        <h1 id="zhangjingheng_admin_title">数据概览</h1>
+        <p id="zhangjingheng_admin_sub">有谱么 APP 复刻 · 运营数据面板</p>
+      </div>
+      <label class="zhangjingheng_admin_search">
+        <svg class="zj_ic zj_ic_sm"><use href="#zj-search"/></svg>
+        <input id="zhangjingheng_admin_search_input" placeholder="搜索曲谱 / 用户 / 动态">
+      </label>
+    </div>
+
+    <!-- 统计卡片 -->
+    <section class="zhangjingheng_admin_stats" id="zhangjingheng_admin_stats"></section>
+
+    <!-- 数据概览面板 -->
+    <section class="zhangjingheng_admin_panel" id="zhangjingheng_panel_overview">
+      <div class="zhangjingheng_admin_panel_head">
+        <h2>最新曲谱</h2>
+        <span class="zj_text_sm">按上传时间排序</span>
+      </div>
+      <div class="zhangjingheng_admin_thead zj_cols_song">
+        <span>封面</span><span>曲谱</span><span>类型</span><span>原调/拍速</span><span>浏览</span><span>收藏</span><span>操作</span>
+      </div>
+      <div id="zhangjingheng_overview_songs"></div>
+    </section>
+
+    <!-- 曲谱管理面板 -->
+    <section class="zhangjingheng_admin_panel" id="zhangjingheng_panel_songs" style="display:none">
+      <div class="zhangjingheng_admin_panel_head">
+        <h2>曲谱管理</h2>
+        <span class="zj_chip" id="zhangjingheng_song_total">共 0 首</span>
+      </div>
+      <div class="zhangjingheng_admin_thead zj_cols_song">
+        <span>封面</span><span>曲谱</span><span>类型</span><span>原调/拍速</span><span>浏览</span><span>收藏</span><span>操作</span>
+      </div>
+      <div id="zhangjingheng_admin_songs"></div>
+    </section>
+
+    <!-- 用户管理面板 -->
+    <section class="zhangjingheng_admin_panel" id="zhangjingheng_panel_users" style="display:none">
+      <div class="zhangjingheng_admin_panel_head">
+        <h2>用户管理</h2>
+        <span class="zj_chip">练琴榜 TOP 8</span>
+      </div>
+      <div class="zhangjingheng_admin_thead zj_cols_user">
+        <span>用户</span><span>乐器</span><span>本周练琴</span><span>排名</span><span>操作</span>
+      </div>
+      <div id="zhangjingheng_admin_users"></div>
+    </section>
+
+    <!-- 社区管理面板 -->
+    <section class="zhangjingheng_admin_panel" id="zhangjingheng_panel_posts" style="display:none">
+      <div class="zhangjingheng_admin_panel_head">
+        <h2>社区管理</h2>
+        <span class="zj_chip" id="zhangjingheng_post_total">共 0 条</span>
+      </div>
+      <div class="zhangjingheng_admin_thead zj_cols_post">
+        <span>动态内容</span><span>作者/话题</span><span>点赞</span><span>评论</span><span>时间</span><span>操作</span>
+      </div>
+      <div id="zhangjingheng_admin_posts"></div>
+    </section>
+
+    <!-- 谱豆流水面板 -->
+    <section class="zhangjingheng_admin_panel" id="zhangjingheng_panel_beans" style="display:none">
+      <div class="zhangjingheng_admin_panel_head">
+        <h2>谱豆流水</h2>
+        <span class="zj_text_sm">数据来源：data/user.json</span>
+      </div>
+      <div class="zhangjingheng_admin_thead zj_cols_bean">
+        <span>日期</span><span>动作</span><span>数量</span><span>状态</span>
+      </div>
+      <div id="zhangjingheng_admin_beans"></div>
+    </section>
+  </main>
+</div>
+
+<script src="js/common.js"></script>
+<script src="js/admin.js"></script>
+</body>
+</html>
