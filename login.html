@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>有谱么 · 登录 — 张敬恒 24001010904</title>
+  <link rel="icon" type="image/svg+xml" href="assets/images/logo.svg">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+<!-- 张敬恒 24001010904 · 登录页：手机或邮箱登录 -->
+<div class="zhangjingheng_phone">
+
+  <!-- 状态栏 -->
+  <div class="zhangjingheng_statusbar">
+    <span>9:41</span>
+    <span class="zhangjingheng_statusbar_icons">
+      <svg class="zj_ic"><use href="#zj-signal"/></svg>
+      <svg class="zj_ic"><use href="#zj-wifi"/></svg>
+      <svg class="zj_ic"><use href="#zj-battery"/></svg>
+    </span>
+  </div>
+
+  <main class="zhangjingheng_page">
+    <div class="zhangjingheng_content">
+
+      <!-- 品牌区 -->
+      <div class="zhangjingheng_login_brand">
+        <img src="assets/images/logo.svg" alt="有谱么图标">
+        <h1>有谱么</h1>
+        <p>随身的曲谱书 · 钢琴 / 吉他 / 尤克里里</p>
+      </div>
+
+      <!-- 登录表单 -->
+      <form class="zhangjingheng_login_form" id="zhangjingheng_login_form" novalidate>
+        <div class="zhangjingheng_login_field">
+          <svg class="zj_ic"><use href="#zj-phone"/></svg>
+          <input id="zhangjingheng_account" type="text" placeholder="手机号 / 邮箱" autocomplete="off" maxlength="30">
+        </div>
+        <div class="zhangjingheng_login_field">
+          <svg class="zj_ic"><use href="#zj-lock"/></svg>
+          <input id="zhangjingheng_code" type="text" placeholder="验证码" autocomplete="off" maxlength="6">
+          <button type="button" class="zhangjingheng_login_code" id="zhangjingheng_code_btn">获取验证码</button>
+        </div>
+
+        <!-- 协议勾选 -->
+        <label class="zhangjingheng_login_agree">
+          <input type="checkbox" id="zhangjingheng_agree">
+          <span>我已阅读并同意<a href="javascript:void(0)">《用户协议》</a>和<a href="javascript:void(0)">《隐私政策》</a></span>
+        </label>
+
+        <button type="submit" class="zj_btn zj_btn_block" id="zhangjingheng_login_btn" style="height:46px;border-radius:23px">登 录</button>
+      </form>
+
+      <p class="zhangjingheng_login_skip"><a href="index.html" id="zhangjingheng_skip">暂不登录，先去逛逛 →</a></p>
+
+    </div>
+  </main>
+
+  <div class="zhangjingheng_homebar" style="margin:8px auto 10px"></div>
+</div>
+
+<script src="js/common.js"></script>
+<script src="js/login.js"></script>
+</body>
+</html>

@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>有谱么 · 我的 — 张敬恒 24001010904</title>
+  <link rel="icon" type="image/svg+xml" href="assets/images/logo.svg">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+<!-- 张敬恒 24001010904 · 个人设置（我的）页面（Tab 页） -->
+<div class="zhangjingheng_phone">
+
+  <!-- 状态栏 -->
+  <div class="zhangjingheng_statusbar">
+    <span>9:41</span>
+    <span class="zhangjingheng_statusbar_icons">
+      <svg class="zj_ic"><use href="#zj-signal"/></svg>
+      <svg class="zj_ic"><use href="#zj-wifi"/></svg>
+      <svg class="zj_ic"><use href="#zj-battery"/></svg>
+    </span>
+  </div>
+
+  <!-- 页面头部 -->
+  <header class="zhangjingheng_header">
+    <div class="zhangjingheng_header_title">我的</div>
+    <button class="zhangjingheng_header_btn" id="zhangjingheng_btn_admin" aria-label="后台管理">
+      <svg class="zj_ic"><use href="#zj-chart"/></svg>
+    </button>
+  </header>
+
+  <main class="zhangjingheng_page">
+    <div class="zhangjingheng_content">
+
+      <!-- 个人资料卡 -->
+      <section class="zhangjingheng_minehero" id="zhangjingheng_mine_hero"></section>
+
+      <!-- 练琴记录 -->
+      <section class="zhangjingheng_section">
+        <div class="zhangjingheng_section_head">
+          <h2 class="zhangjingheng_section_title">最近练琴</h2>
+          <a class="zhangjingheng_section_more" href="ranking.html">练琴榜 <svg class="zj_ic zj_ic_sm"><use href="#zj-chevron"/></svg></a>
+        </div>
+        <div class="zj_card" style="padding:0;overflow:hidden" id="zhangjingheng_practice_log"></div>
+      </section>
+
+      <!-- 我的曲谱 -->
+      <section class="zhangjingheng_section">
+        <div class="zhangjingheng_section_head"><h2 class="zhangjingheng_section_title">我的曲谱</h2></div>
+        <div class="zhangjingheng_mine_group">
+          <a class="zj_listrow" href="favorite.html">
+            <span class="zj_listrow_icon"><svg class="zj_ic"><use href="#zj-heart"/></svg></span>
+            <span class="zj_flex1">我的收藏</span>
+            <span class="zj_text_sm" id="zhangjingheng_fav_count">0 首</span>
+            <span class="zj_listrow_arrow"><svg class="zj_ic zj_ic_sm"><use href="#zj-chevron"/></svg></span>
+          </a>
+          <a class="zj_listrow" href="pudou.html">
+            <span class="zj_listrow_icon"><svg class="zj_ic"><use href="#zj-bean"/></svg></span>
+            <span class="zj_flex1">我的谱豆</span>
+            <span class="zj_text_sm" id="zhangjingheng_bean_count">0</span>
+            <span class="zj_listrow_arrow"><svg class="zj_ic zj_ic_sm"><use href="#zj-chevron"/></svg></span>
+          </a>
+          <button class="zj_listrow" id="zhangjingheng_btn_upload" style="width:100%">
+            <span class="zj_listrow_icon"><svg class="zj_ic"><use href="#zj-edit"/></svg></span>
+            <span class="zj_flex1" style="text-align:left">创建曲谱</span>
+            <span class="zj_text_sm">去网页版</span>
+            <span class="zj_listrow_arrow"><svg class="zj_ic zj_ic_sm"><use href="#zj-chevron"/></svg></span>
+          </button>
+        </div>
+      </section>
+
+      <!-- 练琴工具 -->
+      <section class="zhangjingheng_section">
+        <div class="zhangjingheng_section_head"><h2 class="zhangjingheng_section_title">练琴工具</h2></div>
+        <div class="zhangjingheng_mine_group">
+          <a class="zj_listrow" href="metronome.html">
+            <span class="zj_listrow_icon"><svg class="zj_ic"><use href="#zj-metronome"/></svg></span>
+            <span class="zj_flex1">节拍器</span>
+            <span class="zj_listrow_arrow"><svg class="zj_ic zj_ic_sm"><use href="#zj-chevron"/></svg></span>
+          </a>
+          <a class="zj_listrow" href="category.html#chords">
+            <span class="zj_listrow_icon"><svg class="zj_ic"><use href="#zj-chord"/></svg></span>
+            <span class="zj_flex1">和弦查询</span>
+            <span class="zj_listrow_arrow"><svg class="zj_ic zj_ic_sm"><use href="#zj-chevron"/></svg></span>
+          </a>
+          <button class="zj_listrow" id="zhangjingheng_btn_tuner" style="width:100%">
+            <span class="zj_listrow_icon"><svg class="zj_ic"><use href="#zj-tuner"/></svg></span>
+            <span class="zj_flex1" style="text-align:left">调音器</span>
+            <span class="zj_text_sm">需麦克风</span>
+            <span class="zj_listrow_arrow"><svg class="zj_ic zj_ic_sm"><use href="#zj-chevron"/></svg></span>
+          </button>
+        </div>
+      </section>
+
+      <!-- 设置 -->
+      <section class="zhangjingheng_section">
+        <div class="zhangjingheng_section_head"><h2 class="zhangjingheng_section_title">设置</h2></div>
+        <div class="zhangjingheng_mine_group">
+          <label class="zj_listrow">
+            <span class="zj_listrow_icon"><svg class="zj_ic"><use href="#zj-chord"/></svg></span>
+            <span class="zj_flex1">简化和弦显示</span>
+            <span class="zhangjingheng_switch"><input type="checkbox" id="zhangjingheng_set_simple"><i></i></span>
+          </label>
+          <label class="zj_listrow">
+            <span class="zj_listrow_icon"><svg class="zj_ic"><use href="#zj-download"/></svg></span>
+            <span class="zj_flex1">曲谱离线缓存</span>
+            <span class="zhangjingheng_switch"><input type="checkbox" id="zhangjingheng_set_cache"><i></i></span>
+          </label>
+          <label class="zj_listrow">
+            <span class="zj_listrow_icon"><svg class="zj_ic"><use href="#zj-comment"/></svg></span>
+            <span class="zj_flex1">社区消息推送</span>
+            <span class="zhangjingheng_switch"><input type="checkbox" id="zhangjingheng_set_push"><i></i></span>
+          </label>
+          <label class="zj_listrow">
+            <span class="zj_listrow_icon"><svg class="zj_ic"><use href="#zj-scroll"/></svg></span>
+            <span class="zj_flex1">自动滚屏提醒</span>
+            <span class="zhangjingheng_switch"><input type="checkbox" id="zhangjingheng_set_scroll"><i></i></span>
+          </label>
+        </div>
+      </section>
+
+      <!-- 其他 -->
+      <section class="zhangjingheng_section">
+        <div class="zhangjingheng_mine_group">
+          <button class="zj_listrow" id="zhangjingheng_btn_about" style="width:100%">
+            <span class="zj_listrow_icon"><svg class="zj_ic"><use href="#zj-note"/></svg></span>
+            <span class="zj_flex1" style="text-align:left">关于有谱么</span>
+            <span class="zj_text_sm">v3.48a 复刻版</span>
+            <span class="zj_listrow_arrow"><svg class="zj_ic zj_ic_sm"><use href="#zj-chevron"/></svg></span>
+          </button>
+          <button class="zj_listrow" id="zhangjingheng_btn_logout" style="width:100%">
+            <span class="zj_listrow_icon" style="background:#f6e9e7;color:#b52f24"><svg class="zj_ic"><use href="#zj-back"/></svg></span>
+            <span class="zj_flex1" style="text-align:left;color:#b52f24">退出登录</span>
+          </button>
+        </div>
+        <p class="zj_text_sm" style="text-align:center;margin-top:14px">有谱么 APP 复刻 · 张敬恒 24001010904</p>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- 底部导航 -->
+  <nav class="zhangjingheng_tabbar" aria-label="底部导航">
+    <div class="zhangjingheng_tabbar_items">
+      <a class="zhangjingheng_tabbar_item" href="index.html">
+        <svg class="zj_ic"><use href="#zj-home"/></svg><span>发现</span>
+      </a>
+      <a class="zhangjingheng_tabbar_item" href="community.html">
+        <svg class="zj_ic"><use href="#zj-community"/></svg><span>社区</span>
+      </a>
+      <a class="zhangjingheng_tabbar_item" href="favorite.html">
+        <svg class="zj_ic"><use href="#zj-heart"/></svg><span>收藏</span>
+      </a>
+      <a class="zhangjingheng_tabbar_item" href="pudou.html">
+        <svg class="zj_ic"><use href="#zj-bean"/></svg><span>谱豆</span>
+      </a>
+      <a class="zhangjingheng_tabbar_item" href="mine.html">
+        <svg class="zj_ic"><use href="#zj-user"/></svg><span>我的</span>
+      </a>
+    </div>
+    <div class="zhangjingheng_homebar"></div>
+  </nav>
+
+</div>
+
+<script src="js/common.js"></script>
+<script src="js/mine.js"></script>
+</body>
+</html>

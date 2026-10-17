@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>有谱么 · 节拍器 — 张敬恒 24001010904</title>
+  <link rel="icon" type="image/svg+xml" href="assets/images/logo.svg">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+<!-- 张敬恒 24001010904 · 工具页面：节拍器（Web Audio 实时发声） -->
+<div class="zhangjingheng_phone">
+
+  <!-- 状态栏 -->
+  <div class="zhangjingheng_statusbar">
+    <span>9:41</span>
+    <span class="zhangjingheng_statusbar_icons">
+      <svg class="zj_ic"><use href="#zj-signal"/></svg>
+      <svg class="zj_ic"><use href="#zj-wifi"/></svg>
+      <svg class="zj_ic"><use href="#zj-battery"/></svg>
+    </span>
+  </div>
+
+  <!-- 页面头部 -->
+  <header class="zhangjingheng_header">
+    <button class="zhangjingheng_header_btn" id="zhangjingheng_btn_back" aria-label="返回">
+      <svg class="zj_ic"><use href="#zj-back"/></svg>
+    </button>
+    <div class="zhangjingheng_header_title">节拍器</div>
+    <button class="zhangjingheng_header_btn" id="zhangjingheng_btn_sound" aria-label="音色">
+      <svg class="zj_ic"><use href="#zj-settings"/></svg>
+    </button>
+  </header>
+
+  <main class="zhangjingheng_page">
+    <div class="zhangjingheng_content">
+
+      <!-- 节拍指示点 -->
+      <div class="zhangjingheng_metro_dots" id="zhangjingheng_metro_dots"></div>
+
+      <!-- BPM 显示 -->
+      <div class="zhangjingheng_metro_bpm">
+        <b id="zhangjingheng_bpm_num">92</b>
+        <span>BPM · <span id="zhangjingheng_beat_name">4/4 拍</span></span>
+      </div>
+
+      <!-- 速度滑块 -->
+      <div class="zhangjingheng_metro_slider">
+        <input type="range" id="zhangjingheng_bpm_range" min="40" max="208" step="1" value="92">
+      </div>
+
+      <!-- 控制按钮 -->
+      <div class="zhangjingheng_metro_btns">
+        <button class="zhangjingheng_metro_ghost" id="zhangjingheng_tap_btn">
+          <svg class="zj_ic zj_ic_sm"><use href="#zj-tempo"/></svg>点击测速
+        </button>
+        <button class="zhangjingheng_metro_play" id="zhangjingheng_play_btn" aria-label="开始/停止">
+          <svg class="zj_ic"><use href="#zj-play"/></svg>
+        </button>
+        <button class="zhangjingheng_metro_ghost" id="zhangjingheng_reset_btn">
+          <svg class="zj_ic zj_ic_sm"><use href="#zj-refresh"/></svg>复位
+        </button>
+      </div>
+
+      <!-- 常用节奏预设 -->
+      <div class="zhangjingheng_metro_presets" id="zhangjingheng_presets"></div>
+
+      <p class="zj_text_sm" style="text-align:center;margin-top:26px;line-height:1.8">
+        节拍器与曲谱页联动：从曲谱详情页进入会自动带入该曲拍速<br>红色按钮为开始 / 停止，点击测速可连续敲击 4 次自动测速
+      </p>
+
+    </div>
+  </main>
+
+  <div class="zhangjingheng_homebar" style="margin:8px auto 10px"></div>
+</div>
+
+<script src="js/common.js"></script>
+<script src="js/metronome.js"></script>
+</body>
+</html>

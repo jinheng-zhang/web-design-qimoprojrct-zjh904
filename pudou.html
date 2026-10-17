@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>有谱么 · 谱豆 — 张敬恒 24001010904</title>
+  <link rel="icon" type="image/svg+xml" href="assets/images/logo.svg">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+<!-- 张敬恒 24001010904 · 个人页面：谱豆（Tab 页） -->
+<div class="zhangjingheng_phone">
+
+  <!-- 状态栏 -->
+  <div class="zhangjingheng_statusbar">
+    <span>9:41</span>
+    <span class="zhangjingheng_statusbar_icons">
+      <svg class="zj_ic"><use href="#zj-signal"/></svg>
+      <svg class="zj_ic"><use href="#zj-wifi"/></svg>
+      <svg class="zj_ic"><use href="#zj-battery"/></svg>
+    </span>
+  </div>
+
+  <main class="zhangjingheng_page">
+    <div class="zhangjingheng_content">
+
+      <!-- 谱豆余额 -->
+      <section class="zhangjingheng_beanhero">
+        <div class="zhangjingheng_beanhero_label">我的谱豆</div>
+        <div class="zhangjingheng_beanhero_num" id="zhangjingheng_bean_num">0</div>
+        <div class="zhangjingheng_checkin">
+          <span id="zhangjingheng_checkin_text">每日签到领 5 谱豆，坚持打卡还有奖励</span>
+          <button id="zhangjingheng_checkin_btn">签到</button>
+        </div>
+      </section>
+
+      <!-- 赚谱豆任务 -->
+      <section class="zhangjingheng_section">
+        <div class="zhangjingheng_section_head">
+          <h2 class="zhangjingheng_section_title">赚谱豆任务</h2>
+        </div>
+        <div class="zj_card" style="padding:0;overflow:hidden" id="zhangjingheng_task_list"></div>
+      </section>
+
+      <!-- 兑换商城 -->
+      <section class="zhangjingheng_section">
+        <div class="zhangjingheng_section_head">
+          <h2 class="zhangjingheng_section_title">谱豆兑换</h2>
+        </div>
+        <div class="zhangjingheng_exchange" id="zhangjingheng_exchange_list"></div>
+      </section>
+
+      <!-- 谱豆明细 -->
+      <section class="zhangjingheng_section">
+        <div class="zhangjingheng_section_head">
+          <h2 class="zhangjingheng_section_title">谱豆明细</h2>
+        </div>
+        <div class="zj_card" id="zhangjingheng_bean_log"></div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- 底部导航 -->
+  <nav class="zhangjingheng_tabbar" aria-label="底部导航">
+    <div class="zhangjingheng_tabbar_items">
+      <a class="zhangjingheng_tabbar_item" href="index.html">
+        <svg class="zj_ic"><use href="#zj-home"/></svg><span>发现</span>
+      </a>
+      <a class="zhangjingheng_tabbar_item" href="community.html">
+        <svg class="zj_ic"><use href="#zj-community"/></svg><span>社区</span>
+      </a>
+      <a class="zhangjingheng_tabbar_item" href="favorite.html">
+        <svg class="zj_ic"><use href="#zj-heart"/></svg><span>收藏</span>
+      </a>
+      <a class="zhangjingheng_tabbar_item" href="pudou.html">
+        <svg class="zj_ic"><use href="#zj-bean"/></svg><span>谱豆</span>
+      </a>
+      <a class="zhangjingheng_tabbar_item" href="mine.html">
+        <svg class="zj_ic"><use href="#zj-user"/></svg><span>我的</span>
+      </a>
+    </div>
+    <div class="zhangjingheng_homebar"></div>
+  </nav>
+
+</div>
+
+<script src="js/common.js"></script>
+<script src="js/pudou.js"></script>
+</body>
+</html>
