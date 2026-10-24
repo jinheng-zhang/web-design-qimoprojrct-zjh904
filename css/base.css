@@ -48,7 +48,7 @@ ul, ol { list-style: none; }
   width: 100%;
   max-width: 400px;
   margin: 0 auto;
-  min-height: 100vh;
+  height: 100vh;
   background: var(--zj-paper);
   display: flex;
   flex-direction: column;
