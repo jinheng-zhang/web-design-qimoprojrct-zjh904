@@ -22,12 +22,14 @@ const db = require('../db');
  * 关键实现思路：只返回公开参数，绝不返回 API Key
  * ============================================================ */
 router.get('/platforms', function (req, res) {
+  const current = llm.resolvePlatform();
   res.json({
     code: 0,
     msg: 'ok',
     data: {
       platforms: llm.listPlatforms(),
-      current: llm.resolvePlatform(),
+      /* 只下发公开信息：不含 apiKey 字段，密钥永不出服务端 */
+      current: current.publicInfo,
       contextBudget: contextService.TOKEN_BUDGET,
       keepRounds: contextService.KEEP_ROUNDS
     }

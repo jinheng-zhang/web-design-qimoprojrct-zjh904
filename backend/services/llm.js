@@ -49,7 +49,16 @@ function resolvePlatform(code) {
     baseUrl: baseUrl,
     model: model,
     apiKey: apiKey,
-    mock: mockEnabled || !apiKey
+    mock: mockEnabled || !apiKey,
+    /* 对外暴露的公开信息：绝不包含 Key 本身 */
+    publicInfo: {
+      code: target,
+      name: preset.name,
+      baseUrl: baseUrl,
+      model: model,
+      ready: !!apiKey,
+      mock: mockEnabled || !apiKey
+    }
   };
 }
 
