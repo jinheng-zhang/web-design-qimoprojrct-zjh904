@@ -244,9 +244,19 @@ async function search(queryText, topK) {
 
   scored.sort(function (a, b) { return b.score - a.score; });
 
+  /* 按内容去重：同一段文字可能在多个文档中出现，只保留分数最高的一条 */
+  const seen = {};
+  const unique = [];
+  for (let i = 0; i < scored.length; i++) {
+    const key = String(scored[i].content).slice(0, 120);
+    if (seen[key]) { continue; }
+    seen[key] = true;
+    unique.push(scored[i]);
+  }
+
   /* 分数全为 0 时退化为按文档顺序取前 K 条，保证总有可引用的上下文 */
-  const picked = scored.filter(function (s) { return s.score > 0; });
-  if (!picked.length) { return scored.slice(0, k); }
+  const picked = unique.filter(function (s) { return s.score > 0; });
+  if (!picked.length) { return unique.slice(0, k); }
   return picked.slice(0, k);
 }
 

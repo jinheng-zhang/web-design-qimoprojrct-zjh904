@@ -95,19 +95,49 @@ async function ensureSchema() {
   const sqlPath = path.join(__dirname, 'schema.sql');
   if (!fs.existsSync(sqlPath)) { return; }
   const raw = fs.readFileSync(sqlPath, 'utf8');
-  const statements = raw
-    .split(/;\s*(?:\r?\n|$)/)
-    .map(function (s) { return s.trim(); })
-    .filter(function (s) { return s.length > 0 && s.indexOf('--') !== 0; });
+  const statements = splitSqlStatements(raw);
 
-  for (const stmt of statements) {
+  /* 启动时只执行建表语句（幂等），测试数据由 npm run init-db 导入，
+     避免每次重启都插入一遍导致唯一键冲突 */
+  const schemaOnly = statements.filter(function (stmt) {
+    return /^CREATE\s+(DATABASE|TABLE)/i.test(stmt);
+  });
+
+  for (const stmt of schemaOnly) {
     try {
       await query(stmt);
     } catch (err) {
       console.warn('[数据库] 执行语句失败（已忽略）：' + err.message);
     }
   }
-  console.log('[数据库] 表结构检查完成，共 ' + statements.length + ' 条语句');
+  console.log('[数据库] 表结构检查完成，共 ' + schemaOnly.length + ' 张表');
+}
+
+/* ============================================================
+ * 功能名称：切分 SQL 文件为独立语句
+ * 作用：把 schema.sql 拆成可逐条执行的语句数组
+ * 关键实现思路：按行扫描，跳过以 -- 开头的注释行，
+ *               以「行尾是分号」作为一条语句的结束标志。
+ *               相比正则按分号切分，这种方式不会被
+ *               INSERT 值中的分号或中文注释误伤。
+ * ============================================================ */
+function splitSqlStatements(raw) {
+  const lines = raw.split(/\r?\n/);
+  const buffer = [];
+  const statements = [];
+
+  lines.forEach(function (line) {
+    const trimmed = line.trim();
+    if (!trimmed || trimmed.indexOf('--') === 0) { return; }
+    buffer.push(line);
+    if (trimmed.slice(-1) === ';') {
+      statements.push(buffer.join('\n').trim());
+      buffer.length = 0;
+    }
+  });
+
+  if (buffer.join('').trim()) { statements.push(buffer.join('\n').trim()); }
+  return statements;
 }
 
 /* ============================================================

@@ -159,6 +159,7 @@ INSERT INTO zjh_ai_message (session_id, role, content, tokens, compressed) VALUE
 (8, 'user', '谱速调快一点', 8, 0);
 
 -- 表 3 测试数据：8 条知识库文档
+-- 说明：插入顺序即 doc_id 顺序（1~8），与表 4 的 doc_id 一一对应
 INSERT INTO zjh_kb_document (filename, stored_name, filetype, filesize, char_count, chunk_count, status, remark) VALUES
 ('有谱么曲谱库使用说明.txt', 'doc_1.txt', 'txt', 412, 412, 1, 'ready', '项目整体说明，演示用'),
 ('吉他常用和弦速查表.txt', 'doc_2.txt', 'txt', 528, 528, 1, 'ready', 'C/G/D/A/E/Am 等基础和弦'),
@@ -169,7 +170,7 @@ INSERT INTO zjh_kb_document (filename, stored_name, filetype, filesize, char_cou
 ('谱友常见问题FAQ.txt', 'doc_7.txt', 'txt', 356, 356, 1, 'ready', '高频问题与解答'),
 ('购课与会员说明.txt', 'doc_8.txt', 'txt', 408, 408, 1, 'ready', '会员权益与课程说明');
 
--- 表 4 测试数据：8 条知识库分块
+-- 表 4 测试数据：8 条知识库分块（doc_id 对应表 3 中同序号的文档）
 INSERT INTO zjh_kb_chunk (doc_id, chunk_index, content, keywords, score) VALUES
 (1, 0, '有谱么是一站式智能曲谱应用，提供吉他、尤克里里、钢琴曲谱，支持转调、变调夹、节拍器与社区交流。', '有谱么,曲谱,应用,智能,吉他,尤克里里', 0),
 (2, 0, '常用和弦：C = x32010，G = 320003，D = xx0232，A = x02220，E = 022100，Am = x02210。', '和弦,C,G,D,A,E,Am,速查', 0),

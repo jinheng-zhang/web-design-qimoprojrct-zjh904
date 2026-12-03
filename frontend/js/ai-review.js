@@ -46,7 +46,9 @@
 
       '<div class="zhangjingheng_ai_field"><label>情感极性</label><span class="' + sentClass + '">' + sentText + '</span></div>' +
       '<div class="zhangjingheng_ai_field"><label>置信度</label><span>' + r.confidence.toFixed(2) +
-      '（' + (r.confidence < 0.6 ? '低于 0.6，标记人工复核' : '置信度达标') + '）</span></div>' +
+      '（' + (r.confidence < 0.6 ? '低于 0.60 阈值，强制标记人工复核'
+        : r.need_review ? '虽高于 0.60 阈值，但模型判定内容偏中性，仍建议人工确认'
+        : '高于 0.60 阈值，自动通过') + '）</span></div>' +
       '<div class="zhangjingheng_ai_field"><label>涉及维度</label><span>' + ai.escapeHTML((r.aspects || []).join('、')) + '</span></div>' +
       '<div class="zhangjingheng_ai_field"><label>实体抽取</label><span>' + ai.escapeHTML(entityText) + '</span></div>' +
       '<div class="zhangjingheng_ai_field"><label>摘要</label><span>' + ai.escapeHTML(r.summary) + '</span></div>' +

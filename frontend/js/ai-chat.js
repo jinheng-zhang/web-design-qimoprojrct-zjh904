@@ -27,7 +27,7 @@
    * 关键实现思路：用户气泡右对齐纯文本，模型气泡走 Markdown 渲染；
    *               返回气泡 DOM 以便流式追加增量内容
    * ============================================================ */
-  function appendMessage(role, html, isMarkdown) {
+  function appendMessage(role, html, isMarkdown, rawHtml) {
     if (elEmpty) { elEmpty.remove(); elEmpty = null; }
 
     var wrap = document.createElement('div');
@@ -39,7 +39,11 @@
 
     var bubble = document.createElement('div');
     bubble.className = 'zhangjingheng_ai_bubble';
-    bubble.innerHTML = isMarkdown ? html : ai.escapeHTML(html);
+    /* 三种内容模式：rawHtml = 站内自建的可信 HTML；
+       markdown = 模型返回内容经渲染；text = 纯文本需转义 */
+    if (isMarkdown) { bubble.innerHTML = html; }
+    else if (rawHtml) { bubble.innerHTML = html; }
+    else { bubble.textContent = html; }
 
     wrap.appendChild(avatar);
     wrap.appendChild(bubble);
@@ -55,8 +59,9 @@
    * 关键实现思路：插入带三个闪烁圆点的占位气泡，返回其 DOM 便于移除
    * ============================================================ */
   function showThinking() {
-    var bubble = appendMessage('assistant', '<span class="zhangjingheng_ai_thinking"><i></i><i></i><i></i></span>', false);
-    return bubble;
+    var bubble = appendMessage('assistant', '<span class="zhangjingheng_ai_thinking"><i></i><i></i><i></i></span>', false, true);
+    /* 返回整条消息容器（含头像），移除时才能不留残影 */
+    return bubble.closest('.zhangjingheng_ai_msg') || bubble;
   }
 
   /* ============================================================
@@ -105,7 +110,7 @@
       loadSessions();
     }).catch(function (err) {
       thinking.remove();
-      appendMessage('assistant', '**请求失败**：' + ai.escapeHTML(err.message), false);
+      appendMessage('assistant', '**请求失败**：' + err.message, true);
       ai.notice(err.message, 'error');
     }).then(function () {
       state.busy = false;
