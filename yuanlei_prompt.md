@@ -1,0 +1,29 @@
+# 提示词记录 · 有谱么 LLM 应用设计
+
+> 姓名：张敬恒 | 学号：24001010904 | 课程：高级网页设计 I
+> 维护方式：每次向 AI 发出开发指令后追加一行，禁止覆盖历史记录
+> 格式：`时间 | 提示词全文 | 大模型名称`
+
+---
+
+2026-12-03 09:45 | 阅读 https://spontaneous-valkyrie-4e4229.netlify.app/llm-app-lesson 与《LLM应用设计-实验指导书》《LLM应用设计-项目报告(1).doc》，在我的四级项目 youpume 文件夹中完成此任务，先列出我的项目有的东西和要添加的内容 | CodeBuddy (Tencent Hunyuan Hy)
+
+2026-12-03 09:47 | 分析 D:/univercity/weB Dseign/youpume 项目现有结构与代码风格，列出已有资产与实验指导书要求的差距，输出到项目记忆 | CodeBuddy (Tencent Hunyuan Hy)
+
+2026-12-03 09:50 | 在 youpume 下创建 backend/ 与 frontend/ 目录，搭建 Express 中间层：server.js 统一 {code,msg,data} 响应、跨域、静态托管、日志，端口 8904；routes/ai.js、routes/knowledge.js、routes/session.js；services/llm.js、prompt.js、context.js、rag.js、structured.js；前端只使用原生三件套，复用 base.css 设计变量与 common.js | CodeBuddy (Tencent Hunyuan Hy)
+
+2026-12-03 09:52 | 编写 backend/db/schema.sql：建 zjh_ai_session、zjh_ai_message、zjh_kb_document、zjh_kb_chunk、zjh_review_result、zjh_ai_platform 六张表，表名字段名以 zjh_ 开头，每张表插入不少于 8 条真实业务测试数据，并同步生成 backend/yuan_database.md | CodeBuddy (Tencent Hunyuan Hy)
+
+2026-12-03 09:55 | 编写 frontend 四个页面：index.html AI 导航页、ai-chat.html 多轮聊天页（Enter 发送、Shift+Enter 换行、加载状态、Markdown 与代码块渲染、会话增删改查、Token 计量）、ai-knowledge.html 知识库上传与问答页、ai-review.html 评论情感分类页；配套 css/ai.css 与 js/ai-common.js、ai-chat.js、ai-knowledge.js、ai-review.js | CodeBuddy (Tencent Hunyuan Hy)
+
+2026-12-03 09:58 | 编写各场景 system prompt 到 backend/services/prompt.js：曲谱助手、在线客服人设（只答营业时间/退换货/配送范围三类问题）、评论情感分类（含 JSON 结构与少样本示例）、RAG 问答、历史压缩摘要；要求提示词遵循角色+任务+输入+约束+输出格式五段式 | CodeBuddy (Tencent Hunyuan Hy)
+
+2026-12-03 10:00 | 实现 backend/services/structured.js：JSON 提取（兼容 Markdown 代码块围栏）、字段与类型校验、归一化补齐、失败自动重试 2 次、本地情感词典兜底；并落库到 zjh_review_result | CodeBuddy (Tencent Hunyuan Hy)
+
+2026-12-03 10:02 | 实现 backend/services/context.js 上下文管理：保留最近 4 轮原文，超出 4000 Token 预算时把早期对话交给大模型压缩为 150 字摘要，摘要写回会话表；实现 backend/services/rag.js：文件解析、320 字切分带 60 字重叠、关键词向量化入库、Top-K 检索 | CodeBuddy (Tencent Hunyuan Hy)
+
+2026-12-03 10:05 | 编写 backend/yuan_interface.md 接口文档（18 个接口，含请求参数与响应 JSON 示例）与项目根目录 agents.md 工程规范（目录结构、命名约定、记录文件、响应格式、错误码映射、安全红线、模型平台对照表） | CodeBuddy (Tencent Hunyuan Hy)
+
+2026-12-03 10:08 | 启动后端并实测三条链路：/api/ai/platforms 平台列表、/api/ai/chat 聊天、/api/ai/review 情感分类；发现 Mock 模式下情感分类首次触发重试，改为在 llm.js 中按 system 提示词是否含 sentiment 字段直接返回合法 JSON | CodeBuddy (Tencent Hunyuan Hy)
+
+---

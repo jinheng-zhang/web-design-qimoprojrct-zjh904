@@ -2,6 +2,123 @@
 
 > 高级网页设计 I 期末作品 · 张敬恒 · 24001010904
 > 仿「有谱么」（yoopu.me）智能乐谱 App 制作的移动端网站，纯原生 HTML / CSS / JavaScript 实现。
+> 四级项目在此基础上新增 **LLM 应用设计模块**：Node.js + Express 中间层接入大模型 API，
+> 实现多轮对话、知识库问答（RAG）与评论情感分类（Harness Engineering）。
+
+## 零、LLM 应用设计模块（四级项目）
+
+> 目录：`backend/`（Express 中间层）+ `frontend/`（AI 页面）　端口：**8904**（学号后三位 904）
+
+### 0.1 功能总览
+
+| 模块 | 页面 | 能力 |
+| --- | --- | --- |
+| AI 智能中心 | `frontend/index.html` | 服务状态检测、模型平台切换、统一导航入口 |
+| AI 曲谱助手 | `frontend/ai-chat.html` | 多轮对话、历史会话增删改查、历史回放、上下文 Token 预算与压缩、在线客服人设、Markdown 与代码块渲染、Enter 发送 / Shift+Enter 换行、请求中断 |
+| 曲谱知识库 | `frontend/ai-knowledge.html` | 文件上传（拖拽）、文本解析、分块切分、关键词向量化入库、Top-K 检索、带引用来源的知识库问答、文档删除 |
+| 评论情感分析 | `frontend/ai-review.html` | 评论转结构化 JSON（情感极性 / 置信度 / 维度 / 实体 / 摘要 / 人工复核标记）、字段校验、失败重试与兜底、提示词对比实验 |
+
+### 0.2 技术架构
+
+```
+浏览器页面 → fetch /api/ai/* → Express 中间层（校验·拼提示词·转发·统一响应·日志）
+                                        ↓
+                              大模型 API（硅基流动 / 七牛云，OpenAI 兼容）
+                                        ↓
+                              MySQL 8.0（会话 / 消息 / 知识库 / 分析结果）
+```
+
+- **API Key 只存放在 `backend/.env`**，前端源码、`agents.md`、Git 提交记录中均无密钥
+- 后端统一响应格式：`{ "code": 0, "msg": "提示信息", "data": {} }`
+- 所有请求与响应打印到浏览器控制台；后端终端打印发送给 LLM 的完整请求体
+
+### 0.3 环境准备
+
+```bash
+# 1. Node.js 24 及以上（本机 v22 亦可运行）、MySQL 8.0
+node -v && mysql --version
+
+# 2. 安装后端依赖（国内镜像）
+cd backend
+npm config set registry https://registry.npmmirror.com
+npm i
+
+# 3. 配置环境变量
+cp .env.example .env      # Windows: copy .env.example .env
+```
+
+编辑 `backend/.env`：
+
+```ini
+PORT=8904
+LLM_PLATFORM=siliconflow
+
+# 硅基流动：注册 https://cloud.siliconflow.cn/i/9wCm24bz 邀请码 9wCm24bz
+#           实名认证 → 领取认证专享礼 → API 密钥新建
+SILICONFLOW_API_KEY=sk-你的Key
+SILICONFLOW_BASE_URL=https://api.siliconflow.cn/v1
+SILICONFLOW_MODEL=deepseek-ai/DeepSeek-V4-Flash
+
+# 七牛云：注册 https://s.qiniu.com/VrIZNf
+QINIU_API_KEY=
+QINIU_BASE_URL=https://api.qnaigc.com/v1
+QINIU_MODEL=qiniu/conatus-free
+
+# 数据库
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_USER=root
+DB_PASSWORD=你的密码
+DB_NAME=youpume_llm
+```
+
+### 0.4 初始化数据库
+
+```bash
+mysql -uroot -p < backend/db/schema.sql
+```
+
+该脚本创建 6 张表（`zjh_ai_session`、`zjh_ai_message`、`zjh_kb_document`、`zjh_kb_chunk`、
+`zjh_review_result`、`zjh_ai_platform`），并为每张表插入不少于 8 条真实业务测试数据。
+后端启动时也会自动执行建表语句（幂等），但测试数据需通过上述 SQL 导入。
+
+### 0.5 启动
+
+```bash
+cd backend
+npm start
+```
+
+访问地址：
+
+| 地址 | 说明 |
+| --- | --- |
+| `http://localhost:8904/index.html` | 有谱么首页（三级项目 15 个页面） |
+| `http://localhost:8904/frontend/index.html` | AI 智能中心 |
+
+> 未配置 API Key 时后端自动进入 **Mock 模式**，返回本地构造的回答，
+> 保证页面与流程可完整演示；填入 Key 并重启后即为真实模型调用。
+
+### 0.6 换平台只改三个值
+
+所有平台均兼容 OpenAI 接口格式，切换平台仅需改 `baseURL`、`model`、`apiKey`，
+前端下拉框即可热切换，无需改动业务代码：
+
+| 平台 | BaseURL | 模型 |
+| --- | --- | --- |
+| 硅基流动 | `https://api.siliconflow.cn/v1` | `deepseek-ai/DeepSeek-V4-Flash` |
+| 七牛云 | `https://api.qnaigc.com/v1` | `qiniu/conatus-free` |
+
+### 0.7 工程记录文件
+
+| 文件 | 内容 |
+| --- | --- |
+| `agents.md` | 本项目的工程规范：目录结构、命名约定、记录文件、响应格式、错误码映射、安全红线 |
+| `yuanlei_prompt.md` | 提示词记录：`时间 \| 提示词全文 \| 大模型名称` |
+| `backend/yuan_interface.md` | 接口文档：18 个接口，含路径、方法、请求参数与响应 JSON 示例 |
+| `backend/yuan_database.md` | 数据库文档：建表 SQL + 每表 ≥8 条测试数据，可据此完整重建数据库 |
+
+---
 
 ## 一、项目介绍
 
@@ -127,7 +244,8 @@ git push -u origin master
 - 首页统一为 `index.html`，图片统一置于 `assets/images/`，无中文目录与中文文件名；
 - 布局选择器以姓名拼音 `zhangjingheng_` 开头（如 `zhangjingheng_phone`、`zhangjingheng_tabbar`、`zhangjingheng_songsec`）；
 - 每个 CSS / JS 文件头部注释均包含完整学号与姓名，每个页面 `<title>` 亦包含学号姓名；
-- 所有图片为本地 SVG，不含任何文字，避免「带文字的图」违规。
+- 所有图片为本地 SVG，不含任何文字，避免「带文字的图」违规；
+- **LLM 模块新增类名**以 `zhangjingheng_ai_` 开头（短类 `zj_ai_`），后端变量、函数与数据库表名以 `zjh_` 开头。
 
 ## 七、已知限制（演示版）
 

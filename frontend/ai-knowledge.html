@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>有谱么 · 知识库问答 — 张敬恒 24001010904</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/images/logo.svg">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="css/ai.css">
+</head>
+<body>
+<!--
+  功能名称：知识库管理（RAG）页
+  功能简介：曲谱知识库文件上传、解析状态展示、检索测试与基于知识库的问答
+  作者：张敬恒
+  时间：2026-12-03
+  使用模型：CodeBuddy (Tencent Hunyuan Hy)
+-->
+<div class="zhangjingheng_phone">
+  <div class="zhangjingheng_statusbar">
+    <span class="zhangjingheng_statusbar_time">9:41</span>
+    <span class="zhangjingheng_dynamic_island">
+      <img src="../assets/images/avatar-6.svg" alt="">
+      <i class="zhangjingheng_island_dot"></i>
+    </span>
+    <span class="zhangjingheng_statusbar_icons">
+      <svg class="zj_ic"><use href="#zj-signal"/></svg>
+      <span class="zhangjingheng_statusbar_battery">48</span>
+    </span>
+  </div>
+
+  <div class="zhangjingheng_ai_page">
+
+    <header class="zhangjingheng_ai_head">
+      <a class="zhangjingheng_ai_back" href="index.html" title="返回 AI 导航页">
+        <svg class="zj_ic"><use href="#zj-back"/></svg>
+      </a>
+      <div class="zhangjingheng_ai_head_title">
+        <b>曲谱知识库</b>
+        <span id="zj_ai_model_label">RAG 检索增强</span>
+      </div>
+      <select class="zhangjingheng_ai_select" id="zj_ai_platform_select" title="切换模型平台"></select>
+    </header>
+
+    <!-- 上传区 -->
+    <div class="zhangjingheng_ai_uploadbox" id="zj_ai_uploadbox">
+      <b>上传知识库文件</b>
+      <span>支持 TXT / MD / CSV / JSON / PDF，单个文件不超过 5MB</span><br>
+      <label class="zhangjingheng_ai_uploadbtn">
+        <svg class="zj_ic"><use href="#zj-doc"/></svg>
+        选择文件
+        <input type="file" id="zj_ai_file" accept=".txt,.md,.csv,.json,.pdf" style="display:none">
+      </label>
+    </div>
+
+    <!-- 问答区 -->
+    <div class="zhangjingheng_ai_inputbar" style="border-top:1px solid var(--zj-line)">
+      <div class="zhangjingheng_ai_inputrow">
+        <textarea class="zhangjingheng_ai_textarea" id="zj_ai_question" rows="1"
+                  placeholder="基于知识库提问，例如：和弦速查表里有哪些和弦？"></textarea>
+        <button class="zhangjingheng_ai_send" id="zj_ai_ask" title="提问">
+          <svg class="zj_ic"><use href="#zj-chevron"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- 结果与文档列表滚动区 -->
+    <main class="zhangjingheng_ai_body" id="zj_ai_body">
+      <div class="zhangjingheng_ai_empty" id="zj_ai_empty">
+        <svg class="zj_ic"><use href="#zj-doc"/></svg>
+        先上传曲谱资料，再向知识库提问<br>
+        回答会标注引用来源
+      </div>
+    </main>
+
+  </div>
+</div>
+
+<script src="../js/common.js"></script>
+<script src="js/ai-common.js"></script>
+<script src="js/ai-knowledge.js"></script>
+</body>
+</html>

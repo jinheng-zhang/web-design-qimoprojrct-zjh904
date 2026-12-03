@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>有谱么 · 评论情感分析 — 张敬恒 24001010904</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/images/logo.svg">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="css/ai.css">
+</head>
+<body>
+<!--
+  功能名称：评论情感分析（Harness Engineering）页
+  功能简介：把用户评论转成结构化 JSON 数据，展示字段、校验与重试情况，
+            并提供提示词对比实验用于模型与提示词效果分析
+  作者：张敬恒
+  时间：2026-12-03
+  使用模型：CodeBuddy (Tencent Hunyuan Hy)
+-->
+<div class="zhangjingheng_phone">
+  <div class="zhangjingheng_statusbar">
+    <span class="zhangjingheng_statusbar_time">9:41</span>
+    <span class="zhangjingheng_dynamic_island">
+      <img src="../assets/images/avatar-6.svg" alt="">
+      <i class="zhangjingheng_island_dot"></i>
+    </span>
+    <span class="zhangjingheng_statusbar_icons">
+      <svg class="zj_ic"><use href="#zj-signal"/></svg>
+      <span class="zhangjingheng_statusbar_battery">48</span>
+    </span>
+  </div>
+
+  <div class="zhangjingheng_ai_page">
+
+    <header class="zhangjingheng_ai_head">
+      <a class="zhangjingheng_ai_back" href="index.html" title="返回 AI 导航页">
+        <svg class="zj_ic"><use href="#zj-back"/></svg>
+      </a>
+      <div class="zhangjingheng_ai_head_title">
+        <b>评论情感分析</b>
+        <span id="zj_ai_model_label">结构化 JSON 输出</span>
+      </div>
+      <select class="zhangjingheng_ai_select" id="zj_ai_platform_select" title="切换模型平台"></select>
+    </header>
+
+    <!-- 输入区 -->
+    <div class="zhangjingheng_ai_inputbar" style="border-top:none">
+      <div class="zhangjingheng_ai_inputrow">
+        <textarea class="zhangjingheng_ai_textarea" id="zj_ai_text" rows="3"
+                  placeholder="粘贴一条曲谱评论，例如：曲谱排版很清晰，转调后歌词也对得上，好用！"></textarea>
+        <button class="zhangjingheng_ai_send" id="zj_ai_analyze" title="分析">
+          <svg class="zj_ic"><use href="#zj-chevron"/></svg>
+        </button>
+      </div>
+      <div class="zhangjingheng_ai_hint">
+        <button class="zhangjingheng_ai_session_btn" id="zj_ai_sample">填入示例评论</button>
+        &nbsp;·&nbsp;
+        <button class="zhangjingheng_ai_session_btn" id="zj_ai_compare_btn">提示词对比实验</button>
+      </div>
+    </div>
+
+    <!-- 结果区 -->
+    <main class="zhangjingheng_ai_body" id="zj_ai_body">
+      <div class="zhangjingheng_ai_empty" id="zj_ai_empty">
+        <svg class="zj_ic"><use href="#zj-comment"/></svg>
+        输入评论，输出结构化 JSON<br>
+        情感极性 · 置信度 · 维度 · 实体 · 摘要
+      </div>
+    </main>
+
+  </div>
+</div>
+
+<script src="../js/common.js"></script>
+<script src="js/ai-common.js"></script>
+<script src="js/ai-review.js"></script>
+</body>
+</html>
