@@ -75,12 +75,33 @@ DB_NAME=youpume_llm
 ### 0.4 初始化数据库
 
 ```bash
-mysql -uroot -p < backend/db/schema.sql
+# 方式一：一键脚本（建库 + 建表 + 导入测试数据 + 校验条数）
+cd backend
+npm run init-db
+```
+
+脚本输出示例：
+
+```
+[1/3] 数据库 youpume_llm 就绪
+[2/3] 表结构执行完成：成功 14 条，失败 0 条
+[3/3] 数据校验：
+       zjh_ai_session        8 条
+       zjh_ai_message       21 条
+       zjh_kb_document       8 条
+       zjh_kb_chunk          8 条
+       zjh_review_result     8 条
+       zjh_ai_platform       8 条
+```
+
+```bash
+# 方式二：手工执行 SQL（注意指定 utf8mb4，否则中文会乱码）
+mysql -uroot -p --default-character-set=utf8mb4 < backend/db/schema.sql
 ```
 
 该脚本创建 6 张表（`zjh_ai_session`、`zjh_ai_message`、`zjh_kb_document`、`zjh_kb_chunk`、
 `zjh_review_result`、`zjh_ai_platform`），并为每张表插入不少于 8 条真实业务测试数据。
-后端启动时也会自动执行建表语句（幂等），但测试数据需通过上述 SQL 导入。
+后端启动时也会自动执行建表语句（幂等），但测试数据需通过上述方式导入。
 
 ### 0.5 启动
 
@@ -89,15 +110,31 @@ cd backend
 npm start
 ```
 
+启动成功后终端输出：
+
+```
+============================================================
+ 有谱么 · LLM 应用设计后端已启动
+ 监听端口   : 8904（学号后三位 904）
+ 大模型平台 : 硅基流动 SiliconFlow（siliconflow）
+ 模型名称   : deepseek-ai/DeepSeek-V4-Flash
+ 数据库     : 已连接 youpume_llm
+ 静态页面   : http://localhost:8904/index.html
+ AI 导航页  : http://localhost:8904/frontend/index.html
+============================================================
+```
+
 访问地址：
 
 | 地址 | 说明 |
 | --- | --- |
 | `http://localhost:8904/index.html` | 有谱么首页（三级项目 15 个页面） |
-| `http://localhost:8904/frontend/index.html` | AI 智能中心 |
+| `http://localhost:8904/mine.html` | 我的页面（含「AI 智能中心」入口） |
+| `http://localhost:8904/frontend/index.html` | AI 智能中心（推荐入口） |
 
 > 未配置 API Key 时后端自动进入 **Mock 模式**，返回本地构造的回答，
 > 保证页面与流程可完整演示；填入 Key 并重启后即为真实模型调用。
+> 修改 `.env` 后必须重启后端才会生效。
 
 ### 0.6 换平台只改三个值
 
