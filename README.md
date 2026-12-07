@@ -28,7 +28,7 @@
                               MySQL 8.0（会话 / 消息 / 知识库 / 分析结果）
 ```
 
-- **API Key 只存放在 `backend/.env`**，前端源码、`agents.md`、Git 提交记录中均无密钥
+- **API Key 只存放在 `backend/.env`**，前端源码、`zjh_AGENTS.md`、Git 提交记录中均无密钥
 - 后端统一响应格式：`{ "code": 0, "msg": "提示信息", "data": {} }`
 - 所有请求与响应打印到浏览器控制台；后端终端打印发送给 LLM 的完整请求体
 
@@ -150,10 +150,11 @@ npm start
 
 | 文件 | 内容 |
 | --- | --- |
-| `agents.md` | 本项目的工程规范：目录结构、命名约定、记录文件、响应格式、错误码映射、安全红线 |
-| `yuanlei_prompt.md` | 提示词记录：`时间 \| 提示词全文 \| 大模型名称` |
-| `backend/yuan_interface.md` | 接口文档：18 个接口，含路径、方法、请求参数与响应 JSON 示例 |
-| `backend/yuan_database.md` | 数据库文档：建表 SQL + 每表 ≥8 条测试数据，可据此完整重建数据库 |
+| `AGENTS.md` | 规则入口：指向 `zjh_AGENTS.md`，供 AI 工具自动读取 |
+| `zjh_AGENTS.md` | 本项目的工程规范：目录结构、命名约定（zjh_ 前缀）、记录文件、响应格式、错误码映射、安全红线 |
+| `zjh_prompt.md` | 提示词记录：`时间 \| 提示词全文 \| 大模型名称` |
+| `backend/zjh_interface.md` | 接口文档：18 个接口，含路径、方法、请求参数与响应 JSON 示例 |
+| `backend/zjh_database.md` | 数据库文档：建表 SQL + 每表 ≥8 条测试数据，可据此完整重建数据库 |
 
 ---
 
@@ -282,7 +283,7 @@ git push -u origin master
 - 布局选择器以姓名拼音 `zhangjingheng_` 开头（如 `zhangjingheng_phone`、`zhangjingheng_tabbar`、`zhangjingheng_songsec`）；
 - 每个 CSS / JS 文件头部注释均包含完整学号与姓名，每个页面 `<title>` 亦包含学号姓名；
 - 所有图片为本地 SVG，不含任何文字，避免「带文字的图」违规；
-- **LLM 模块新增类名**以 `zhangjingheng_ai_` 开头（短类 `zj_ai_`），后端变量、函数与数据库表名以 `zjh_` 开头。
+- **LLM 模块新增类名**以 `zjh_ai_` 开头（短类 `zjh_ai_`），后端变量、函数与数据库表名以 `zjh_` 开头。
 
 ## 七、已知限制（演示版）
 

@@ -40,22 +40,22 @@
       ? r.entities.map(function (e) { return e.name + '(' + e.type + ')'; }).join('、')
       : '无';
 
-    var html = '<div class="zhangjingheng_ai_result">' +
-      '<div class="zhangjingheng_ai_result_title">' +
+    var html = '<div class="zjh_ai_result">' +
+      '<div class="zjh_ai_result_title">' +
       '<svg class="zj_ic zj_ic_sm"><use href="#zj-chart"/></svg>结构化分析结果</div>' +
 
-      '<div class="zhangjingheng_ai_field"><label>情感极性</label><span class="' + sentClass + '">' + sentText + '</span></div>' +
-      '<div class="zhangjingheng_ai_field"><label>置信度</label><span>' + r.confidence.toFixed(2) +
+      '<div class="zjh_ai_field"><label>情感极性</label><span class="' + sentClass + '">' + sentText + '</span></div>' +
+      '<div class="zjh_ai_field"><label>置信度</label><span>' + r.confidence.toFixed(2) +
       '（' + (r.confidence < 0.6 ? '低于 0.60 阈值，强制标记人工复核'
         : r.need_review ? '虽高于 0.60 阈值，但模型判定内容偏中性，仍建议人工确认'
         : '高于 0.60 阈值，自动通过') + '）</span></div>' +
-      '<div class="zhangjingheng_ai_field"><label>涉及维度</label><span>' + ai.escapeHTML((r.aspects || []).join('、')) + '</span></div>' +
-      '<div class="zhangjingheng_ai_field"><label>实体抽取</label><span>' + ai.escapeHTML(entityText) + '</span></div>' +
-      '<div class="zhangjingheng_ai_field"><label>摘要</label><span>' + ai.escapeHTML(r.summary) + '</span></div>' +
-      '<div class="zhangjingheng_ai_field"><label>人工复核</label><span>' + (r.need_review ? '需要（need_review = true）' : '不需要（need_review = false）') + '</span></div>' +
+      '<div class="zjh_ai_field"><label>涉及维度</label><span>' + ai.escapeHTML((r.aspects || []).join('、')) + '</span></div>' +
+      '<div class="zjh_ai_field"><label>实体抽取</label><span>' + ai.escapeHTML(entityText) + '</span></div>' +
+      '<div class="zjh_ai_field"><label>摘要</label><span>' + ai.escapeHTML(r.summary) + '</span></div>' +
+      '<div class="zjh_ai_field"><label>人工复核</label><span>' + (r.need_review ? '需要（need_review = true）' : '不需要（need_review = false）') + '</span></div>' +
 
       '<div style="margin-top:10px;font-size:11.5px;color:var(--zj-ink-3)">原始 JSON 输出</div>' +
-      '<div class="zhangjingheng_ai_json">' +
+      '<div class="zjh_ai_json">' +
       ai.escapeHTML(JSON.stringify(r, null, 2)) +
       '</div>' +
 
@@ -113,15 +113,15 @@
     }).then(function (data) {
       if (elEmpty) { elEmpty.remove(); elEmpty = null; }
 
-      var html = '<div class="zhangjingheng_ai_result">' +
-        '<div class="zhangjingheng_ai_result_title">提示词对比实验</div>' +
-        '<div class="zhangjingheng_ai_field"><label>问题</label><span>' + ai.escapeHTML(data.question) + '</span></div>' +
+      var html = '<div class="zjh_ai_result">' +
+        '<div class="zjh_ai_result_title">提示词对比实验</div>' +
+        '<div class="zjh_ai_field"><label>问题</label><span>' + ai.escapeHTML(data.question) + '</span></div>' +
         '</div>';
 
       (data.variants || []).forEach(function (v) {
-        html += '<div class="zhangjingheng_ai_compare">' +
-          '<div class="zhangjingheng_ai_compare_label">' + ai.escapeHTML(v.label) + '</div>' +
-          '<div class="zhangjingheng_ai_compare_text">' + ai.renderMarkdown(v.content) + '</div>' +
+        html += '<div class="zjh_ai_compare">' +
+          '<div class="zjh_ai_compare_label">' + ai.escapeHTML(v.label) + '</div>' +
+          '<div class="zjh_ai_compare_text">' + ai.renderMarkdown(v.content) + '</div>' +
           '</div>';
       });
 
@@ -147,16 +147,16 @@
    * 作用：绑定事件并加载平台列表
    * ============================================================ */
   function init() {
-    elBody = document.getElementById('zj_ai_body');
-    elEmpty = document.getElementById('zj_ai_empty');
-    elText = document.getElementById('zj_ai_text');
-    elAnalyze = document.getElementById('zj_ai_analyze');
-    elPlatformSelect = document.getElementById('zj_ai_platform_select');
-    elModelLabel = document.getElementById('zj_ai_model_label');
+    elBody = document.getElementById('zjh_ai_body');
+    elEmpty = document.getElementById('zjh_ai_empty');
+    elText = document.getElementById('zjh_ai_text');
+    elAnalyze = document.getElementById('zjh_ai_analyze');
+    elPlatformSelect = document.getElementById('zjh_ai_platform_select');
+    elModelLabel = document.getElementById('zjh_ai_model_label');
 
     elAnalyze.addEventListener('click', analyze);
-    document.getElementById('zj_ai_sample').addEventListener('click', fillSample);
-    document.getElementById('zj_ai_compare_btn').addEventListener('click', runCompare);
+    document.getElementById('zjh_ai_sample').addEventListener('click', fillSample);
+    document.getElementById('zjh_ai_compare_btn').addEventListener('click', runCompare);
 
     elText.addEventListener('keydown', function (e) {
       if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); analyze(); }

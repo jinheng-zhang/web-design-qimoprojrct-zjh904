@@ -26,4 +26,6 @@
 
 2026-12-03 10:08 | 启动后端并实测三条链路：/api/ai/platforms 平台列表、/api/ai/chat 聊天、/api/ai/review 情感分类；发现 Mock 模式下情感分类首次触发重试，改为在 llm.js 中按 system 提示词是否含 sentiment 字段直接返回合法 JSON | CodeBuddy (Tencent Hunyuan Hy)
 
+2026-12-07 14:41 | 将 youpume 的 yuanlei_prompt.md 改名为 zjh_prompt.md；参照 https://spontaneous-valkyrie-4e4229.netlify.app/fullstack-init-lesson 的规则要求，把提示词、接口、数据库、规则四类记录文件统一为 zjh_ 前缀并更新内容：端口固定 8904、命名一律 zjh_、与 web design 的 AGENTS.md 明确区分；同时统一 AI 页面样式类前缀为 zjh_ai_ | WorkBuddy (DeepSeek-V4.1-Flash)
+
 ---

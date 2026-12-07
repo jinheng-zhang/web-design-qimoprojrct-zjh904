@@ -31,14 +31,14 @@
     if (elEmpty) { elEmpty.remove(); elEmpty = null; }
 
     var wrap = document.createElement('div');
-    wrap.className = 'zhangjingheng_ai_msg ' + (role === 'user' ? 'zj_user' : 'zj_bot');
+    wrap.className = 'zjh_ai_msg ' + (role === 'user' ? 'zj_user' : 'zj_bot');
 
     var avatar = document.createElement('div');
-    avatar.className = 'zhangjingheng_ai_avatar';
+    avatar.className = 'zjh_ai_avatar';
     avatar.textContent = role === 'user' ? '我' : '谱';
 
     var bubble = document.createElement('div');
-    bubble.className = 'zhangjingheng_ai_bubble';
+    bubble.className = 'zjh_ai_bubble';
     /* 三种内容模式：rawHtml = 站内自建的可信 HTML；
        markdown = 模型返回内容经渲染；text = 纯文本需转义 */
     if (isMarkdown) { bubble.innerHTML = html; }
@@ -59,9 +59,9 @@
    * 关键实现思路：插入带三个闪烁圆点的占位气泡，返回其 DOM 便于移除
    * ============================================================ */
   function showThinking() {
-    var bubble = appendMessage('assistant', '<span class="zhangjingheng_ai_thinking"><i></i><i></i><i></i></span>', false, true);
+    var bubble = appendMessage('assistant', '<span class="zjh_ai_thinking"><i></i><i></i><i></i></span>', false, true);
     /* 返回整条消息容器（含头像），移除时才能不留残影 */
-    return bubble.closest('.zhangjingheng_ai_msg') || bubble;
+    return bubble.closest('.zjh_ai_msg') || bubble;
   }
 
   /* ============================================================
@@ -156,17 +156,17 @@
     var html = '';
     list.forEach(function (s) {
       var active = s.id === state.sessionId ? ' zj_active' : '';
-      html += '<div class="zhangjingheng_ai_session_item' + active + '" data-id="' + s.id + '">' +
-        '<span class="zhangjingheng_ai_session_title" title="' + ai.escapeHTML(s.title) + '">' +
+      html += '<div class="zjh_ai_session_item' + active + '" data-id="' + s.id + '">' +
+        '<span class="zjh_ai_session_title" title="' + ai.escapeHTML(s.title) + '">' +
         ai.escapeHTML(s.title) + '</span>' +
-        '<button class="zhangjingheng_ai_session_btn zj_rename" data-id="' + s.id + '">重命名</button>' +
-        '<button class="zhangjingheng_ai_session_btn zj_del" data-id="' + s.id + '">删除</button>' +
+        '<button class="zjh_ai_session_btn zj_rename" data-id="' + s.id + '">重命名</button>' +
+        '<button class="zjh_ai_session_btn zj_del" data-id="' + s.id + '">删除</button>' +
         '</div>';
     });
     elSessionList.innerHTML = html;
 
     /* 点击条目加载历史消息 */
-    yoopu.$$('.zhangjingheng_ai_session_item').forEach(function (item) {
+    yoopu.$$('.zjh_ai_session_item').forEach(function (item) {
       item.addEventListener('click', function (e) {
         if (e.target.classList.contains('zj_rename') || e.target.classList.contains('zj_del')) { return; }
         loadSession(item.dataset.id);
@@ -198,7 +198,7 @@
               state.sessionId = null;
               elBody.innerHTML = '';
               elEmpty = document.createElement('div');
-              elEmpty.className = 'zhangjingheng_ai_empty';
+              elEmpty.className = 'zjh_ai_empty';
               elEmpty.innerHTML = '<svg class="zj_ic"><use href="#zj-note"/></svg>问我任何吉他与曲谱问题<br>例如：C 调音阶怎么按？';
               elBody.appendChild(elEmpty);
             }
@@ -224,7 +224,7 @@
       var list = data.list || [];
       if (!list.length) {
         elEmpty = document.createElement('div');
-        elEmpty.className = 'zhangjingheng_ai_empty';
+        elEmpty.className = 'zjh_ai_empty';
         elEmpty.innerHTML = '<svg class="zj_ic"><use href="#zj-note"/></svg>该会话暂无消息';
         elBody.appendChild(elEmpty);
       }
@@ -259,16 +259,16 @@
    * 关键实现思路：按钮 data-persona 属性与 state 同步，样式高亮
    * ============================================================ */
   function bindPersona() {
-    yoopu.$$('.zhangjingheng_ai_persona button').forEach(function (btn) {
+    yoopu.$$('.zjh_ai_persona button').forEach(function (btn) {
       btn.addEventListener('click', function () {
         var persona = btn.dataset.persona;
         if (persona === 'none') {
           /* 「隐藏会话」仅用于收起会话列表区域 */
-          var list = document.getElementById('zj_ai_session_list');
+          var list = document.getElementById('zjh_ai_session_list');
           list.style.display = list.style.display === 'none' ? '' : 'none';
           return;
         }
-        yoopu.$$('.zhangjingheng_ai_persona button').forEach(function (b) { b.classList.remove('zj_active'); });
+        yoopu.$$('.zjh_ai_persona button').forEach(function (b) { b.classList.remove('zj_active'); });
         btn.classList.add('zj_active');
         state.persona = persona;
         ai.notice(persona === 'service' ? '已切换为在线客服人设（只回答三类问题）' : '已切换为通用曲谱助手');
@@ -308,15 +308,15 @@
    * 作用：绑定所有事件、加载平台与会话列表
    * ============================================================ */
   function init() {
-    elBody = document.getElementById('zj_ai_body');
-    elInput = document.getElementById('zj_ai_input');
-    elSend = document.getElementById('zj_ai_send');
-    elSessionList = document.getElementById('zj_ai_session_list');
-    elEmpty = document.getElementById('zj_ai_empty');
-    elUsageFill = document.getElementById('zj_ai_usage_fill');
-    elUsageText = document.getElementById('zj_ai_usage_text');
-    elPlatformSelect = document.getElementById('zj_ai_platform_select');
-    elModelLabel = document.getElementById('zj_ai_model_label');
+    elBody = document.getElementById('zjh_ai_body');
+    elInput = document.getElementById('zjh_ai_input');
+    elSend = document.getElementById('zjh_ai_send');
+    elSessionList = document.getElementById('zjh_ai_session_list');
+    elEmpty = document.getElementById('zjh_ai_empty');
+    elUsageFill = document.getElementById('zjh_ai_usage_fill');
+    elUsageText = document.getElementById('zjh_ai_usage_text');
+    elPlatformSelect = document.getElementById('zjh_ai_platform_select');
+    elModelLabel = document.getElementById('zjh_ai_model_label');
 
     bindInput();
     bindPersona();

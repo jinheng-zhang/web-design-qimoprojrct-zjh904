@@ -29,44 +29,44 @@
     </span>
   </div>
 
-  <div class="zhangjingheng_ai_page">
+  <div class="zjh_ai_page">
 
-    <header class="zhangjingheng_ai_head">
-      <a class="zhangjingheng_ai_back" href="index.html" title="返回 AI 导航页">
+    <header class="zjh_ai_head">
+      <a class="zjh_ai_back" href="index.html" title="返回 AI 导航页">
         <svg class="zj_ic"><use href="#zj-back"/></svg>
       </a>
-      <div class="zhangjingheng_ai_head_title">
+      <div class="zjh_ai_head_title">
         <b>曲谱知识库</b>
-        <span id="zj_ai_model_label">RAG 检索增强</span>
+        <span id="zjh_ai_model_label">RAG 检索增强</span>
       </div>
-      <select class="zhangjingheng_ai_select" id="zj_ai_platform_select" title="切换模型平台"></select>
+      <select class="zjh_ai_select" id="zjh_ai_platform_select" title="切换模型平台"></select>
     </header>
 
     <!-- 上传区 -->
-    <div class="zhangjingheng_ai_uploadbox" id="zj_ai_uploadbox">
+    <div class="zjh_ai_uploadbox" id="zjh_ai_uploadbox">
       <b>上传知识库文件</b>
       <span>支持 TXT / MD / CSV / JSON / PDF，单个文件不超过 5MB</span><br>
-      <label class="zhangjingheng_ai_uploadbtn">
+      <label class="zjh_ai_uploadbtn">
         <svg class="zj_ic"><use href="#zj-doc"/></svg>
         选择文件
-        <input type="file" id="zj_ai_file" accept=".txt,.md,.csv,.json,.pdf" style="display:none">
+        <input type="file" id="zjh_ai_file" accept=".txt,.md,.csv,.json,.pdf" style="display:none">
       </label>
     </div>
 
     <!-- 问答区 -->
-    <div class="zhangjingheng_ai_inputbar" style="border-top:1px solid var(--zj-line)">
-      <div class="zhangjingheng_ai_inputrow">
-        <textarea class="zhangjingheng_ai_textarea" id="zj_ai_question" rows="1"
+    <div class="zjh_ai_inputbar" style="border-top:1px solid var(--zj-line)">
+      <div class="zjh_ai_inputrow">
+        <textarea class="zjh_ai_textarea" id="zjh_ai_question" rows="1"
                   placeholder="基于知识库提问，例如：和弦速查表里有哪些和弦？"></textarea>
-        <button class="zhangjingheng_ai_send" id="zj_ai_ask" title="提问">
+        <button class="zjh_ai_send" id="zjh_ai_ask" title="提问">
           <svg class="zj_ic"><use href="#zj-chevron"/></svg>
         </button>
       </div>
     </div>
 
     <!-- 结果与文档列表滚动区 -->
-    <main class="zhangjingheng_ai_body" id="zj_ai_body">
-      <div class="zhangjingheng_ai_empty" id="zj_ai_empty">
+    <main class="zjh_ai_body" id="zjh_ai_body">
+      <div class="zjh_ai_empty" id="zjh_ai_empty">
         <svg class="zj_ic"><use href="#zj-doc"/></svg>
         先上传曲谱资料，再向知识库提问<br>
         回答会标注引用来源

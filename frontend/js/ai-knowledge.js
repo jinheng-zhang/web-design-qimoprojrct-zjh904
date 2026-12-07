@@ -21,13 +21,13 @@
    * ============================================================ */
   function renderDocs(list) {
     if (!list.length) {
-      elBody.innerHTML = '<div class="zhangjingheng_ai_empty" id="zj_ai_empty">' +
+      elBody.innerHTML = '<div class="zjh_ai_empty" id="zjh_ai_empty">' +
         '<svg class="zj_ic"><use href="#zj-doc"/></svg>知识库还是空的<br>上传一份曲谱资料开始吧</div>';
-      elEmpty = document.getElementById('zj_ai_empty');
+      elEmpty = document.getElementById('zjh_ai_empty');
       return;
     }
 
-    var html = '<div class="zhangjingheng_ai_doclist">';
+    var html = '<div class="zjh_ai_doclist">';
     list.forEach(function (d) {
       var badgeClass = d.status === 'ready' ? 'zj_badge_ready'
         : d.status === 'parsing' ? 'zj_badge_parsing'
@@ -36,16 +36,16 @@
         : d.status === 'parsing' ? '解析中'
         : d.status === 'failed' ? '解析失败' : '待处理';
 
-      html += '<div class="zhangjingheng_ai_doc" data-id="' + d.id + '">' +
-        '<span class="zhangjingheng_ai_docicon"><svg class="zj_ic"><use href="#zj-doc"/></svg></span>' +
-        '<span class="zhangjingheng_ai_docinfo">' +
-        '<span class="zhangjingheng_ai_docname">' + ai.escapeHTML(d.filename) + '</span>' +
-        '<span class="zhangjingheng_ai_docmeta">' +
+      html += '<div class="zjh_ai_doc" data-id="' + d.id + '">' +
+        '<span class="zjh_ai_docicon"><svg class="zj_ic"><use href="#zj-doc"/></svg></span>' +
+        '<span class="zjh_ai_docinfo">' +
+        '<span class="zjh_ai_docname">' + ai.escapeHTML(d.filename) + '</span>' +
+        '<span class="zjh_ai_docmeta">' +
         ai.formatSize(d.filesize) + ' · ' + d.char_count + ' 字 · ' + d.chunk_count + ' 个分块' +
         (d.remark ? ' · ' + ai.escapeHTML(d.remark) : '') +
         '</span></span>' +
-        '<span class="zhangjingheng_ai_badge ' + badgeClass + '">' + statusText + '</span>' +
-        '<button class="zhangjingheng_ai_session_btn zj_del" data-id="' + d.id + '">删除</button>' +
+        '<span class="zjh_ai_badge ' + badgeClass + '">' + statusText + '</span>' +
+        '<button class="zjh_ai_session_btn zj_del" data-id="' + d.id + '">删除</button>' +
         '</div>';
     });
     html += '</div>';
@@ -137,16 +137,16 @@
     }).then(function (data) {
       if (elEmpty) { elEmpty.remove(); elEmpty = null; }
 
-      var html = '<div class="zhangjingheng_ai_result">' +
-        '<div class="zhangjingheng_ai_result_title">回答</div>' +
-        '<div class="zhangjingheng_ai_bubble" style="box-shadow:none;max-width:none">' +
+      var html = '<div class="zjh_ai_result">' +
+        '<div class="zjh_ai_result_title">回答</div>' +
+        '<div class="zjh_ai_bubble" style="box-shadow:none;max-width:none">' +
         ai.renderMarkdown(data.answer) + '</div></div>';
 
       /* 引用来源卡片 */
       if (data.citations && data.citations.length) {
-        html += '<div class="zhangjingheng_ai_cites"><div class="zhangjingheng_ai_cites_title">引用来源</div>';
+        html += '<div class="zjh_ai_cites"><div class="zjh_ai_cites_title">引用来源</div>';
         data.citations.forEach(function (c) {
-          html += '<div class="zhangjingheng_ai_cite_item"><b>[' + c.index + ']</b> ' +
+          html += '<div class="zjh_ai_cite_item"><b>[' + c.index + ']</b> ' +
             ai.escapeHTML(c.filename) + ' · 第 ' + (c.chunkIndex + 1) + ' 块 · 命中权重 ' + c.score +
             '<br>' + ai.escapeHTML(c.snippet) + '…</div>';
         });
@@ -183,14 +183,14 @@
    * 作用：绑定上传、提问、拖拽事件并加载初始数据
    * ============================================================ */
   function init() {
-    elBody = document.getElementById('zj_ai_body');
-    elEmpty = document.getElementById('zj_ai_empty');
-    elFile = document.getElementById('zj_ai_file');
-    elUploadBox = document.getElementById('zj_ai_uploadbox');
-    elQuestion = document.getElementById('zj_ai_question');
-    elAsk = document.getElementById('zj_ai_ask');
-    elPlatformSelect = document.getElementById('zj_ai_platform_select');
-    elModelLabel = document.getElementById('zj_ai_model_label');
+    elBody = document.getElementById('zjh_ai_body');
+    elEmpty = document.getElementById('zjh_ai_empty');
+    elFile = document.getElementById('zjh_ai_file');
+    elUploadBox = document.getElementById('zjh_ai_uploadbox');
+    elQuestion = document.getElementById('zjh_ai_question');
+    elAsk = document.getElementById('zjh_ai_ask');
+    elPlatformSelect = document.getElementById('zjh_ai_platform_select');
+    elModelLabel = document.getElementById('zjh_ai_model_label');
 
     elFile.addEventListener('change', function () {
       uploadFile(elFile.files && elFile.files[0]);

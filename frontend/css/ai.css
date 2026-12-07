@@ -5,7 +5,7 @@
  * ============================================================ */
 
 /* ---------- AI 页面主容器 ---------- */
-.zhangjingheng_ai_page {
+.zjh_ai_page {
   display: flex;
   flex-direction: column;
   height: 100%;
@@ -13,7 +13,7 @@
 }
 
 /* ---------- AI 顶部栏 ---------- */
-.zhangjingheng_ai_head {
+.zjh_ai_head {
   display: flex;
   align-items: center;
   gap: 10px;
@@ -22,23 +22,23 @@
   border-bottom: 1px solid var(--zj-line);
   flex: none;
 }
-.zhangjingheng_ai_head_title {
+.zjh_ai_head_title {
   flex: 1;
   min-width: 0;
 }
-.zhangjingheng_ai_head_title b {
+.zjh_ai_head_title b {
   display: block;
   font-size: 16px;
   font-weight: 500;
   color: var(--zj-ink);
 }
-.zhangjingheng_ai_head_title span {
+.zjh_ai_head_title span {
   display: block;
   font-size: 11px;
   color: var(--zj-ink-3);
   margin-top: 1px;
 }
-.zhangjingheng_ai_back {
+.zjh_ai_back {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -49,10 +49,10 @@
   color: var(--zj-ink-2);
   flex: none;
 }
-.zhangjingheng_ai_back .zj_ic { width: 18px; height: 18px; }
+.zjh_ai_back .zj_ic { width: 18px; height: 18px; }
 
 /* ---------- 平台下拉选择 ---------- */
-.zhangjingheng_ai_select {
+.zjh_ai_select {
   appearance: none;
   -webkit-appearance: none;
   padding: 6px 26px 6px 10px;
@@ -69,7 +69,7 @@
 }
 
 /* ---------- 人设切换胶囊 ---------- */
-.zhangjingheng_ai_persona {
+.zjh_ai_persona {
   display: flex;
   gap: 6px;
   padding: 8px 14px;
@@ -77,7 +77,7 @@
   border-bottom: 1px solid var(--zj-line);
   flex: none;
 }
-.zhangjingheng_ai_persona button {
+.zjh_ai_persona button {
   flex: 1;
   padding: 6px 4px;
   font-size: 12px;
@@ -87,14 +87,14 @@
   border: 1px solid transparent;
   transition: all .18s;
 }
-.zhangjingheng_ai_persona button.zj_active {
+.zjh_ai_persona button.zj_active {
   color: #fff;
   background: var(--zj-red);
   border-color: var(--zj-red);
 }
 
 /* ---------- 消息滚动区 ---------- */
-.zhangjingheng_ai_body {
+.zjh_ai_body {
   flex: 1;
   overflow-y: auto;
   padding: 14px;
@@ -102,13 +102,13 @@
 }
 
 /* ---------- 消息气泡 ---------- */
-.zhangjingheng_ai_msg {
+.zjh_ai_msg {
   display: flex;
   gap: 8px;
   margin-bottom: 14px;
 }
-.zhangjingheng_ai_msg.zj_user { flex-direction: row-reverse; }
-.zhangjingheng_ai_avatar {
+.zjh_ai_msg.zj_user { flex-direction: row-reverse; }
+.zjh_ai_avatar {
   width: 30px;
   height: 30px;
   border-radius: 50%;
@@ -120,8 +120,8 @@
   color: #fff;
   background: var(--zj-red);
 }
-.zhangjingheng_ai_msg.zj_user .zhangjingheng_ai_avatar { background: #6b8cff; }
-.zhangjingheng_ai_bubble {
+.zjh_ai_msg.zj_user .zjh_ai_avatar { background: #6b8cff; }
+.zjh_ai_bubble {
   max-width: 76%;
   padding: 9px 12px;
   border-radius: 12px;
@@ -132,21 +132,21 @@
   box-shadow: var(--zj-shadow);
   word-break: break-word;
 }
-.zhangjingheng_ai_msg.zj_user .zhangjingheng_ai_bubble {
+.zjh_ai_msg.zj_user .zjh_ai_bubble {
   background: var(--zj-red);
   color: #fff;
 }
-.zhangjingheng_ai_bubble p { margin: 0 0 6px; }
-.zhangjingheng_ai_bubble p:last-child { margin-bottom: 0; }
-.zhangjingheng_ai_bubble h3,
-.zhangjingheng_ai_bubble h4 { margin: 6px 0 4px; font-size: 14px; font-weight: 500; }
-.zhangjingheng_ai_bubble ul { margin: 4px 0; padding-left: 18px; list-style: disc; }
-.zhangjingheng_ai_bubble li { margin: 2px 0; }
-.zhangjingheng_ai_bubble strong { font-weight: 500; color: var(--zj-red-deep); }
-.zhangjingheng_ai_msg.zj_user .zhangjingheng_ai_bubble strong { color: #fff; }
+.zjh_ai_bubble p { margin: 0 0 6px; }
+.zjh_ai_bubble p:last-child { margin-bottom: 0; }
+.zjh_ai_bubble h3,
+.zjh_ai_bubble h4 { margin: 6px 0 4px; font-size: 14px; font-weight: 500; }
+.zjh_ai_bubble ul { margin: 4px 0; padding-left: 18px; list-style: disc; }
+.zjh_ai_bubble li { margin: 2px 0; }
+.zjh_ai_bubble strong { font-weight: 500; color: var(--zj-red-deep); }
+.zjh_ai_msg.zj_user .zjh_ai_bubble strong { color: #fff; }
 
 /* ---------- 代码块 ---------- */
-.zj_ai_code {
+.zjh_ai_code {
   margin: 6px 0;
   padding: 10px 12px;
   border-radius: 8px;
@@ -158,7 +158,7 @@
   overflow-x: auto;
   white-space: pre;
 }
-.zj_ai_inlinecode {
+.zjh_ai_inlinecode {
   padding: 1px 5px;
   border-radius: 4px;
   background: var(--zj-paper);
@@ -168,7 +168,7 @@
 }
 
 /* ---------- 引用来源标注 ---------- */
-.zj_ai_cite {
+.zjh_ai_cite {
   display: inline-block;
   min-width: 15px;
   padding: 0 3px;
@@ -182,63 +182,63 @@
 }
 
 /* ---------- 引用来源卡片 ---------- */
-.zhangjingheng_ai_cites {
+.zjh_ai_cites {
   margin: -6px 0 14px 38px;
   padding: 8px 10px;
   border-radius: 10px;
   background: #eaf2ff;
   border: 1px solid #d5e4fb;
 }
-.zhangjingheng_ai_cites_title {
+.zjh_ai_cites_title {
   font-size: 11px;
   color: #2f6bd8;
   margin-bottom: 4px;
 }
-.zhangjingheng_ai_cite_item {
+.zjh_ai_cite_item {
   font-size: 11.5px;
   color: #3c4a5e;
   line-height: 1.6;
   padding: 2px 0;
 }
-.zhangjingheng_ai_cite_item b { font-weight: 500; color: #2f6bd8; }
+.zjh_ai_cite_item b { font-weight: 500; color: #2f6bd8; }
 
 /* ---------- 思考中动画 ---------- */
-.zhangjingheng_ai_thinking {
+.zjh_ai_thinking {
   display: inline-flex;
   gap: 4px;
   align-items: center;
   padding: 2px 0;
 }
-.zhangjingheng_ai_thinking i {
+.zjh_ai_thinking i {
   width: 6px;
   height: 6px;
   border-radius: 50%;
   background: var(--zj-ink-3);
-  animation: zj_ai_blink 1.2s infinite;
+  animation: zjh_ai_blink 1.2s infinite;
 }
-.zhangjingheng_ai_thinking i:nth-child(2) { animation-delay: .2s; }
-.zhangjingheng_ai_thinking i:nth-child(3) { animation-delay: .4s; }
-@keyframes zj_ai_blink {
+.zjh_ai_thinking i:nth-child(2) { animation-delay: .2s; }
+.zjh_ai_thinking i:nth-child(3) { animation-delay: .4s; }
+@keyframes zjh_ai_blink {
   0%, 80%, 100% { opacity: .3; transform: scale(.8); }
   40% { opacity: 1; transform: scale(1); }
 }
 @media (prefers-reduced-motion: reduce) {
-  .zhangjingheng_ai_thinking i { animation: none; }
+  .zjh_ai_thinking i { animation: none; }
 }
 
 /* ---------- 底部输入区 ---------- */
-.zhangjingheng_ai_inputbar {
+.zjh_ai_inputbar {
   flex: none;
   padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
   background: var(--zj-card);
   border-top: 1px solid var(--zj-line);
 }
-.zhangjingheng_ai_inputrow {
+.zjh_ai_inputrow {
   display: flex;
   gap: 8px;
   align-items: flex-end;
 }
-.zhangjingheng_ai_textarea {
+.zjh_ai_textarea {
   flex: 1;
   min-height: 40px;
   max-height: 110px;
@@ -250,8 +250,8 @@
   border: 1px solid var(--zj-line);
   resize: none;
 }
-.zhangjingheng_ai_textarea:focus { border-color: var(--zj-red); }
-.zhangjingheng_ai_send {
+.zjh_ai_textarea:focus { border-color: var(--zj-red); }
+.zjh_ai_send {
   width: 40px;
   height: 40px;
   border-radius: 50%;
@@ -263,10 +263,10 @@
   flex: none;
   transition: transform .15s, opacity .15s;
 }
-.zhangjingheng_ai_send:active { transform: scale(.92); }
-.zhangjingheng_ai_send:disabled { opacity: .45; }
-.zhangjingheng_ai_send .zj_ic { width: 20px; height: 20px; }
-.zhangjingheng_ai_stop {
+.zjh_ai_send:active { transform: scale(.92); }
+.zjh_ai_send:disabled { opacity: .45; }
+.zjh_ai_send .zj_ic { width: 20px; height: 20px; }
+.zjh_ai_stop {
   width: 40px;
   height: 40px;
   border-radius: 50%;
@@ -277,7 +277,7 @@
   justify-content: center;
   flex: none;
 }
-.zhangjingheng_ai_hint {
+.zjh_ai_hint {
   margin-top: 6px;
   font-size: 11px;
   color: var(--zj-ink-3);
@@ -285,7 +285,7 @@
 }
 
 /* ---------- 会话侧栏 ---------- */
-.zhangjingheng_ai_sessions {
+.zjh_ai_sessions {
   max-height: 168px;
   overflow-y: auto;
   padding: 8px 14px;
@@ -293,7 +293,7 @@
   border-bottom: 1px solid var(--zj-line);
   flex: none;
 }
-.zhangjingheng_ai_session_item {
+.zjh_ai_session_item {
   display: flex;
   align-items: center;
   gap: 8px;
@@ -303,26 +303,26 @@
   background: var(--zj-paper);
   font-size: 13px;
 }
-.zhangjingheng_ai_session_item.zj_active { background: #fdeceb; color: var(--zj-red-deep); }
-.zhangjingheng_ai_session_title {
+.zjh_ai_session_item.zj_active { background: #fdeceb; color: var(--zj-red-deep); }
+.zjh_ai_session_title {
   flex: 1;
   min-width: 0;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
-.zhangjingheng_ai_session_btn {
+.zjh_ai_session_btn {
   font-size: 11px;
   color: var(--zj-ink-3);
   padding: 2px 5px;
   border-radius: 5px;
   flex: none;
 }
-.zhangjingheng_ai_session_btn:hover { background: rgba(0,0,0,.05); }
-.zhangjingheng_ai_session_btn.zj_del:hover { color: var(--zj-red); }
+.zjh_ai_session_btn:hover { background: rgba(0,0,0,.05); }
+.zjh_ai_session_btn.zj_del:hover { color: var(--zj-red); }
 
 /* ---------- 知识库页 ---------- */
-.zhangjingheng_ai_uploadbox {
+.zjh_ai_uploadbox {
   margin: 12px 14px;
   padding: 18px 14px;
   border-radius: var(--zj-radius);
@@ -330,10 +330,10 @@
   background: var(--zj-card);
   text-align: center;
 }
-.zhangjingheng_ai_uploadbox.zj_drag { border-color: var(--zj-red); background: #fdeceb; }
-.zhangjingheng_ai_uploadbox b { display: block; font-size: 14px; font-weight: 500; margin-bottom: 3px; }
-.zhangjingheng_ai_uploadbox span { font-size: 12px; color: var(--zj-ink-3); }
-.zhangjingheng_ai_uploadbtn {
+.zjh_ai_uploadbox.zj_drag { border-color: var(--zj-red); background: #fdeceb; }
+.zjh_ai_uploadbox b { display: block; font-size: 14px; font-weight: 500; margin-bottom: 3px; }
+.zjh_ai_uploadbox span { font-size: 12px; color: var(--zj-ink-3); }
+.zjh_ai_uploadbtn {
   display: inline-flex;
   align-items: center;
   gap: 5px;
@@ -344,10 +344,10 @@
   color: #fff;
   font-size: 13px;
 }
-.zhangjingheng_ai_uploadbtn .zj_ic { width: 16px; height: 16px; }
+.zjh_ai_uploadbtn .zj_ic { width: 16px; height: 16px; }
 
-.zhangjingheng_ai_doclist { padding: 0 14px 14px; }
-.zhangjingheng_ai_doc {
+.zjh_ai_doclist { padding: 0 14px 14px; }
+.zjh_ai_doc {
   display: flex;
   align-items: center;
   gap: 9px;
@@ -357,7 +357,7 @@
   background: var(--zj-card);
   box-shadow: var(--zj-shadow);
 }
-.zhangjingheng_ai_docicon {
+.zjh_ai_docicon {
   width: 32px;
   height: 32px;
   border-radius: 8px;
@@ -368,9 +368,9 @@
   justify-content: center;
   flex: none;
 }
-.zhangjingheng_ai_docicon .zj_ic { width: 17px; height: 17px; }
-.zhangjingheng_ai_docinfo { flex: 1; min-width: 0; }
-.zhangjingheng_ai_docname {
+.zjh_ai_docicon .zj_ic { width: 17px; height: 17px; }
+.zjh_ai_docinfo { flex: 1; min-width: 0; }
+.zjh_ai_docname {
   display: block;
   font-size: 13.5px;
   line-height: 1.4;
@@ -379,14 +379,14 @@
   text-overflow: ellipsis;
   white-space: nowrap;
 }
-.zhangjingheng_ai_docmeta {
+.zjh_ai_docmeta {
   display: block;
   font-size: 11px;
   line-height: 1.45;
   color: var(--zj-ink-3);
   margin-top: 3px;
 }
-.zhangjingheng_ai_badge {
+.zjh_ai_badge {
   font-size: 10.5px;
   padding: 2px 7px;
   border-radius: 999px;
@@ -398,14 +398,14 @@
 .zj_badge_pending { background: var(--zj-paper); color: var(--zj-ink-3); }
 
 /* ---------- 结构化结果展示 ---------- */
-.zhangjingheng_ai_result {
+.zjh_ai_result {
   margin: 0 14px 12px;
   padding: 12px;
   border-radius: var(--zj-radius);
   background: var(--zj-card);
   box-shadow: var(--zj-shadow);
 }
-.zhangjingheng_ai_result_title {
+.zjh_ai_result_title {
   font-size: 13px;
   font-weight: 500;
   color: var(--zj-ink);
@@ -414,7 +414,7 @@
   align-items: center;
   gap: 6px;
 }
-.zhangjingheng_ai_json {
+.zjh_ai_json {
   font-family: Consolas, Monaco, monospace;
   font-size: 11.5px;
   line-height: 1.6;
@@ -426,52 +426,52 @@
   white-space: pre-wrap;
   word-break: break-all;
 }
-.zhangjingheng_ai_field {
+.zjh_ai_field {
   display: flex;
   gap: 8px;
   padding: 5px 0;
   border-bottom: 1px dashed var(--zj-line);
   font-size: 12.5px;
 }
-.zhangjingheng_ai_field:last-child { border-bottom: none; }
-.zhangjingheng_ai_field label { color: var(--zj-ink-3); width: 62px; flex: none; }
-.zhangjingheng_ai_field span { flex: 1; color: var(--zj-ink); word-break: break-word; }
+.zjh_ai_field:last-child { border-bottom: none; }
+.zjh_ai_field label { color: var(--zj-ink-3); width: 62px; flex: none; }
+.zjh_ai_field span { flex: 1; color: var(--zj-ink); word-break: break-word; }
 .zj_sent_positive { color: #1f8a4c; font-weight: 500; }
 .zj_sent_neutral { color: #b8791a; font-weight: 500; }
 .zj_sent_negative { color: var(--zj-red); font-weight: 500; }
 
 /* ---------- 空态 ---------- */
-.zhangjingheng_ai_empty {
+.zjh_ai_empty {
   padding: 40px 24px;
   text-align: center;
   color: var(--zj-ink-3);
   font-size: 13px;
   line-height: 1.9;
 }
-.zhangjingheng_ai_empty .zj_ic { width: 40px; height: 40px; margin: 0 auto 12px; color: var(--zj-ink-3); }
+.zjh_ai_empty .zj_ic { width: 40px; height: 40px; margin: 0 auto 12px; color: var(--zj-ink-3); }
 
 /* ---------- 对比实验 ---------- */
-.zhangjingheng_ai_compare {
+.zjh_ai_compare {
   margin: 0 14px 10px;
   padding: 11px 12px;
   border-radius: 11px;
   background: var(--zj-card);
   box-shadow: var(--zj-shadow);
 }
-.zhangjingheng_ai_compare_label {
+.zjh_ai_compare_label {
   font-size: 12.5px;
   font-weight: 500;
   color: var(--zj-red-deep);
   margin-bottom: 5px;
 }
-.zhangjingheng_ai_compare_text {
+.zjh_ai_compare_text {
   font-size: 12.5px;
   line-height: 1.65;
   color: var(--zj-ink-2);
 }
 
 /* ---------- Token 计量条 ---------- */
-.zhangjingheng_ai_usage {
+.zjh_ai_usage {
   display: flex;
   align-items: center;
   gap: 6px;
@@ -482,14 +482,14 @@
   border-top: 1px solid var(--zj-line);
   flex: none;
 }
-.zhangjingheng_ai_usage_bar {
+.zjh_ai_usage_bar {
   flex: 1;
   height: 4px;
   border-radius: 999px;
   background: var(--zj-line);
   overflow: hidden;
 }
-.zhangjingheng_ai_usage_fill {
+.zjh_ai_usage_fill {
   height: 100%;
   background: var(--zj-red);
   border-radius: 999px;

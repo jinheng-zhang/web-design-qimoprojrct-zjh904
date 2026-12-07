@@ -1,11 +1,14 @@
 <!--
-姓名：张敬恒 | 学号：904 | 时间：2026-12-03 | 大模型：CodeBuddy (Tencent Hunyuan Hy)
+姓名：张敬恒 | 学号：24001010904 | 时间：2026-12-07 | 大模型：DeepSeek-V4.1-Flash
+项目：youpume（有谱么 APP 复刻 + LLM 应用设计） | 端口：8904 | 命名前缀：zjh_
 -->
 
-# 有谱么 APP 复刻 · LLM 应用设计项目规则（AGENTS.md）
+# 有谱么 APP 复刻 · LLM 应用设计项目规则（zjh_AGENTS.md）
 
-> 本文件是「高级网页设计 I · LLM 应用设计」四级项目的工程规范。
-> 项目根目录同时存在三级项目（有谱么 APP 复刻）的成果，本文件约束本次新增的 AI 模块。
+> 本文件是「高级网页设计 I · LLM 应用设计」四级项目 **youpume** 的工程规范，仅在本项目目录内生效。
+> 端口固定 **8904**（学号后三位 904），文件与代码命名统一 **zjh_** 前缀。
+> ⚠️ 与课堂实践主站 `web design/AGENTS.md` 相互独立，**不得混用**：
+> `web design` 是纯静态练习站（诗词接口 3004 / 3005，无 Express、无数据库）；本项目是 Express + MySQL 的 LLM 应用，规则、端口、前缀均以本文件为准。
 
 ## 一、项目概况
 
@@ -43,10 +46,11 @@ youpume/
 │       ├── context.js           # Token 预算控制与历史压缩
 │       ├── rag.js               # 解析、切分、关键词向量化、Top-K 检索
 │       └── structured.js        # JSON 解析、字段校验、重试与兜底
-├── agents.md                    # 本文件
-├── yuanlei_prompt.md            # 提示词记录（时间 | 提示词全文 | 大模型名称）
-├── backend/yuan_interface.md    # 接口文档
-├── backend/yuan_database.md     # 数据库文档
+├── zjh_AGENTS.md                # 本文件（项目规则，zjh_ 前缀）
+├── AGENTS.md                    # 规则入口（仅指向本文件，便于工具自动读取）
+├── zjh_prompt.md                # 提示词记录（时间 | 提示词全文 | 大模型名称）
+├── backend/zjh_interface.md     # 接口文档
+├── backend/zjh_database.md      # 数据库文档
 └── README.md
 ```
 
@@ -62,20 +66,21 @@ youpume/
 
 ## 三、命名与注释
 
-- 新增 CSS 类名以 `zhangjingheng_ai_` 开头，AI 专用短类以 `zj_ai_` 开头
-  （三级项目既有类名 `zhangjingheng_` / `zj_` 保持不变）
-- 后端 JS 变量、函数、数据库表名与字段名一律以 `zjh_` 开头
+- 新增 CSS 类名、JS 变量名、JS 函数名一律以 `zjh_` 开头，AI 模块样式类统一为 `zjh_ai_`
+- 数据库表名与字段名一律以 `zjh_` 开头（现有 6 张表：`zjh_ai_session`、`zjh_ai_message`、
+  `zjh_kb_document`、`zjh_kb_chunk`、`zjh_review_result`、`zjh_ai_platform`）
+- 三级项目既有类名 `zhangjingheng_` / `zj_` 属于历史代码，保持不变、不追溯改名
 - 每个新增文件头部包含注释块：
-  `姓名：张敬恒 | 学号：904 | 时间：yyyy-mm-dd | 大模型：CodeBuddy (Tencent Hunyuan Hy)`
+  `姓名：张敬恒 | 学号：24001010904 | 时间：yyyy-mm-dd | 大模型：{本次使用的大模型名称}`
 - 页面 `<title>` 必须包含「张敬恒 24001010904」
 
 ## 四、记录文件（一律追加写入，禁止覆盖已有内容）
 
-- `yuanlei_prompt.md`（项目根目录）：每次向 AI 发出开发指令后，追加一行
+- `zjh_prompt.md`（项目根目录）：每次向 AI 发出开发指令后，追加一行
   `时间 | 提示词全文 | 大模型名称`
-- `backend/yuan_interface.md`：每次创建或修改接口后，追加
+- `backend/zjh_interface.md`：每次创建或修改接口后，追加
   `接口路径 | HTTP 方法 | 请求参数（含示例）| 响应格式（含 JSON 示例）| 修改时间`
-- `backend/yuan_database.md`：每次建表、改表或插入数据后，按执行顺序追加对应 SQL
+- `backend/zjh_database.md`：每次建表、改表或插入数据后，按执行顺序追加对应 SQL
   （含测试数据的 INSERT），要求仅凭此文件即可在新机器上完整重建数据库
 
 ## 五、接口与响应规范
@@ -89,7 +94,7 @@ youpume/
 
 ## 六、安全红线
 
-1. API Key 只出现在 `backend/.env`，不写进前端代码、不写进 `agents.md`、不提交 Git
+1. API Key 只出现在 `backend/.env`，不写进前端代码、不写进 `zjh_AGENTS.md`、不提交 Git
 2. `.env` 必须在 `.gitignore` 中
 3. 截图与文档中的 Key 一律打码为 `sk-****`
 4. 前端只与自己的后端通信，不直接请求大模型平台

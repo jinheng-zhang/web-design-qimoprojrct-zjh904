@@ -30,33 +30,33 @@
     </span>
   </div>
 
-  <div class="zhangjingheng_ai_page">
+  <div class="zjh_ai_page">
 
     <!-- 顶部栏：返回、标题、平台切换 -->
-    <header class="zhangjingheng_ai_head">
-      <a class="zhangjingheng_ai_back" href="index.html" title="返回 AI 导航页">
+    <header class="zjh_ai_head">
+      <a class="zjh_ai_back" href="index.html" title="返回 AI 导航页">
         <svg class="zj_ic"><use href="#zj-back"/></svg>
       </a>
-      <div class="zhangjingheng_ai_head_title">
+      <div class="zjh_ai_head_title">
         <b>AI 曲谱助手</b>
-        <span id="zj_ai_model_label">模型加载中…</span>
+        <span id="zjh_ai_model_label">模型加载中…</span>
       </div>
-      <select class="zhangjingheng_ai_select" id="zj_ai_platform_select" title="切换模型平台"></select>
+      <select class="zjh_ai_select" id="zjh_ai_platform_select" title="切换模型平台"></select>
     </header>
 
     <!-- 人设切换 -->
-    <div class="zhangjingheng_ai_persona">
+    <div class="zjh_ai_persona">
       <button class="zj_active" data-persona="assistant">通用助手</button>
       <button data-persona="service">在线客服人设</button>
       <button data-persona="none">隐藏会话</button>
     </div>
 
     <!-- 会话列表 -->
-    <div class="zhangjingheng_ai_sessions" id="zj_ai_session_list"></div>
+    <div class="zjh_ai_sessions" id="zjh_ai_session_list"></div>
 
     <!-- 消息区 -->
-    <main class="zhangjingheng_ai_body" id="zj_ai_body">
-      <div class="zhangjingheng_ai_empty" id="zj_ai_empty">
+    <main class="zjh_ai_body" id="zjh_ai_body">
+      <div class="zjh_ai_empty" id="zjh_ai_empty">
         <svg class="zj_ic"><use href="#zj-note"/></svg>
         问我任何吉他与曲谱问题<br>
         例如：C 调音阶怎么按？《晴天》副歌和弦是什么？
@@ -64,22 +64,22 @@
     </main>
 
     <!-- Token 计量条 -->
-    <div class="zhangjingheng_ai_usage">
+    <div class="zjh_ai_usage">
       <span>上下文</span>
-      <span class="zhangjingheng_ai_usage_bar"><i class="zhangjingheng_ai_usage_fill" id="zj_ai_usage_fill" style="width:0%"></i></span>
-      <span id="zj_ai_usage_text">0 / 4000</span>
+      <span class="zjh_ai_usage_bar"><i class="zjh_ai_usage_fill" id="zjh_ai_usage_fill" style="width:0%"></i></span>
+      <span id="zjh_ai_usage_text">0 / 4000</span>
     </div>
 
     <!-- 输入区 -->
-    <div class="zhangjingheng_ai_inputbar">
-      <div class="zhangjingheng_ai_inputrow">
-        <textarea class="zhangjingheng_ai_textarea" id="zj_ai_input" rows="1"
+    <div class="zjh_ai_inputbar">
+      <div class="zjh_ai_inputrow">
+        <textarea class="zjh_ai_textarea" id="zjh_ai_input" rows="1"
                   placeholder="输入你的问题，Enter 发送，Shift+Enter 换行"></textarea>
-        <button class="zhangjingheng_ai_send" id="zj_ai_send" title="发送">
+        <button class="zjh_ai_send" id="zjh_ai_send" title="发送">
           <svg class="zj_ic"><use href="#zj-chevron"/></svg>
         </button>
       </div>
-      <div class="zhangjingheng_ai_hint">AI 生成内容仅供参考，谱面以站内实际曲谱为准</div>
+      <div class="zjh_ai_hint">AI 生成内容仅供参考，谱面以站内实际曲谱为准</div>
     </div>
 
   </div>
