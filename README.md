@@ -283,7 +283,7 @@ git push -u origin master
 - 布局选择器以姓名拼音 `zhangjingheng_` 开头（如 `zhangjingheng_phone`、`zhangjingheng_tabbar`、`zhangjingheng_songsec`）；
 - 每个 CSS / JS 文件头部注释均包含完整学号与姓名，每个页面 `<title>` 亦包含学号姓名；
 - 所有图片为本地 SVG，不含任何文字，避免「带文字的图」违规；
-- **LLM 模块新增类名**以 `zjh_ai_` 开头（短类 `zjh_ai_`），后端变量、函数与数据库表名以 `zjh_` 开头。
+- **LLM 模块新增类名**统一以 `zjh_ai_` 开头，后端变量、函数与数据库表名以 `zjh_` 开头。
 
 ## 七、已知限制（演示版）
 
