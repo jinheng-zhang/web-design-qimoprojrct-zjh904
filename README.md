@@ -245,7 +245,7 @@ youpume/
 
 ## 五、安装运行指南
 
-本项目为纯静态站点，无需安装依赖。
+本项目为纯静态站点，无需安装依赖。本目录是独立仓库，与课堂实践主站 `web design` 同级，不随主站一起构建部署。
 
 **方式一：直接打开（部分功能受限）**
 双击 `index.html` 即可浏览界面。但因浏览器安全策略，`fetch` 读取本地 JSON 在 `file://` 协议下会被拦截，
@@ -254,11 +254,11 @@ youpume/
 **方式二：本地服务器（推荐，功能完整）**
 
 ```bash
-# Python 3
+# Python 3（在 youpume 的上级目录执行；也可直接进入本目录后运行 python -m http.server 8080）
 cd youpume
 python -m http.server 8080
 
-# 或 Node.js
+# 或 Node.js（同样在上级目录执行）
 npx serve youpume
 ```
 
