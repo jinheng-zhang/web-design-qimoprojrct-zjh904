@@ -28,6 +28,25 @@
 | 16 | `/api/session/:id` | DELETE | 删除会话 |
 | 17 | `/api/session/:id/messages` | GET | 回放历史消息 |
 | 18 | `/api/session/:id/compress` | POST | 手动触发历史压缩 |
+| 19 | `/api/songs` | GET | 曲谱列表（关键词、类型、分页，仅上架） |
+| 20 | `/api/songs/:id` | GET | 曲谱详情（含段落谱面） |
+| 21 | `/api/posts` | GET | 社区动态列表（含评论） |
+| 22 | `/api/posts/:id` | GET | 单条动态详情 |
+| 23 | `/api/categories` 等 | GET | 分类/歌手/轮播/榜单/资料/练琴结构数据 |
+| 24 | `/api/auth/register` | POST | 注册并下发令牌 |
+| 25 | `/api/auth/login` | POST | 登录并下发令牌 |
+| 26 | `/api/auth/me` | GET | 当前登录用户 |
+| 27 | `/api/auth/logout` | POST | 注销令牌 |
+| 28 | `/api/admin/stats` | GET | 后台统计卡片与图表数据 |
+| 29 | `/api/admin/songs` | GET/POST | 曲谱分页查询 / 新增 |
+| 30 | `/api/admin/songs/:id` | PUT/DELETE | 编辑 / 删除曲谱 |
+| 31 | `/api/admin/songs/:id/status` | PATCH | 上架 / 下架 |
+| 32 | `/api/admin/users` | GET | 用户分页查询 |
+| 33 | `/api/admin/users/:id/status` | PATCH | 启用 / 禁用用户 |
+| 34 | `/api/admin/users/:id` | DELETE | 删除用户 |
+| 35 | `/api/admin/posts` | GET | 动态分页查询 |
+| 36 | `/api/admin/posts/:id` | PATCH/DELETE | 隐藏、置顶 / 删除 |
+| 37 | `/api/admin/beans` | GET | 谱豆流水分页 |
 
 ---
 
@@ -654,3 +673,252 @@ curl -X POST http://localhost:8904/api/knowledge/upload \
 摘要写回 `zjh_ai_session.summary`，后续请求以摘要替代原文，控制上下文长度。
 
 修改时间：2026-12-03
+
+---
+
+---
+
+# 第二部分 · 三级项目业务接口（2026-12-07 新增）
+
+> 说明：以下接口服务于前台 16 个页面与后台管理，统一返回 `{ code, msg, data }`；
+> 管理接口需在请求头携带 `Authorization: Bearer <token>`，普通用户访问返回 403。
+
+## 19. 曲谱列表
+
+`GET /api/songs?keyword=晴天&type=吉他谱&page=1&pageSize=20`
+
+| 参数 | 必填 | 说明 |
+| --- | --- | --- |
+| keyword | 否 | 曲名或歌手模糊匹配 |
+| type | 否 | 曲谱类型模糊匹配 |
+| page / pageSize | 否 | 默认 1 / 50，单页上限 50 |
+
+响应：`data.hotSearch`（热搜词）+ `data.songs`（完整曲谱对象数组）+ `data.total/page/pageSize`。
+仅返回 `status=1` 的上架曲谱，后台下架后前台立即消失。
+
+修改时间：2026-12-07
+
+---
+
+## 20. 曲谱详情
+
+`GET /api/songs/1`
+
+响应 `data` 为单个曲谱对象：`id / name / artist / album / types / key / tempo / views / favors / difficulty / cover / uploader / sections / versions`。
+
+错误：不存在时返回 `404`、`code=4041`。
+
+修改时间：2026-12-07
+
+---
+
+## 21. 社区动态列表
+
+`GET /api/posts?keyword=求谱`
+
+响应 `data.posts`，每条包含 `id / user{name,avatar} / topic / text / likes / comments[] / time`，并按置顶、时间倒序排列。
+
+修改时间：2026-12-07
+
+---
+
+## 22. 单条动态
+
+`GET /api/posts/1`，响应 `data` 为单条动态对象（结构同上）。
+
+修改时间：2026-12-07
+
+---
+
+## 23. 结构数据块
+
+| 路径 | 对应本地文件 | 响应 data |
+| --- | --- | --- |
+| `GET /api/categories` | `data/categories.json` | `{ instruments[], chords[] }` |
+| `GET /api/artists` | `data/artists.json` | `{ artists[], groups[] }` |
+| `GET /api/banners` | `data/banners.json` | `{ banners[] }` |
+| `GET /api/ranking` | `data/ranking.json` | `{ hotSongs[], practiceUsers[], collectSongs[] }` |
+| `GET /api/user/profile` | `data/user.json` | `{ profile, practiceLog[], beansLog[] }` |
+| `GET /api/practice` | `data/practice.json` | 练琴统计对象 |
+
+说明：结构与本地 JSON 完全一致，因此前端 `fetchJSON()` 可在接口与静态文件之间无缝切换。
+
+修改时间：2026-12-07
+
+---
+
+## 24. 注册
+
+`POST /api/auth/register`
+
+```json
+{ "account": "13900001111", "password": "abc12345", "nickname": "琴友", "instrument": "木吉他" }
+```
+
+校验：账号需为手机号或邮箱；密码 ≥8 位且同时包含字母和数字；昵称 2–12 字。
+响应：`data.token`、`data.expiresInDays`、`data.user`。
+
+错误码：4001 账号格式、4002 密码过短、4003 密码复杂度、4090 账号已注册。
+
+修改时间：2026-12-07
+
+---
+
+## 25. 登录
+
+`POST /api/auth/login`
+
+```json
+{ "account": "admin", "password": "zjh@904" }
+```
+
+响应：`data.token`、`data.expiresInDays`（7 天）、`data.user`（含 `role`）。
+错误：4011 账号或密码错误；4031 账号已禁用。
+
+修改时间：2026-12-07
+
+---
+
+## 26. 当前用户
+
+`GET /api/auth/me`，需 Bearer Token。响应 `data` 为脱敏用户信息，不含密码哈希。
+
+修改时间：2026-12-07
+
+---
+
+## 27. 退出登录
+
+`POST /api/auth/logout`，需 Bearer Token。删除令牌记录，之后同一令牌返回 401。
+
+修改时间：2026-12-07
+
+---
+
+## 28. 后台统计
+
+`GET /api/admin/stats`，需管理员令牌。
+
+```json
+{
+  "code": 0,
+  "data": {
+    "cards": { "songs": 16, "songsOffline": 0, "users": 9, "usersDisabled": 0,
+               "posts": 6, "postsHidden": 0, "favorites": 4, "practiceHours": 284 },
+    "charts": {
+      "topSongs": [{ "label": "成都", "value": 1580000 }],
+      "typeDist": [{ "label": "吉他谱", "value": 16 }],
+      "userTrend": [{ "label": "12-01", "weekday": "周二", "value": 1 }]
+    }
+  }
+}
+```
+
+数据来源：`zjh_song / zjh_user / zjh_post / zjh_favorite` 实时聚合，图表的每个点都来自 SQL 统计。
+
+修改时间：2026-12-07
+
+---
+
+## 29. 后台曲谱列表 / 新增
+
+`GET /api/admin/songs?keyword=&status=&page=1&pageSize=8`
+
+响应：`data.list[]`（含 `status`）、`data.total`、`data.totalPages`。
+
+`POST /api/admin/songs`
+
+```json
+{ "name": "晴天", "artist": "周杰伦", "types": ["吉他谱","弹唱"], "key": "C",
+  "tempo": 92, "views": 0, "favors": 0, "difficulty": 1,
+  "cover": "assets/images/cover-1.svg", "uploader": "后台运营", "status": 1 }
+```
+
+校验：曲名必填；拍速 40–220；状态仅 0/1。新增时自动生成主歌/副歌默认段落，详情页可直接打开。
+
+修改时间：2026-12-07
+
+---
+
+## 30. 编辑 / 删除曲谱
+
+`PUT /api/admin/songs/:id`：请求体同上，未传 `status` 时保留原状态。
+`DELETE /api/admin/songs/:id`：删除曲谱并清理关联收藏。
+
+修改时间：2026-12-07
+
+---
+
+## 31. 曲谱上下架
+
+`PATCH /api/admin/songs/:id/status`
+
+```json
+{ "status": 0 }
+```
+
+只改状态、不动内容；下架后前台列表不再返回该曲谱。
+
+修改时间：2026-12-07
+
+---
+
+## 32. 后台用户列表
+
+`GET /api/admin/users?keyword=&page=1&pageSize=8`
+
+响应 `data.list[]`：`id / account / nickname / avatar / instrument / minutes / status / createdAt`，不含密码哈希。
+
+修改时间：2026-12-07
+
+---
+
+## 33. 启用 / 禁用用户
+
+`PATCH /api/admin/users/:id/status`，请求体 `{ "status": 1 }`。
+禁用时同步删除该用户全部令牌，已登录会话立即失效。
+
+修改时间：2026-12-07
+
+---
+
+## 34. 删除用户
+
+`DELETE /api/admin/users/:id`，仅允许删除 `role=user` 的账号，管理员账号受保护。
+
+修改时间：2026-12-07
+
+---
+
+## 35. 后台动态列表
+
+`GET /api/admin/posts?keyword=&page=1&pageSize=8`
+
+响应 `data.list[]`：`id / userName / topic / content / likes / comments / status / pinned / createdAt`。
+
+修改时间：2026-12-07
+
+---
+
+## 36. 动态审核
+
+`PATCH /api/admin/posts/:id`
+
+```json
+{ "status": 0, "pinned": 1 }
+```
+
+两个字段均可单独传：`status` 控制隐藏/显示，`pinned` 控制置顶/取消。
+`DELETE /api/admin/posts/:id` 删除动态。
+
+修改时间：2026-12-07
+
+---
+
+## 37. 谱豆流水
+
+`GET /api/admin/beans?page=1&pageSize=8`
+
+响应 `data.list[]`：`id / nickname / action / amount / status / createdAt`，按时间倒序。
+
+修改时间：2026-12-07

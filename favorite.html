@@ -1,4 +1,8 @@
 <!DOCTYPE html>
+<!--
+  姓名：张敬恒 | 学号：24001010904 | 时间：2026-12-07 | 大模型：DeepSeek-V4.1-Flash
+  页面：收藏页 —— 收藏/最近浏览/谱单三个选项卡
+-->
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
@@ -9,8 +13,7 @@
   <link rel="stylesheet" href="css/pages.css">
 </head>
 <body>
-<!-- 张敬恒 24001010904 · 个人页面：我的收藏（Tab 页） -->
-<div class="zhangjingheng_phone">
+<div class="zhangjingheng_phone zj_white">
 
   <!-- 状态栏（截图样式：时间 + 灵动岛 + 信号电量） -->
   <div class="zhangjingheng_statusbar">
@@ -25,42 +28,32 @@
     </span>
   </div>
 
-  <!-- 页面头部 -->
-  <header class="zhangjingheng_header">
-    <button class="zhangjingheng_header_btn" id="zhangjingheng_btn_back" aria-label="返回">
-      <svg class="zj_ic"><use href="#zj-back"/></svg>
-    </button>
-    <div class="zhangjingheng_header_title">收藏</div>
-    <button class="zhangjingheng_header_btn" id="zhangjingheng_btn_manage" aria-label="管理收藏">
-      <span style="font-size:14px" id="zhangjingheng_manage_text">管理</span>
-    </button>
-  </header>
-
   <main class="zhangjingheng_page" id="zhangjingheng_fav_page">
     <div class="zhangjingheng_content">
 
-      <!-- 练琴统计 -->
+      <!-- 练琴统计：今日练琴圆环 + 本月已坚持天数 -->
       <section class="zhangjingheng_practice_hero">
         <div class="zhangjingheng_ring">
-          <svg width="96" height="96" viewBox="0 0 96 96">
-            <circle class="zhangjingheng_ring_track" cx="48" cy="48" r="40" fill="none" stroke-width="9"/>
-            <circle class="zhangjingheng_ring_fill" id="zhangjingheng_ring_fill" cx="48" cy="48" r="40" fill="none" stroke-width="9"
-              stroke-dasharray="251.3" stroke-dashoffset="251.3"/>
+          <svg width="124" height="124" viewBox="0 0 124 124">
+            <circle class="zhangjingheng_ring_track" cx="62" cy="62" r="56" fill="none" stroke-width="6"/>
+            <circle class="zhangjingheng_ring_fill" id="zhangjingheng_ring_fill" cx="62" cy="62" r="56" fill="none" stroke-width="6"
+              stroke-dasharray="351.9" stroke-dashoffset="351.9"/>
           </svg>
           <div class="zhangjingheng_ring_text">
-            <small>本周已练</small>
-            <b id="zhangjingheng_ring_min">0</b>
-            <small>分钟</small>
+            <small>今日练琴</small>
+            <span class="zhangjingheng_ring_num">
+              <b id="zhangjingheng_ring_min">0</b><span>分钟</span>
+            </span>
           </div>
         </div>
+
         <a class="zhangjingheng_month" href="practice.html" aria-label="查看练琴记录">
-          <small>本月练琴</small>
-          <div class="zhangjingheng_month_row">
-            <b id="zhangjingheng_month_days">0</b>
-            <span class="zj_text_sm">天</span>
-            <svg class="zj_ic"><use href="#zj-chevron"/></svg>
-          </div>
-          <small id="zhangjingheng_month_min" style="display:block;margin-top:2px">累计 0 分钟</small>
+          <span class="zhangjingheng_month_top">
+            本月已坚持练琴 <svg class="zj_ic"><use href="#zj-chevron"/></svg>
+          </span>
+          <span class="zhangjingheng_month_row">
+            <b id="zhangjingheng_month_days">0</b><span>天</span>
+          </span>
         </a>
       </section>
 
@@ -70,14 +63,14 @@
         <button class="zhangjingheng_favtab" data-favtab="playlist">谱单</button>
         <button class="zhangjingheng_favtab" data-favtab="recent">最近浏览</button>
         <button class="zhangjingheng_favsort" id="zhangjingheng_fav_sort" aria-label="排序">
-          <svg class="zj_ic zj_ic_sm"><use href="#zj-sortupdown"/></svg>
+          <svg class="zj_ic"><use href="#zj-sort"/></svg>
         </button>
       </div>
 
       <!-- 列表区 -->
       <div id="zhangjingheng_fav_list"></div>
 
-      <p class="zhangjingheng_refresh_tip" id="zhangjingheng_refresh_tip">下拉刷新</p>
+      <p class="zhangjingheng_refresh_tip" id="zhangjingheng_refresh_tip">vvv 下拉刷新 vvv</p>
 
     </div>
   </main>

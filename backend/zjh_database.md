@@ -35,6 +35,18 @@ mysql -uroot -p < db/schema.sql
 | `zjh_review_result` | 评论情感分析结果表 | 8 |
 | `zjh_ai_platform` | 模型平台配置表 | 8 |
 
+### 三级项目业务表（2026-12-07 新增）
+
+| 表名 | 说明 | 数据来源 | 条数 |
+| --- | --- | --- | --- |
+| `zjh_song` | 曲谱表，`payload` 存完整曲谱对象 | `data/songs.json` | 16 |
+| `zjh_user` | 用户表，scrypt 密码哈希、角色与状态 | 榜单 + 演示账号 | 10 |
+| `zjh_auth_token` | 登录令牌表，7 天过期 | 登录时写入 | 动态 |
+| `zjh_post` | 社区动态表，`payload` 存评论数组 | `data/community.json` | 6 |
+| `zjh_favorite` | 收藏表，用户+曲谱唯一 | 演示账号预置 | 4 |
+| `zjh_bean_log` | 谱豆流水表 | `data/user.json` | 8 |
+| `zjh_content_block` | 结构数据块（分类/歌手/轮播/榜单/资料/练琴/热搜） | `data/*.json` | 7 |
+
 ---
 
 ## 三、建表语句（按执行顺序）
@@ -281,3 +293,150 @@ GROUP BY s.id, s.title ORDER BY s.id;
 测试数据需通过本文件的 INSERT 语句或页面「知识库上传」功能产生。
 
 修改时间：2026-12-03
+
+---
+
+# 第二部分 · 三级项目业务表（2026-12-07 新增）
+
+> 执行顺序：`schema.sql` 建表 → `db/seed-catalog.js` 导入数据。
+> `npm run init-db` 会自动完成「建库 → 建表 → 业务数据重置导入 → 条数校验」；
+> `npm start` 启动时若检测到业务表为空，也会自动补齐一次（幂等，不覆盖后台改动）。
+
+## 七、业务表建表语句
+
+```sql
+-- 曲谱表：payload 保存完整对象（段落、版本、指法），列表字段冗余便于检索
+CREATE TABLE IF NOT EXISTS zjh_song (
+  id            INT           NOT NULL AUTO_INCREMENT,
+  name          VARCHAR(120)  NOT NULL,
+  artist        VARCHAR(80)   NOT NULL DEFAULT '',
+  album         VARCHAR(120)  NOT NULL DEFAULT '',
+  types         VARCHAR(120)  NOT NULL DEFAULT '',
+  key_name      VARCHAR(20)   NOT NULL DEFAULT 'C',
+  tempo         INT           NOT NULL DEFAULT 80,
+  views         INT           NOT NULL DEFAULT 0,
+  favors        INT           NOT NULL DEFAULT 0,
+  difficulty    TINYINT       NOT NULL DEFAULT 1,
+  cover         VARCHAR(200)  NOT NULL DEFAULT '',
+  uploader      VARCHAR(80)   NOT NULL DEFAULT '',
+  status        TINYINT       NOT NULL DEFAULT 1 COMMENT '1 上架 / 0 下架',
+  payload       JSON          NULL,
+  created_at    DATETIME      NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  updated_at    DATETIME      NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  PRIMARY KEY (id), KEY idx_song_name (name), KEY idx_song_artist (artist), KEY idx_song_status (status)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+-- 用户表：密码只存 scrypt$盐$摘要，role=admin 才能进后台
+CREATE TABLE IF NOT EXISTS zjh_user (
+  id            INT           NOT NULL AUTO_INCREMENT,
+  account       VARCHAR(60)   NOT NULL,
+  password_hash VARCHAR(200)  NOT NULL DEFAULT '',
+  nickname      VARCHAR(60)   NOT NULL DEFAULT '',
+  avatar        VARCHAR(200)  NOT NULL DEFAULT 'assets/images/avatar-6.svg',
+  instrument    VARCHAR(40)   NOT NULL DEFAULT '木吉他',
+  minutes       INT           NOT NULL DEFAULT 0,
+  role          VARCHAR(20)   NOT NULL DEFAULT 'user',
+  status        TINYINT       NOT NULL DEFAULT 1,
+  created_at    DATETIME      NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (id), UNIQUE KEY uk_user_account (account), KEY idx_user_role (role)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+-- 令牌表：登录下发 64 位随机串，7 天过期，退出即删
+CREATE TABLE IF NOT EXISTS zjh_auth_token (
+  token         CHAR(64)      NOT NULL,
+  user_id       INT           NOT NULL,
+  expires_at    DATETIME      NOT NULL,
+  created_at    DATETIME      NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (token), KEY idx_token_user (user_id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+-- 动态表：status 控制隐藏，pinned 控制置顶，payload 保留评论数组
+CREATE TABLE IF NOT EXISTS zjh_post (
+  id            INT           NOT NULL AUTO_INCREMENT,
+  user_name     VARCHAR(60)   NOT NULL DEFAULT '',
+  avatar        VARCHAR(200)  NOT NULL DEFAULT '',
+  topic         VARCHAR(40)   NOT NULL DEFAULT '',
+  content       VARCHAR(600)  NOT NULL DEFAULT '',
+  likes         INT           NOT NULL DEFAULT 0,
+  comments      INT           NOT NULL DEFAULT 0,
+  status        TINYINT       NOT NULL DEFAULT 1,
+  pinned        TINYINT       NOT NULL DEFAULT 0,
+  payload       JSON          NULL,
+  created_at    DATETIME      NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (id), KEY idx_post_status (status)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+-- 收藏表：一个用户对一首曲谱只能收藏一次
+CREATE TABLE IF NOT EXISTS zjh_favorite (
+  id            INT           NOT NULL AUTO_INCREMENT,
+  user_id       INT           NOT NULL,
+  song_id       INT           NOT NULL,
+  created_at    DATETIME      NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (id), UNIQUE KEY uk_fav_user_song (user_id, song_id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+-- 谱豆流水表
+CREATE TABLE IF NOT EXISTS zjh_bean_log (
+  id            INT           NOT NULL AUTO_INCREMENT,
+  user_id       INT           NOT NULL DEFAULT 0,
+  action        VARCHAR(80)   NOT NULL DEFAULT '',
+  amount        INT           NOT NULL DEFAULT 0,
+  status        VARCHAR(20)   NOT NULL DEFAULT '已完成',
+  created_at    DATETIME      NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (id), KEY idx_bean_user (user_id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+-- 内容块表：结构与 data/*.json 完全一致，前端可无缝切换接口
+CREATE TABLE IF NOT EXISTS zjh_content_block (
+  block_key     VARCHAR(40)   NOT NULL,
+  payload       JSON          NOT NULL,
+  updated_at    DATETIME      NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  PRIMARY KEY (block_key)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+```
+
+## 八、业务数据导入
+
+```bash
+cd backend
+
+# 一键重建（会清空并重新导入业务表）
+npm run init-db
+
+# 只重置业务数据（不动 AI 相关表）
+npm run init-catalog
+```
+
+导入脚本 `db/seed-catalog.js` 的行为：
+
+1. 读取 `data/songs.json` → `zjh_song`（完整对象写入 `payload`）；
+2. 读取 `data/community.json` → `zjh_post`（评论数组写入 `payload`）；
+3. 读取 `data/ranking.json` 的练琴榜 → `zjh_user`（练琴榜账号无密码，不可登录）；
+4. 写入管理员 `admin / zjh@904` 与演示账号 `24001010904 / zjh123456`；
+5. `data/user.json` 的谱豆记录 → `zjh_bean_log`，并预置 4 条收藏；
+6. 其余 JSON 整块写入 `zjh_content_block`（键：categories / artists / banners / ranking / user / practice / songs_meta）。
+
+> 安全说明：本文件不记录任何明文密码的哈希值；`admin / zjh@904` 仅为课程演示账号，
+> 生产环境必须改为强密码并删除演示账号。
+
+## 九、校验语句
+
+```sql
+USE youpume_llm;
+
+SELECT COUNT(*) AS songs FROM zjh_song;            -- 16
+SELECT COUNT(*) AS users FROM zjh_user;            -- 10
+SELECT COUNT(*) AS posts FROM zjh_post;            -- 6
+SELECT COUNT(*) AS beans FROM zjh_bean_log;        -- 8
+SELECT COUNT(*) AS blocks FROM zjh_content_block;  -- 7
+
+-- 曲谱类型分布（后台环形图同源）
+SELECT types, COUNT(*) FROM zjh_song WHERE status = 1 GROUP BY types;
+
+-- 近 7 日新增用户（后台折线图同源）
+SELECT DATE_FORMAT(created_at, '%m-%d') d, COUNT(*)
+FROM zjh_user WHERE role = 'user' AND created_at >= DATE_SUB(CURDATE(), INTERVAL 6 DAY)
+GROUP BY d ORDER BY d;
+```
+
+修改时间：2026-12-07

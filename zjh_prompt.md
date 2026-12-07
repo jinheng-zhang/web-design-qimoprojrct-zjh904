@@ -29,3 +29,9 @@
 2026-12-07 14:41 | 将 youpume 的 yuanlei_prompt.md 改名为 zjh_prompt.md；参照 https://spontaneous-valkyrie-4e4229.netlify.app/fullstack-init-lesson 的规则要求，把提示词、接口、数据库、规则四类记录文件统一为 zjh_ 前缀并更新内容：端口固定 8904、命名一律 zjh_、与 web design 的 AGENTS.md 明确区分；同时统一 AI 页面样式类前缀为 zjh_ai_ | WorkBuddy (DeepSeek-V4.1-Flash)
 
 ---
+
+2026-12-07 15:10 | 参照 5 张 App 真机截图（分类 / 收藏 / 我的 / 个人主页 / 个人信息）再次优化页面：分类页改为推荐/分类+求谱+艺人 chips+艺人卡片流；收藏页改为今日练琴圆环+本月坚持天数+纯文字列表+⋮操作面板；我的页改白底+浅粉会员卡+细线图标；个人主页改 Pu 统计与有声/无声/指弹 Tab；新增个人信息页（头像轮换、资料编辑校验、账号管理、注销确认），同步更新 data/user.json、data/practice.json 与 README | DeepSeek-V4.1-Flash
+
+---
+
+2026-12-07 18:30 | 先把三级项目的前后端代码补齐：新增 7 张 zjh_ 业务表与 data/*.json 种子导入；实现注册登录（scrypt 密码 + 7 天令牌）与后台鉴权中间件；提供曲谱增删改查/上下架、用户禁用删除、动态隐藏置顶删除、谱豆流水分页与统计接口；前端 common.js 增加接口探测与静态回退，新增注册页、登录双模式、我的页登录/游客两态；后台改为令牌登录闸门 + Canvas 柱状/折线/环形图表 + 四个表格分页 CRUD；补收藏心跳、列表淡入、骨架屏三组动画与全部页面头注释；同步接口/数据库文档 | DeepSeek-V4.1-Flash

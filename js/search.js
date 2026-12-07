@@ -68,6 +68,7 @@
     yoopu.$('#zhangjingheng_result_list').innerHTML = matched.length
       ? matched.map(function (song) { return yoopu.songRowHTML(song, keyword); }).join('')
       : '<div class="zj_empty">' + yoopu.icon('zj-search') + '<p>没有找到「' + yoopu.escapeHTML(keyword) + '」相关曲谱</p><p class="zj_text_sm">换个关键词试试，或去社区求谱</p></div>';
+    yoopu.reveal('.zhangjingheng_search_item');
   }
 
   function bindInput() {
@@ -97,6 +98,15 @@
     hotSearch = data.hotSearch || [];
     renderHot();
     renderHistory();
+
+    /* 支持从其他页面带关键词进入，如 search.html?kw=赵雷 */
+    var initKw = new URLSearchParams(location.search).get('kw');
+    if (initKw) {
+      yoopu.$('#zhangjingheng_search_input').value = initKw;
+      doSearch(initKw);
+      return;
+    }
+
     /* 进入页面自动聚焦搜索框 */
     yoopu.$('#zhangjingheng_search_input').focus();
   }).catch(function (err) {

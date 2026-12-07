@@ -1,4 +1,8 @@
 <!DOCTYPE html>
+<!--
+  姓名：张敬恒 | 学号：24001010904 | 时间：2026-12-07 | 大模型：DeepSeek-V4.1-Flash
+  页面：登录页 —— 密码登录 / 验证码登录双模式，登录态持久化
+-->
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
@@ -9,7 +13,6 @@
   <link rel="stylesheet" href="css/pages.css">
 </head>
 <body>
-<!-- 张敬恒 24001010904 · 登录页：手机或邮箱登录 -->
 <div class="zhangjingheng_phone">
 
   <!-- 状态栏（截图样式：时间 + 灵动岛 + 信号电量） -->
@@ -35,17 +38,38 @@
         <p>随身的曲谱书 · 钢琴 / 吉他 / 尤克里里</p>
       </div>
 
-      <!-- 登录表单 -->
+      <!-- 登录模式切换 -->
+      <div class="zhangjingheng_auth_tabs" role="tablist">
+        <button type="button" class="zhangjingheng_auth_tab zj_active" data-mode="password">密码登录</button>
+        <button type="button" class="zhangjingheng_auth_tab" data-mode="code">验证码登录</button>
+      </div>
+
       <form class="zhangjingheng_login_form" id="zhangjingheng_login_form" novalidate>
+        <!-- 账号（两种模式共用） -->
         <div class="zhangjingheng_login_field">
           <svg class="zj_ic"><use href="#zj-phone"/></svg>
-          <input id="zhangjingheng_account" type="text" placeholder="手机号 / 邮箱" autocomplete="off" maxlength="30">
+          <input id="zhangjingheng_account" type="text" placeholder="手机号 / 邮箱 / 账号" autocomplete="username" maxlength="30">
         </div>
-        <div class="zhangjingheng_login_field">
-          <svg class="zj_ic"><use href="#zj-lock"/></svg>
-          <input id="zhangjingheng_code" type="text" placeholder="验证码" autocomplete="off" maxlength="6">
-          <button type="button" class="zhangjingheng_login_code" id="zhangjingheng_code_btn">获取验证码</button>
+
+        <!-- 密码模式 -->
+        <div id="zhangjingheng_panel_password">
+          <div class="zhangjingheng_login_field">
+            <svg class="zj_ic"><use href="#zj-lock"/></svg>
+            <input id="zhangjingheng_password" type="password" placeholder="登录密码（至少 8 位）" autocomplete="current-password" maxlength="32">
+            <button type="button" class="zhangjingheng_auth_eye" id="zhangjingheng_eye">显示</button>
+          </div>
         </div>
+
+        <!-- 验证码模式 -->
+        <div id="zhangjingheng_panel_code" style="display:none">
+          <div class="zhangjingheng_login_field">
+            <svg class="zj_ic"><use href="#zj-lock"/></svg>
+            <input id="zhangjingheng_code" type="text" placeholder="验证码" autocomplete="off" maxlength="6">
+            <button type="button" class="zhangjingheng_login_code" id="zhangjingheng_code_btn">获取验证码</button>
+          </div>
+        </div>
+
+        <p class="zhangjingheng_auth_tip" id="zhangjingheng_auth_tip"></p>
 
         <!-- 协议勾选 -->
         <label class="zhangjingheng_login_agree">
@@ -56,6 +80,7 @@
         <button type="submit" class="zj_btn zj_btn_block" id="zhangjingheng_login_btn" style="height:46px;border-radius:23px">登 录</button>
       </form>
 
+      <p class="zhangjingheng_auth_links">还没有账号？<a href="register.html" id="zhangjingheng_to_register">立即注册</a></p>
       <p class="zhangjingheng_login_skip"><a href="index.html" id="zhangjingheng_skip">暂不登录，先去逛逛 →</a></p>
 
     </div>

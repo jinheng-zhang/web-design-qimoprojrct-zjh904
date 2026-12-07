@@ -110,7 +110,29 @@ async function ensureSchema() {
       console.warn('[数据库] 执行语句失败（已忽略）：' + err.message);
     }
   }
+  await ensureColumns();
   console.log('[数据库] 表结构检查完成，共 ' + schemaOnly.length + ' 张表');
+}
+
+/* ============================================================
+ * 功能名称：轻量字段迁移
+ * 作用：为早期已建好的表补充后加字段，避免必须重跑初始化
+ * 关键实现思路：执行 ALTER TABLE，重复字段错误（1060）直接忽略
+ * ============================================================ */
+async function ensureColumns() {
+  const migrations = [
+    'ALTER TABLE zjh_post ADD COLUMN payload JSON NULL COMMENT "完整动态对象（含评论列表）"'
+  ];
+  for (const sql of migrations) {
+    try {
+      await query(sql);
+      console.log('[数据库] 已补充字段：' + sql.slice(0, 48) + '…');
+    } catch (err) {
+      if (err && err.errno !== 1060) {
+        console.warn('[数据库] 字段迁移跳过：' + err.message);
+      }
+    }
+  }
 }
 
 /* ============================================================

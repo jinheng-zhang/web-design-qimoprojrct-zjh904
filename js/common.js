@@ -17,6 +17,8 @@
     'zj-me': '<circle cx="12" cy="8.2" r="3.6"/><path d="M5.2 20c.7-3.6 3.5-5.4 6.8-5.4s6.1 1.8 6.8 5.4"/>',
     'zj-bell': '<path d="M6 9.5a6 6 0 0 1 12 0c0 4.8 1.8 5.8 1.8 5.8H4.2S6 14.3 6 9.5"/><path d="M10.2 18.5a2 2 0 0 0 3.6 0"/>',
     'zj-service': '<path d="M4.5 13a7.5 7.5 0 0 1 15 0"/><rect x="3.5" y="12.5" width="3.6" height="5.5" rx="1.8"/><rect x="16.9" y="12.5" width="3.6" height="5.5" rx="1.8"/>',
+    'zj-hand': '<path d="M8.6 12.2V7.3a1.4 1.4 0 0 1 2.8 0v4.8"/><path d="M11.4 11.7V5.6a1.4 1.4 0 0 1 2.8 0v6.1"/><path d="M14.2 11.9V7a1.4 1.4 0 0 1 2.8 0v6.2"/><path d="M17 12V9.5a1.35 1.35 0 0 1 2.7 0v4"/><path d="M8.6 12.2 7 10.7a1.5 1.5 0 0 0-2.2 2l2.7 3.6A6 6 0 0 0 12.3 19h1.5a3.2 3.2 0 0 0 3.2-3.2"/>',
+    'zj-camera': '<path d="M3.5 8.5h3.2L8.4 6h7.2l1.7 2.5h3.2v10.5H3.5z"/><circle cx="12" cy="13.6" r="3.4"/>',
     'zj-pc': '<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M9 20h6M12 16v4"/>',
     'zj-info': '<circle cx="12" cy="12" r="8.5"/><path d="M12 11v5"/><circle cx="12" cy="7.8" r="0.5" fill="currentColor" stroke="none"/>',
     'zj-sort': '<path d="M4 6.5h16M4 12h10M4 17.5h6"/><path d="M17.5 13.5V20M14.8 16.7l2.7 2.7 2.7-2.7"/>',
@@ -97,13 +99,224 @@
   }
 
   /* ============================================================
-   * mock 数据接口（fetch 访问本地 JSON，模拟后端接口）
+   * 数据接口层
+   * 说明：
+   *   1. 启动后先探测 /api/health，若后端在线则走 REST 接口；
+   *   2. 后端不可用（静态托管、file:// 直接打开）时自动回退 data/*.json，
+   *      保证页面在任何环境下都能展示；
+   *   3. 接口统一返回 { code, msg, data }，此处解包后交给页面。
    * ============================================================ */
-  function fetchJSON(url) {
+  function fetchFileJSON(url) {
     return fetch(url, { headers: { Accept: 'application/json' } }).then(function (res) {
       if (!res.ok) { throw new Error('接口异常：HTTP ' + res.status); }
       return res.json();
     });
+  }
+
+  /* 页面数据文件与 REST 接口的映射表 */
+  var API_ROUTES = {
+    'data/songs.json': 'songs',
+    'data/categories.json': 'categories',
+    'data/artists.json': 'artists',
+    'data/banners.json': 'banners',
+    'data/community.json': 'posts',
+    'data/ranking.json': 'ranking',
+    'data/user.json': 'user/profile',
+    'data/practice.json': 'practice'
+  };
+
+  var apiProbePromise = null;
+  var apiOnline = false;
+
+  /* 探测后端：只发一次，结果缓存 */
+  function probeAPI() {
+    if (apiProbePromise) { return apiProbePromise; }
+    if (location.protocol === 'file:') {
+      apiOnline = false;
+      apiProbePromise = Promise.resolve(false);
+      return apiProbePromise;
+    }
+    apiProbePromise = fetch('api/health', { headers: { Accept: 'application/json' } })
+      .then(function (res) { return res.ok ? res.json() : null; })
+      .then(function (json) {
+        apiOnline = !!(json && json.code === 0 && json.data && json.data.db === 'connected');
+        return apiOnline;
+      })
+      .catch(function () {
+        apiOnline = false;
+        return false;
+      });
+    return apiProbePromise;
+  }
+
+  /* 统一请求封装：自动附带令牌，非 0 业务码转为异常 */
+  function apiRequest(path, options) {
+    options = options || {};
+    var headers = { Accept: 'application/json' };
+    if (options.body !== undefined) { headers['Content-Type'] = 'application/json'; }
+    if (options.auth !== false) {
+      var saved = store.get('token', '');
+      if (saved) { headers.Authorization = 'Bearer ' + saved; }
+    }
+    return fetch('api/' + String(path).replace(/^\/+/, ''), {
+      method: options.method || 'GET',
+      headers: headers,
+      body: options.body === undefined ? undefined : JSON.stringify(options.body)
+    }).then(function (res) {
+      return res.json().catch(function () {
+        throw new Error('接口返回不是 JSON（HTTP ' + res.status + '）');
+      }).then(function (json) {
+        if (!res.ok || json.code !== 0) {
+          var err = new Error(json.msg || ('接口请求失败：HTTP ' + res.status));
+          err.code = json.code;
+          err.status = res.status;
+          throw err;
+        }
+        return json.data;
+      });
+    });
+  }
+
+  /* 页面统一取数入口：优先接口，失败回退本地 JSON */
+  function fetchJSON(url) {
+    var route = API_ROUTES[url];
+    if (!route) { return fetchFileJSON(url); }
+    return probeAPI().then(function (online) {
+      if (!online) { return fetchFileJSON(url); }
+      return apiRequest(route, { auth: false }).catch(function (err) {
+        console.warn('[接口回退] ' + route + '：' + err.message);
+        return fetchFileJSON(url);
+      });
+    });
+  }
+
+  /* ============================================================
+   * 登录态：令牌与用户信息统一存本地
+   * 说明：真实校验在后端，前端只负责携带 Bearer Token；
+   *      后端不可用时降级为本地演示账号，便于静态预览。
+   * ============================================================ */
+  function saveSession(data) {
+    store.set('token', data.token || '');
+    store.set('user', data.user || null);
+    store.set('logged', true);
+    if (data.user) { store.set('account', data.user.account); }
+  }
+
+  function clearSession() {
+    store.set('token', '');
+    store.set('user', null);
+    store.set('logged', false);
+  }
+
+  function currentUser() { return store.get('user', null); }
+  function isLogged() { return !!store.get('logged', false) && !!store.get('user', null); }
+  function isAdmin() {
+    var user = currentUser();
+    return !!(user && user.role === 'admin');
+  }
+
+  /* 本地演示账号：仅用于静态预览，密码做 base64 简单处理，非真实加密 */
+  function encodePwd(pwd) {
+    try { return btoa(unescape(encodeURIComponent(String(pwd)))); } catch (err) { return ''; }
+  }
+
+  function localAccounts() { return store.get('localAccounts', []); }
+
+  function localRegister(payload) {
+    var list = localAccounts();
+    var exists = list.some(function (item) { return item.account === payload.account; });
+    if (exists) { throw new Error('该账号已在本地注册，请直接登录'); }
+    var user = {
+      id: 'local-' + Date.now(),
+      account: payload.account,
+      nickname: payload.nickname || '琴友',
+      avatar: 'assets/images/avatar-6.svg',
+      instrument: payload.instrument || '木吉他',
+      minutes: 0,
+      role: 'user',
+      status: 1,
+      offline: true
+    };
+    list.push({ account: payload.account, pwd: encodePwd(payload.password), user: user });
+    store.set('localAccounts', list);
+    saveSession({ token: 'local-' + Date.now(), user: user });
+    return { token: 'local', user: user, offline: true };
+  }
+
+  function localLogin(account, password) {
+    var hit = localAccounts().filter(function (item) { return item.account === account; })[0];
+    if (!hit) { throw new Error('本地未找到该账号，请先注册（离线演示模式）'); }
+    if (hit.pwd !== encodePwd(password)) { throw new Error('账号或密码错误'); }
+    saveSession({ token: 'local-' + Date.now(), user: hit.user });
+    return { token: 'local', user: hit.user, offline: true };
+  }
+
+  function login(account, password) {
+    return probeAPI().then(function (online) {
+      if (!online) { return localLogin(account, password); }
+      return apiRequest('auth/login', {
+        method: 'POST', auth: false,
+        body: { account: account, password: password }
+      }).then(function (data) {
+        saveSession(data);
+        return data;
+      });
+    });
+  }
+
+  function register(payload) {
+    return probeAPI().then(function (online) {
+      if (!online) { return localRegister(payload); }
+      return apiRequest('auth/register', {
+        method: 'POST', auth: false, body: payload
+      }).then(function (data) {
+        saveSession(data);
+        return data;
+      });
+    });
+  }
+
+  function logout() {
+    var done = function () { clearSession(); };
+    return probeAPI().then(function (online) {
+      if (!online) { done(); return null; }
+      return apiRequest('auth/logout', { method: 'POST' }).then(done).catch(done);
+    });
+  }
+
+  /* ============================================================
+   * 滚动入场：给列表项加淡入上浮动画
+   * 用法：yoopu.reveal('.zhangjingheng_vercard')
+   * ============================================================ */
+  function reveal(selector, root) {
+    var items = $$(selector, root);
+    if (!items.length) { return; }
+    if (!('IntersectionObserver' in window)) {
+      items.forEach(function (el) { el.classList.add('zjh_in'); });
+      return;
+    }
+    var observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('zjh_in');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.05 });
+    items.forEach(function (el, index) {
+      el.classList.add('zjh_reveal');
+      el.style.transitionDelay = Math.min(index * 40, 240) + 'ms';
+      observer.observe(el);
+    });
+  }
+
+  /* 收藏心跳：切换收藏时给按钮加一次脉冲动画 */
+  function heartbeat(el) {
+    if (!el) { return; }
+    el.classList.remove('zjh_beat');
+    /* 读取 offsetWidth 强制回流，保证连续点击也能重新播放动画 */
+    void el.offsetWidth;
+    el.classList.add('zjh_beat');
   }
 
   /* ============================================================
@@ -115,7 +328,9 @@
     if (!el) {
       el = document.createElement('div');
       el.className = 'zhangjingheng_toast';
-      document.querySelector('.zhangjingheng_phone').appendChild(el);
+      /* 后台等桌面页面没有手机外壳，退化为挂到 body */
+      var host = document.querySelector('.zhangjingheng_phone') || document.body;
+      host.appendChild(el);
     }
     el.textContent = message;
     el.classList.add('zj_show');
@@ -312,6 +527,23 @@
     icon: icon,
     songRowHTML: songRowHTML,
     chordDiagramHTML: chordDiagramHTML,
-    CHORD_SHAPES: CHORD_SHAPES
+    CHORD_SHAPES: CHORD_SHAPES,
+    reveal: reveal,
+    heartbeat: heartbeat,
+    /* 接口与登录态 */
+    api: {
+      probe: probeAPI,
+      isOnline: function () { return apiOnline; },
+      request: apiRequest
+    },
+    auth: {
+      login: login,
+      register: register,
+      logout: logout,
+      currentUser: currentUser,
+      isLogged: isLogged,
+      isAdmin: isAdmin,
+      clear: clearSession
+    }
   };
 })();

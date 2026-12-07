@@ -127,11 +127,26 @@
 
   /* ============================================================
    * 数据加载（fetch 接口：songs / artists）
+   * 说明：请求期间先渲染骨架屏，返回后淡入上浮列表
    * ============================================================ */
+  function showSkeleton() {
+    var box = yoopu.$('#zhangjingheng_songblocks');
+    if (!box) { return; }
+    var html = '<div class="zjh_skeleton_block">' +
+      '<div class="zjh_skeleton zjh_skeleton_line" style="width:38%"></div>';
+    for (var i = 0; i < 3; i++) {
+      html += '<div class="zjh_skeleton zjh_skeleton_card"></div>';
+    }
+    html += '</div>';
+    box.innerHTML = html;
+  }
+
   function loadAll() {
+    showSkeleton();
     yoopu.fetchJSON('data/songs.json').then(function (data) {
       allSongs = data.songs;
       renderSongBlocks(allSongs);
+      yoopu.reveal('.zhangjingheng_songblock');
     }).catch(function (err) { console.error('songs 接口失败', err); });
 
     yoopu.fetchJSON('data/artists.json').then(function (data) {
@@ -140,6 +155,7 @@
       renderArtists(data.artists);
       renderArtistChips();
       renderArtistList();
+      yoopu.reveal('.zhangjingheng_artistcard');
     }).catch(function (err) { console.error('artists 接口失败', err); });
   }
 

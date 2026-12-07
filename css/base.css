@@ -108,8 +108,9 @@ ul, ol { list-style: none; }
 .zhangjingheng_dynamic_island img { width: 20px; height: 20px; border-radius: 50%; display: block; }
 .zhangjingheng_island_dot { width: 11px; height: 11px; border-radius: 50%; background: #34c759; display: block; }
 
-/* ---------- 页面滚动容器 ---------- */
-.zhangjingheng_page { flex: 1; overflow-y: auto; overflow-x: hidden; position: relative; }
+/* ---------- 页面滚动容器（隐藏滚动条，保持 App 观感） ---------- */
+.zhangjingheng_page { flex: 1; overflow-y: auto; overflow-x: hidden; position: relative; scrollbar-width: none; -ms-overflow-style: none; }
+.zhangjingheng_page::-webkit-scrollbar { width: 0; height: 0; }
 .zhangjingheng_content { padding-bottom: 28px; }
 
 /* ---------- 底部导航（发现/收藏/搜索/谱豆/我，中间为红色圆形搜索） ---------- */
@@ -310,3 +311,51 @@ ul, ol { list-style: none; }
 .zhangjingheng_sheet.zj_show { transform: translateY(0); }
 .zhangjingheng_sheet_title { text-align: center; font-size: 15px; font-weight: 600; padding: 12px 0 6px; }
 .zhangjingheng_sheet_grip { width: 36px; height: 4px; border-radius: 2px; background: var(--zj-line); margin: 8px auto 0; }
+
+/* ============================================================
+ * 动画三件套（课程要求：动画 ≥3 处、类型 ≥2 类）
+ * 1) 收藏心跳：关键帧缩放，用于收藏按钮反馈
+ * 2) 列表入场：透明度 + 位移过渡，配合 IntersectionObserver
+ * 3) 骨架屏微光：背景渐变位移，用于数据加载占位
+ * ============================================================ */
+@keyframes zjh_heartbeat {
+  0%   { transform: scale(1); }
+  22%  { transform: scale(1.22); }
+  42%  { transform: scale(0.94); }
+  68%  { transform: scale(1.1); }
+  100% { transform: scale(1); }
+}
+.zjh_beat .zj_ic {
+  animation: zjh_heartbeat 0.55s ease-in-out;
+  color: var(--zj-red);
+}
+
+.zjh_reveal {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 0.45s ease, transform 0.45s ease;
+}
+.zjh_reveal.zjh_in {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@keyframes zjh_shimmer {
+  0%   { background-position: -320px 0; }
+  100% { background-position: 320px 0; }
+}
+.zjh_skeleton {
+  border-radius: 12px;
+  background: #efe9df linear-gradient(90deg, #efe9df 0%, #f8f4ec 40%, #efe9df 80%);
+  background-size: 320px 100%;
+  animation: zjh_shimmer 1.2s linear infinite;
+}
+.zjh_skeleton_block { padding: 16px; display: grid; gap: 12px; }
+.zjh_skeleton_line { height: 14px; }
+.zjh_skeleton_card { height: 74px; }
+
+/* 降低动态效果偏好时关闭动画 */
+@media (prefers-reduced-motion: reduce) {
+  .zjh_reveal, .zjh_reveal.zjh_in { opacity: 1; transform: none; transition: none; }
+  .zjh_beat .zj_ic, .zjh_skeleton { animation: none; }
+}

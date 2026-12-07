@@ -1,13 +1,13 @@
 {
   "year": 2026,
-  "month": 10,
-  "monthLabel": "2026年10月",
+  "month": 12,
+  "monthLabel": "2026年12月",
   "todayMinutes": 0,
   "goalMinutes": 10,
-  "monthMinutes": 52,
-  "monthDays": 8,
+  "monthMinutes": 105,
+  "monthDays": 3,
   "rankBoard": "-",
-  "checkinDays": [8, 13, 17],
+  "checkinDays": [2, 4, 6],
   "ranking": [
     { "name": "戒烟", "artist": "李荣浩", "minutes": 20, "times": 1 },
     { "name": "稻香", "artist": "周杰伦", "minutes": 8, "times": 1 },

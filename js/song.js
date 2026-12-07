@@ -140,7 +140,7 @@
       '<div>' + song.types.map(function (t) { return '<span class="zj_tag">' + yoopu.escapeHTML(t) + '</span>'; }).join('') + '</div>' +
       '<div class="zhangjingheng_song_stats">' +
       '<span>' + yoopu.icon('zj-eye', 'zj_ic_sm') + ' ' + yoopu.formatCount(song.views) + '</span>' +
-      '<span>' + yoopu.icon('zj-heart', 'zj_ic_sm') + ' ' + yoopu.formatCount(song.favors) + '</span>' +
+      '<span id="zhangjingheng_fav_count">' + yoopu.icon('zj-heart', 'zj_ic_sm') + ' ' + yoopu.formatCount(song.favors) + '</span>' +
       '<span>' + yoopu.icon('zj-user', 'zj_ic_sm') + ' ' + yoopu.escapeHTML(song.uploader) + '</span>' +
       '</div>' +
       '<div class="zhangjingheng_song_hero_btns">' +
@@ -161,6 +161,13 @@
       }
       yoopu.store.set('favorites', list);
       this.innerHTML = yoopu.icon('zj-heart', 'zj_ic_sm') + (pos === -1 ? '已收藏' : '收藏');
+      /* 收藏心跳动画 + 收藏数即时增减 */
+      yoopu.heartbeat(this);
+      var countEl = yoopu.$('#zhangjingheng_fav_count');
+      if (countEl) {
+        var next = Math.max(0, song.favors + (pos === -1 ? 1 : -1));
+        countEl.innerHTML = yoopu.icon('zj-heart', 'zj_ic_sm') + ' ' + yoopu.formatCount(next);
+      }
     });
   }
 

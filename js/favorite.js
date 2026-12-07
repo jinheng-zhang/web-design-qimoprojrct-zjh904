@@ -1,8 +1,8 @@
 /* ============================================================
  * 有谱么 APP 一比一复刻 · 我的收藏页脚本
- * 姓名：张敬恒  学号：24001010904  课程：高级网页设计 I
- * 数据接口：data/songs.json、data/user.json + 本地收藏/浏览记录
- * 功能：练琴统计圆环、曲谱/谱单/最近浏览、管理删除、排序、下拉刷新
+ * 姓名：张敬恒 | 学号：24001010904 | 时间：2026-12-07 | 大模型：DeepSeek-V4.1-Flash
+ * 数据接口：data/songs.json、data/user.json、data/practice.json + 本地收藏/浏览记录
+ * 功能：今日练琴圆环、本月坚持天数、曲谱/谱单/最近浏览、更多操作面板、排序、下拉刷新
  * ============================================================ */
 (function () {
   'use strict';
@@ -10,14 +10,14 @@
 
   var allSongs = [];
   var userData = null;
-  var manageMode = false;
+  var practice = null;
   var currentTab = 'score';
   var sortAsc = false;
 
-  /* 首次访问 seeding：与截图一致的默认收藏 */
+  /* 首次访问 seeding：与截图一致的默认收藏（成都 / 鼓楼 / 理想 / 董小姐） */
   function seedDefaults() {
     if (yoopu.store.get('favorites', null) === null) {
-      yoopu.store.set('favorites', [16, 15, 4]);
+      yoopu.store.set('favorites', [4, 16, 7, 8]);
     }
     if (yoopu.store.get('recentViews', null) === null) {
       yoopu.store.set('recentViews', [13, 14, 1, 2]);
@@ -28,28 +28,27 @@
   function getRecentViews() { return yoopu.store.get('recentViews', []); }
 
   /* ============================================================
-   * 练琴统计：本周分钟圆环 + 本月天数
+   * 练琴统计：今日分钟圆环 + 本月坚持天数
    * ============================================================ */
   function renderPractice() {
-    var logs = (userData && userData.practiceLog) || [];
-    var weekMin = logs.reduce(function (sum, log) { return sum + log.minutes; }, 0);
+    var todayMin = (practice && practice.todayMinutes) || 0;
     var sessionMin = Math.floor(yoopu.store.get('practiceSeconds', 0) / 60);
-    var totalMin = weekMin + sessionMin;
+    var totalMin = todayMin + sessionMin;
     yoopu.$('#zhangjingheng_ring_min').textContent = totalMin;
 
-    /* 圆环：按每周目标 300 分钟计算比例 */
-    var circumference = 2 * Math.PI * 40;
-    var ratio = Math.min(totalMin / 300, 1);
+    /* 圆环按「今日目标」显示进度；0 分钟时不显示圆点 */
+    var circumference = 2 * Math.PI * 56;
+    var goal = (practice && practice.goalMinutes) || 10;
+    var ratio = Math.min(totalMin / goal, 1);
     var ring = yoopu.$('#zhangjingheng_ring_fill');
     ring.style.strokeDashoffset = circumference * (1 - ratio);
+    ring.style.opacity = ratio > 0 ? '1' : '0';
 
-    var days = new Set(logs.map(function (log) { return log.date; })).size;
-    yoopu.$('#zhangjingheng_month_days').textContent = days;
-    yoopu.$('#zhangjingheng_month_min').textContent = '累计 ' + weekMin + ' 分钟';
+    yoopu.$('#zhangjingheng_month_days').textContent = (practice && practice.monthDays) || 0;
   }
 
   /* ============================================================
-   * 列表渲染
+   * 列表渲染（纯文字行：曲名 + 歌手·谱型·调 | 收藏数）
    * ============================================================ */
   function emptyHTML(title, desc) {
     return '<div class="zj_empty">' + yoopu.icon('zj-collect') +
@@ -57,17 +56,14 @@
   }
 
   function rowHTML(song) {
+    var type = song.types[1] ? song.types[1] + '谱' : (song.types[0] || '吉他谱');
+    var meta = song.artist + '·' + type + '·' + song.key + '调 | ' + yoopu.formatCount(song.favors);
     return '<div class="zhangjingheng_favrow">' +
-      '<a href="song.html?id=' + song.id + '" class="zj_row zj_flex1" style="gap:12px">' +
-      '<img class="zhangjingheng_favrow_cover" src="' + song.cover + '" alt="' + yoopu.escapeHTML(song.name) + '封面">' +
-      '<span class="zj_flex1">' +
-      '<span class="zhangjingheng_favrow_title" style="display:block">' + yoopu.escapeHTML(song.name) + '</span>' +
-      '<span class="zhangjingheng_favrow_artist" style="display:block">' + yoopu.escapeHTML(song.artist) + '</span>' +
-      '<span class="zhangjingheng_favrow_meta" style="display:block">' + yoopu.formatCount(song.views) + '人弹过 · 原调 ' + yoopu.escapeHTML(song.key) + '</span>' +
-      '</span></a>' +
-      (manageMode && currentTab === 'score'
-        ? '<button class="zhangjingheng_favrow_more" data-remove="' + song.id + '" aria-label="移除">' + yoopu.icon('zj-trash', 'zj_ic_sm') + '</button>'
-        : '<button class="zhangjingheng_favrow_more" aria-label="更多">' + yoopu.icon('zj-more', 'zj_ic_sm') + '</button>') +
+      '<a href="song.html?id=' + song.id + '" class="zj_flex1">' +
+      '<span class="zhangjingheng_favrow_title">' + yoopu.escapeHTML(song.name) + '</span>' +
+      '<span class="zhangjingheng_favrow_meta">' + yoopu.escapeHTML(meta) + '</span></a>' +
+      '<button class="zhangjingheng_favrow_more" data-more="' + song.id + '" aria-label="更多">' +
+      yoopu.icon('zj-more', 'zj_ic_sm') + '</button>' +
       '</div>';
   }
 
@@ -102,25 +98,70 @@
     }
 
     box.innerHTML = list.map(rowHTML).join('');
-
-    yoopu.$$('#zhangjingheng_fav_list [data-remove]').forEach(function (btn) {
+    yoopu.reveal('#zhangjingheng_fav_list > *');
+    yoopu.$$('#zhangjingheng_fav_list [data-more]').forEach(function (btn) {
       btn.addEventListener('click', function () {
-        var id = parseInt(btn.dataset.remove, 10);
-        yoopu.store.set('favorites', getFavorites().filter(function (fid) { return fid !== id; }));
-        yoopu.toast('已移出收藏夹');
-        renderList();
-      });
-    });
-
-    yoopu.$$('#zhangjingheng_fav_list .zhangjingheng_favrow_more:not([data-remove])').forEach(function (btn) {
-      btn.addEventListener('click', function () {
-        yoopu.toast('长按可管理曲谱（演示）');
+        openSheet(parseInt(btn.dataset.more, 10));
       });
     });
   }
 
   /* ============================================================
-   * 选项卡 / 管理 / 排序 / 下拉刷新
+   * 底部动作面板：查看曲谱 / 移出收藏夹
+   * ============================================================ */
+  function openSheet(songId) {
+    var song = allSongs.filter(function (item) { return item.id === songId; })[0];
+    if (!song) { return; }
+
+    var phone = yoopu.$('.zhangjingheng_phone');
+    var mask = document.createElement('div');
+    mask.className = 'zhangjingheng_mask';
+    var sheet = document.createElement('div');
+    sheet.className = 'zhangjingheng_sheet';
+    sheet.innerHTML = '<div class="zhangjingheng_sheet_grip"></div>' +
+      '<div class="zhangjingheng_sheet_title">' + yoopu.escapeHTML(song.name) + '</div>' +
+      '<button class="zhangjingheng_sheet_item" data-act="open">查看曲谱</button>' +
+      (currentTab === 'score'
+        ? '<button class="zhangjingheng_sheet_item zj_danger" data-act="remove">移出收藏夹</button>'
+        : '<button class="zhangjingheng_sheet_item zj_danger" data-act="clear">删除浏览记录</button>') +
+      '<button class="zhangjingheng_sheet_item" data-act="cancel">取消</button>';
+
+    phone.appendChild(mask);
+    phone.appendChild(sheet);
+    requestAnimationFrame(function () {
+      mask.classList.add('zj_show');
+      sheet.classList.add('zj_show');
+    });
+
+    function close() {
+      mask.classList.remove('zj_show');
+      sheet.classList.remove('zj_show');
+      setTimeout(function () { mask.remove(); sheet.remove(); }, 260);
+    }
+
+    mask.addEventListener('click', close);
+
+    sheet.addEventListener('click', function (event) {
+      var btn = event.target.closest('[data-act]');
+      if (!btn) { return; }
+      var act = btn.dataset.act;
+      close();
+      if (act === 'open') {
+        location.href = 'song.html?id=' + song.id;
+      } else if (act === 'remove') {
+        yoopu.store.set('favorites', getFavorites().filter(function (id) { return id !== song.id; }));
+        yoopu.toast('已移出收藏夹');
+        renderList();
+      } else if (act === 'clear') {
+        yoopu.store.set('recentViews', getRecentViews().filter(function (id) { return id !== song.id; }));
+        yoopu.toast('已删除该条浏览记录');
+        renderList();
+      }
+    });
+  }
+
+  /* ============================================================
+   * 选项卡 / 排序 / 下拉刷新 / 新建
    * ============================================================ */
   function bindTabs() {
     yoopu.$$('.zhangjingheng_favtab').forEach(function (tab) {
@@ -130,14 +171,6 @@
         currentTab = tab.dataset.favtab;
         renderList();
       });
-    });
-  }
-
-  function bindManage() {
-    yoopu.$('#zhangjingheng_btn_manage').addEventListener('click', function () {
-      manageMode = !manageMode;
-      yoopu.$('#zhangjingheng_manage_text').textContent = manageMode ? '完成' : '管理';
-      renderList();
     });
   }
 
@@ -165,9 +198,8 @@
       if (tip.textContent === '释放刷新') {
         tip.textContent = '刷新中…';
         setTimeout(function () {
-          tip.textContent = '下拉刷新';
-          renderList();
-          renderPractice();
+          tip.textContent = 'vvv 下拉刷新 vvv';
+          loadData();
           yoopu.toast('已刷新');
         }, 600);
       }
@@ -181,25 +213,31 @@
     });
   }
 
-  yoopu.$('#zhangjingheng_btn_back').addEventListener('click', function () { history.back(); });
+  /* ============================================================
+   * 数据加载
+   * ============================================================ */
+  function loadData() {
+    return Promise.all([
+      yoopu.fetchJSON('data/songs.json'),
+      yoopu.fetchJSON('data/user.json'),
+      yoopu.fetchJSON('data/practice.json')
+    ]).then(function (results) {
+      allSongs = results[0].songs;
+      userData = results[1];
+      practice = results[2];
+      renderPractice();
+      renderList();
+    }).catch(function (err) {
+      console.error('接口加载失败', err);
+      yoopu.$('#zhangjingheng_fav_list').innerHTML =
+        '<div class="zj_empty">' + yoopu.icon('zj-note') + '<p>数据加载失败，请通过本地服务器打开页面</p></div>';
+    });
+  }
+
   bindTabs();
-  bindManage();
   bindSort();
   bindRefresh();
   bindAdd();
   seedDefaults();
-
-  Promise.all([
-    yoopu.fetchJSON('data/songs.json'),
-    yoopu.fetchJSON('data/user.json')
-  ]).then(function (results) {
-    allSongs = results[0].songs;
-    userData = results[1];
-    renderPractice();
-    renderList();
-  }).catch(function (err) {
-    console.error('接口加载失败', err);
-    yoopu.$('#zhangjingheng_fav_list').innerHTML =
-      '<div class="zj_empty">' + yoopu.icon('zj-note') + '<p>数据加载失败，请通过本地服务器打开页面</p></div>';
-  });
+  loadData();
 })();

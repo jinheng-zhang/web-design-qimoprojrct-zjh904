@@ -6,7 +6,8 @@
   "scripts": {
     "start": "node server.js",
     "dev": "node server.js",
-    "init-db": "node db/init-db.js"
+    "init-db": "node db/init-db.js",
+    "init-catalog": "node db/seed-catalog.js --force"
   },
   "keywords": [
     "llm",

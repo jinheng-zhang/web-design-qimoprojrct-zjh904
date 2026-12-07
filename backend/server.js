@@ -19,6 +19,7 @@ const llm = require('./services/llm');
 const aiRoutes = require('./routes/ai');
 const knowledgeRoutes = require('./routes/knowledge');
 const sessionRoutes = require('./routes/session');
+const businessRoutes = require('./routes/business');
 
 const app = express();
 const PORT = process.env.PORT || 8904;
@@ -58,6 +59,7 @@ app.use(express.static(path.join(__dirname, '..', 'frontend')));
 app.use('/api/ai', aiRoutes);
 app.use('/api/knowledge', knowledgeRoutes);
 app.use('/api/session', sessionRoutes);
+app.use('/api', businessRoutes);
 
 /* ---------- 健康检查 ---------- */
 app.get('/api/health', function (req, res) {
@@ -96,6 +98,19 @@ app.use(function (err, req, res, next) { // eslint-disable-line no-unused-vars
  * ============================================================ */
 db.init()
   .then(function (connected) {
+    /* 数据库可用时补齐业务种子数据（幂等，不会覆盖后台改动） */
+    if (connected) {
+      return require('./db/seed-catalog').seed().then(function (summary) {
+        if (summary && (summary.songs || summary.users || summary.posts)) {
+          console.log('[业务数据] 本次补齐：曲谱 ' + summary.songs + ' / 用户 ' +
+            summary.users + ' / 动态 ' + summary.posts);
+        }
+        return connected;
+      });
+    }
+    return connected;
+  })
+  .then(function (connected) {
     const current = llm.resolvePlatform();
     app.listen(PORT, function () {
       console.log('============================================================');
@@ -105,6 +120,7 @@ db.init()
       console.log(' 模型名称   : ' + current.model + (current.mock ? '  [Mock 模式]' : ''));
       console.log(' 数据库     : ' + (connected ? '已连接 ' + db.getConfig().DB_NAME : '未连接（会话将不做持久化）'));
       console.log(' 静态页面   : http://localhost:' + PORT + '/index.html');
+      console.log(' 后台管理   : http://localhost:' + PORT + '/admin.html');
       console.log(' AI 导航页  : http://localhost:' + PORT + '/frontend/index.html');
       console.log('============================================================');
     });

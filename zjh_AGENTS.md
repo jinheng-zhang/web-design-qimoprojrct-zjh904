@@ -67,8 +67,11 @@ youpume/
 ## 三、命名与注释
 
 - 新增 CSS 类名、JS 变量名、JS 函数名一律以 `zjh_` 开头，AI 模块样式类统一为 `zjh_ai_`
-- 数据库表名与字段名一律以 `zjh_` 开头（现有 6 张表：`zjh_ai_session`、`zjh_ai_message`、
-  `zjh_kb_document`、`zjh_kb_chunk`、`zjh_review_result`、`zjh_ai_platform`）
+- 数据库表名与字段名一律以 `zjh_` 开头（现有 13 张表）
+  - LLM 应用 6 张：`zjh_ai_session`、`zjh_ai_message`、`zjh_kb_document`、`zjh_kb_chunk`、
+    `zjh_review_result`、`zjh_ai_platform`
+  - 三级项目业务 7 张：`zjh_song`、`zjh_user`、`zjh_auth_token`、`zjh_post`、`zjh_favorite`、
+    `zjh_bean_log`、`zjh_content_block`
 - 三级项目既有类名 `zhangjingheng_` / `zj_` 属于历史代码，保持不变、不追溯改名
 - 每个新增文件头部包含注释块：
   `姓名：张敬恒 | 学号：24001010904 | 时间：yyyy-mm-dd | 大模型：{本次使用的大模型名称}`

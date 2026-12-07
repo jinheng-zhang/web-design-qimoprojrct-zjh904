@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<!--
+  姓名：张敬恒 | 学号：24001010904 | 时间：2026-12-07 | 大模型：DeepSeek-V4.1-Flash
+  页面：注册页 —— 手机号/邮箱注册，密码强度校验，注册成功自动登录
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>有谱么 · 注册 — 张敬恒 24001010904</title>
+  <link rel="icon" type="image/svg+xml" href="assets/images/logo.svg">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+<div class="zhangjingheng_phone">
+
+  <div class="zhangjingheng_statusbar">
+    <span class="zhangjingheng_statusbar_time">9:41</span>
+    <span class="zhangjingheng_dynamic_island">
+      <img src="assets/images/avatar-6.svg" alt="">
+      <i class="zhangjingheng_island_dot"></i>
+    </span>
+    <span class="zhangjingheng_statusbar_icons">
+      <svg class="zj_ic"><use href="#zj-signal"/></svg>
+      <span class="zhangjingheng_statusbar_battery">48</span>
+    </span>
+  </div>
+
+  <main class="zhangjingheng_page">
+    <div class="zhangjingheng_content">
+
+      <!-- 顶部返回 + 标题 -->
+      <div class="zhangjingheng_pagebar">
+        <a class="zhangjingheng_pagebar_back" href="login.html" aria-label="返回登录">
+          <svg class="zj_ic"><use href="#zj-back"/></svg>
+        </a>
+        <h1 class="zhangjingheng_pagebar_title">注册账号</h1>
+      </div>
+
+      <div class="zhangjingheng_login_brand" style="padding:18px 0 24px">
+        <img src="assets/images/logo.svg" alt="有谱么图标">
+        <p>注册后同步收藏、练琴记录与 AI 对话</p>
+      </div>
+
+      <form class="zhangjingheng_login_form" id="zhangjingheng_register_form" novalidate>
+        <div class="zhangjingheng_login_field">
+          <svg class="zj_ic"><use href="#zj-phone"/></svg>
+          <input id="zhangjingheng_reg_account" type="text" placeholder="手机号 / 邮箱" autocomplete="username" maxlength="30">
+        </div>
+
+        <div class="zhangjingheng_login_field">
+          <svg class="zj_ic"><use href="#zj-user"/></svg>
+          <input id="zhangjingheng_reg_nickname" type="text" placeholder="昵称（2–12 个字）" autocomplete="nickname" maxlength="12">
+        </div>
+
+        <div class="zhangjingheng_login_field">
+          <svg class="zj_ic"><use href="#zj-lock"/></svg>
+          <input id="zhangjingheng_reg_password" type="password" placeholder="密码（至少 8 位，含字母和数字）" autocomplete="new-password" maxlength="32">
+          <button type="button" class="zhangjingheng_auth_eye" id="zhangjingheng_reg_eye">显示</button>
+        </div>
+
+        <div class="zhangjingheng_login_field">
+          <svg class="zj_ic"><use href="#zj-lock"/></svg>
+          <input id="zhangjingheng_reg_confirm" type="password" placeholder="确认密码" autocomplete="new-password" maxlength="32">
+        </div>
+
+        <div class="zhangjingheng_login_field">
+          <svg class="zj_ic"><use href="#zj-guitar"/></svg>
+          <select id="zhangjingheng_reg_instrument" style="flex:1;font-size:15px;background:transparent;border:0;outline:none">
+            <option value="木吉他">主修乐器：木吉他</option>
+            <option value="尤克里里">主修乐器：尤克里里</option>
+            <option value="钢琴">主修乐器：钢琴</option>
+            <option value="电吉他">主修乐器：电吉他</option>
+            <option value="贝斯">主修乐器：贝斯</option>
+            <option value="架子鼓">主修乐器：架子鼓</option>
+          </select>
+        </div>
+
+        <p class="zhangjingheng_auth_tip" id="zhangjingheng_reg_tip"></p>
+
+        <label class="zhangjingheng_login_agree">
+          <input type="checkbox" id="zhangjingheng_reg_agree">
+          <span>我已阅读并同意<a href="javascript:void(0)">《用户协议》</a>和<a href="javascript:void(0)">《隐私政策》</a></span>
+        </label>
+
+        <button type="submit" class="zj_btn zj_btn_block" id="zhangjingheng_reg_btn" style="height:46px;border-radius:23px">注册并登录</button>
+      </form>
+
+      <p class="zhangjingheng_auth_links">已有账号？<a href="login.html">返回登录</a></p>
+      <p class="zhangjingheng_login_skip"><a href="index.html">暂不注册，先去逛逛 →</a></p>
+
+    </div>
+  </main>
+
+  <div class="zhangjingheng_homebar" style="margin:8px auto 10px"></div>
+</div>
+
+<script src="js/common.js"></script>
+<script src="js/register.js"></script>
+</body>
+</html>

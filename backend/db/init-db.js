@@ -97,19 +97,26 @@ async function main() {
         console.warn('  跳过一条（可能已存在）：' + err.message.slice(0, 80));
       }
     }
-    console.log('[2/3] 表结构执行完成：成功 ' + ok + ' 条，失败 ' + fail + ' 条');
+    console.log('[2/4] 表结构执行完成：成功 ' + ok + ' 条，失败 ' + fail + ' 条');
+
+    /* 第三步：重置并导入业务数据（曲谱、用户、动态、谱豆、内容块） */
+    const summary = await require('./seed-catalog').seed({ force: true });
+    console.log('[3/4] 业务数据导入：曲谱 ' + summary.songs + ' / 用户 ' + summary.users +
+      ' / 动态 ' + summary.posts + ' / 谱豆 ' + summary.beans + ' / 内容块 ' + summary.blocks);
 
     /* 第四步：校验各表数据条数 */
     const tables = [
       'zjh_ai_session', 'zjh_ai_message', 'zjh_kb_document',
-      'zjh_kb_chunk', 'zjh_review_result', 'zjh_ai_platform'
+      'zjh_kb_chunk', 'zjh_review_result', 'zjh_ai_platform',
+      'zjh_song', 'zjh_user', 'zjh_auth_token', 'zjh_post',
+      'zjh_favorite', 'zjh_bean_log', 'zjh_content_block'
     ];
     const counts = [];
     for (const t of tables) {
       const [rows] = await conn.query('SELECT COUNT(*) AS cnt FROM `' + t + '`');
       counts.push({ table: t, count: rows[0].cnt });
     }
-    console.log('[3/3] 数据校验：');
+    console.log('[4/4] 数据校验：');
     counts.forEach(function (c) {
       console.log('       ' + c.table.padEnd(22) + c.count + ' 条');
     });

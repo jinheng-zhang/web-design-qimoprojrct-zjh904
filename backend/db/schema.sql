@@ -202,3 +202,133 @@ INSERT INTO zjh_ai_platform (code, name, base_url, model, env_key, is_default, r
 ('qiniu-conatus', '七牛云 · Conatus Free', 'https://api.qnaigc.com/v1', 'qiniu/conatus-free', 'QINIU_API_KEY', 0, '七牛免费推理模型'),
 ('local-ollama', '本地 Ollama（离线演示）', 'http://127.0.0.1:11434/v1', 'qwen2.5:7b', 'LOCAL_API_KEY', 0, '无需联网，本机 Ollama 部署时可用'),
 ('mock', 'Mock 模拟平台', 'http://127.0.0.1:8904/mock', 'mock-model', 'MOCK_API_KEY', 0, '未申请 Key 时的降级演示，返回本地构造回答');
+
+-- ============================================================
+-- 以下为三级项目业务表（前台页面与后台管理共用）
+-- 说明：全部表名、字段名以 zjh_ 开头；数据由 db/seed-catalog.js
+--       从 data/*.json 幂等导入，不在此处硬编码 INSERT。
+-- ============================================================
+
+-- ============================================================
+-- 表 7  zjh_song  曲谱表
+-- 说明：payload 保存完整曲谱对象（段落、版本、指法等），
+--       列表字段冗余存储，便于搜索、排序与后台分页
+-- ============================================================
+CREATE TABLE IF NOT EXISTS zjh_song (
+  id            INT           NOT NULL AUTO_INCREMENT COMMENT '曲谱主键',
+  name          VARCHAR(120)  NOT NULL                COMMENT '曲名',
+  artist        VARCHAR(80)   NOT NULL DEFAULT ''     COMMENT '歌手',
+  album         VARCHAR(120)  NOT NULL DEFAULT ''     COMMENT '专辑',
+  types         VARCHAR(120)  NOT NULL DEFAULT ''     COMMENT '曲谱类型，/ 分隔',
+  key_name      VARCHAR(20)   NOT NULL DEFAULT 'C'    COMMENT '原调',
+  tempo         INT           NOT NULL DEFAULT 80     COMMENT '拍速 BPM',
+  views         INT           NOT NULL DEFAULT 0      COMMENT '浏览人次',
+  favors        INT           NOT NULL DEFAULT 0      COMMENT '收藏数',
+  difficulty    TINYINT       NOT NULL DEFAULT 1      COMMENT '难度 1-3',
+  cover         VARCHAR(200)  NOT NULL DEFAULT ''     COMMENT '封面路径',
+  uploader      VARCHAR(80)   NOT NULL DEFAULT ''     COMMENT '上传者',
+  status        TINYINT       NOT NULL DEFAULT 1      COMMENT '1 上架 / 0 下架',
+  payload       JSON          NULL                    COMMENT '完整曲谱对象',
+  created_at    DATETIME      NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+  updated_at    DATETIME      NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
+  PRIMARY KEY (id),
+  KEY idx_song_name (name),
+  KEY idx_song_artist (artist),
+  KEY idx_song_status (status)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='曲谱表';
+
+-- ============================================================
+-- 表 8  zjh_user  用户表
+-- 说明：password_hash 采用 scrypt 加盐哈希，明文密码不落库；
+--       role=admin 的账号才能进入后台管理接口
+-- ============================================================
+CREATE TABLE IF NOT EXISTS zjh_user (
+  id            INT           NOT NULL AUTO_INCREMENT COMMENT '用户主键',
+  account       VARCHAR(60)   NOT NULL                COMMENT '登录账号（手机号/邮箱）',
+  password_hash VARCHAR(200)  NOT NULL DEFAULT ''     COMMENT 'scrypt 加盐哈希',
+  nickname      VARCHAR(60)   NOT NULL DEFAULT ''     COMMENT '昵称',
+  avatar        VARCHAR(200)  NOT NULL DEFAULT 'assets/images/avatar-6.svg' COMMENT '头像',
+  instrument    VARCHAR(40)   NOT NULL DEFAULT '木吉他' COMMENT '主修乐器',
+  minutes       INT           NOT NULL DEFAULT 0      COMMENT '累计练琴分钟',
+  role          VARCHAR(20)   NOT NULL DEFAULT 'user' COMMENT 'user / admin',
+  status        TINYINT       NOT NULL DEFAULT 1      COMMENT '1 正常 / 0 禁用',
+  created_at    DATETIME      NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '注册时间',
+  PRIMARY KEY (id),
+  UNIQUE KEY uk_user_account (account),
+  KEY idx_user_role (role)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='用户表';
+
+-- ============================================================
+-- 表 9  zjh_auth_token  登录令牌表
+-- 说明：登录成功后下发随机令牌，服务端校验 Bearer Token，
+--       过期时间 7 天，退出登录即删除
+-- ============================================================
+CREATE TABLE IF NOT EXISTS zjh_auth_token (
+  token         CHAR(64)      NOT NULL COMMENT '随机令牌',
+  user_id       INT           NOT NULL COMMENT '所属用户',
+  expires_at    DATETIME      NOT NULL COMMENT '过期时间',
+  created_at    DATETIME      NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '签发时间',
+  PRIMARY KEY (token),
+  KEY idx_token_user (user_id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='登录令牌表';
+
+-- ============================================================
+-- 表 10  zjh_post  社区动态表
+-- 说明：status 控制隐藏，pinned 控制置顶，后台可审核
+-- ============================================================
+CREATE TABLE IF NOT EXISTS zjh_post (
+  id            INT           NOT NULL AUTO_INCREMENT COMMENT '动态主键',
+  user_name     VARCHAR(60)   NOT NULL DEFAULT ''     COMMENT '发布者昵称',
+  avatar        VARCHAR(200)  NOT NULL DEFAULT ''     COMMENT '发布者头像',
+  topic         VARCHAR(40)   NOT NULL DEFAULT ''     COMMENT '话题',
+  content       VARCHAR(600)  NOT NULL DEFAULT ''     COMMENT '正文',
+  likes         INT           NOT NULL DEFAULT 0      COMMENT '点赞数',
+  comments      INT           NOT NULL DEFAULT 0      COMMENT '评论数',
+  status        TINYINT       NOT NULL DEFAULT 1      COMMENT '1 显示 / 0 隐藏',
+  pinned        TINYINT       NOT NULL DEFAULT 0      COMMENT '1 置顶',
+  payload       JSON          NULL                    COMMENT '完整动态对象（含评论列表）',
+  created_at    DATETIME      NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '发布时间',
+  PRIMARY KEY (id),
+  KEY idx_post_status (status)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='社区动态表';
+
+-- ============================================================
+-- 表 11  zjh_favorite  收藏表
+-- 说明：用户与曲谱唯一约束，支撑收藏列表与统计
+-- ============================================================
+CREATE TABLE IF NOT EXISTS zjh_favorite (
+  id            INT           NOT NULL AUTO_INCREMENT COMMENT '收藏主键',
+  user_id       INT           NOT NULL                COMMENT '用户',
+  song_id       INT           NOT NULL                COMMENT '曲谱',
+  created_at    DATETIME      NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '收藏时间',
+  PRIMARY KEY (id),
+  UNIQUE KEY uk_fav_user_song (user_id, song_id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='收藏表';
+
+-- ============================================================
+-- 表 12  zjh_bean_log  谱豆流水表
+-- 说明：记录签到、练琴、分享等谱豆变动，后台可分页查看
+-- ============================================================
+CREATE TABLE IF NOT EXISTS zjh_bean_log (
+  id            INT           NOT NULL AUTO_INCREMENT COMMENT '流水主键',
+  user_id       INT           NOT NULL DEFAULT 0      COMMENT '用户',
+  action        VARCHAR(80)   NOT NULL DEFAULT ''     COMMENT '动作描述',
+  amount        INT           NOT NULL DEFAULT 0      COMMENT '变动数量，正为收入',
+  status        VARCHAR(20)   NOT NULL DEFAULT '已完成' COMMENT '状态',
+  created_at    DATETIME      NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '发生时间',
+  PRIMARY KEY (id),
+  KEY idx_bean_user (user_id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='谱豆流水表';
+
+-- ============================================================
+-- 表 13  zjh_content_block  内容块表
+-- 说明：分类、歌手、轮播、榜单、个人资料、练琴统计等结构性数据
+--       以 JSON 整块存储，接口按 block_key 原样返回，
+--       保证与页面既有的 data/*.json 结构完全一致
+-- ============================================================
+CREATE TABLE IF NOT EXISTS zjh_content_block (
+  block_key     VARCHAR(40)   NOT NULL COMMENT '块标识，如 categories',
+  payload       JSON          NOT NULL COMMENT '整块 JSON 数据',
+  updated_at    DATETIME      NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
+  PRIMARY KEY (block_key)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='内容块表';

@@ -1,9 +1,9 @@
 /* ============================================================
  * 有谱么 APP 一比一复刻 · 我的页面脚本
- * 姓名：张敬恒  学号：24001010904  课程：高级网页设计 I
- * 数据接口：data/user.json、data/songs.json
- * 功能：昵称/头像、乐器与黑夜模式切换（本地持久化）、
- *       通知红点、客服/关于等入口、退出登录、后台管理隐藏入口
+ * 姓名：张敬恒 | 学号：24001010904 | 时间：2026-12-07 | 大模型：DeepSeek-V4.1-Flash
+ * 数据接口：data/user.json
+ * 功能：昵称/头像、乐器与黑夜模式切换（本地持久化）、通知红点、
+ *       客服/关于等入口、退出登录、后台管理隐藏入口
  * ============================================================ */
 (function () {
   'use strict';
@@ -12,13 +12,34 @@
   var userData = null;
 
   /* ============================================================
-   * 顶部资料：昵称 + 头像
+   * 顶部资料：昵称 + 头像（区分已登录 / 游客两态）
    * ============================================================ */
   function renderTop() {
-    var profile = userData.profile;
-    yoopu.$('#zhangjingheng_mine_nick').textContent = profile.name;
-    yoopu.$('#zhangjingheng_mine_avatar_img').src = profile.avatar;
-    yoopu.$('#zhangjingheng_mine_avatar_img').alt = profile.name + '头像';
+    var profile = (userData && userData.profile) || {};
+    var session = yoopu.auth.currentUser();
+    var logged = yoopu.auth.isLogged();
+
+    var nickname = logged && session && session.nickname ? session.nickname : (logged ? profile.name : '未登录');
+    var avatar = logged && session && session.avatar ? session.avatar : (logged ? profile.avatar : 'assets/images/avatar-6.svg');
+
+    yoopu.$('#zhangjingheng_mine_nick').textContent = nickname;
+    yoopu.$('#zhangjingheng_mine_avatar_img').src = avatar;
+    yoopu.$('#zhangjingheng_mine_avatar_img').alt = nickname + '头像';
+
+    /* 已登录显示个人页与退出，游客显示登录入口 */
+    yoopu.$('#zhangjingheng_btn_profile').style.display = logged ? '' : 'none';
+    yoopu.$('#zhangjingheng_btn_edit').style.display = logged ? '' : 'none';
+    yoopu.$('#zhangjingheng_btn_login').style.display = logged ? 'none' : '';
+    yoopu.$('#zhangjingheng_btn_logout').style.display = logged ? '' : 'none';
+    yoopu.$('#zhangjingheng_btn_login_row').style.display = logged ? 'none' : '';
+  }
+
+  /* 未登录时统一提示，避免误操作 */
+  function requireLogin(action) {
+    if (yoopu.auth.isLogged()) { return true; }
+    yoopu.toast('请先登录后再' + action);
+    setTimeout(function () { location.href = 'login.html'; }, 700);
+    return false;
   }
 
   /* ============================================================
@@ -27,18 +48,18 @@
   function bindInstrument() {
     var instruments = ['吉他', '尤克里里', '钢琴'];
     var current = yoopu.store.get('instrument', instruments[0]);
-    paintInstrument(current);
 
-    function paintInstrument(value) {
+    function paint(value) {
       yoopu.$('#zhangjingheng_instrument_value').innerHTML =
         value + ' ' + yoopu.icon('zj-sortupdown');
     }
+    paint(current);
 
     yoopu.$('#zhangjingheng_row_instrument').addEventListener('click', function () {
       var idx = instruments.indexOf(current);
       current = instruments[(idx + 1) % instruments.length];
       yoopu.store.set('instrument', current);
-      paintInstrument(current);
+      paint(current);
       yoopu.toast('已切换乐器：' + current);
     });
   }
@@ -49,18 +70,18 @@
   function bindDarkMode() {
     var modes = ['自动', '开启', '关闭'];
     var current = yoopu.store.get('darkMode', modes[0]);
-    paintDarkMode(current);
 
-    function paintDarkMode(value) {
+    function paint(value) {
       yoopu.$('#zhangjingheng_darkmode_value').innerHTML =
         value + ' ' + yoopu.icon('zj-sortupdown');
     }
+    paint(current);
 
     yoopu.$('#zhangjingheng_row_darkmode').addEventListener('click', function () {
       var idx = modes.indexOf(current);
       current = modes[(idx + 1) % modes.length];
       yoopu.store.set('darkMode', current);
-      paintDarkMode(current);
+      paint(current);
       yoopu.toast('黑夜模式：' + current);
     });
   }
@@ -69,10 +90,8 @@
    * 其他入口
    * ============================================================ */
   function bindEntries() {
-    yoopu.$('#zhangjingheng_btn_edit').addEventListener('click', function () {
-      yoopu.toast('编辑个人信息（演示）');
-    });
     yoopu.$('#zhangjingheng_btn_vip').addEventListener('click', function () {
+      if (!requireLogin('开通会员')) { return; }
       yoopu.toast('会员开通通道未开放（演示）');
     });
     yoopu.$('#zhangjingheng_row_service').addEventListener('click', function () {
@@ -89,12 +108,14 @@
       yoopu.toast('有谱么 · 随身的曲谱书（课程复刻演示版）');
     });
     yoopu.$('#zhangjingheng_row_privacy').addEventListener('click', function () {
+      if (!requireLogin('修改隐私设置')) { return; }
       yoopu.toast('隐私设置（演示）');
     });
     yoopu.$('#zhangjingheng_btn_logout').addEventListener('click', function () {
-      yoopu.store.set('logged', false);
-      yoopu.toast('已退出登录');
-      setTimeout(function () { location.href = 'login.html'; }, 600);
+      yoopu.auth.logout().then(function () {
+        yoopu.toast('已退出登录');
+        setTimeout(function () { location.href = 'login.html'; }, 600);
+      });
     });
 
     /* 后台管理隐藏入口：点击底部版本文字进入 */
@@ -111,5 +132,7 @@
     bindEntries();
   }).catch(function (err) {
     console.error('user 接口失败', err);
+    renderTop();
+    bindEntries();
   });
 })();

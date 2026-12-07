@@ -1,4 +1,8 @@
 <!DOCTYPE html>
+<!--
+  姓名：张敬恒 | 学号：24001010904 | 时间：2026-12-07 | 大模型：DeepSeek-V4.1-Flash
+  页面：后台管理 —— 管理员令牌登录、统计图表、曲谱增删改查、用户/动态/谱豆分页管理
+-->
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
@@ -9,8 +13,41 @@
   <link rel="stylesheet" href="css/admin.css">
 </head>
 <body>
-<!-- 张敬恒 24001010904 · 后台管理页面：数据概览 / 曲谱管理 / 用户管理 / 社区管理 -->
-<div class="zhangjingheng_admin">
+
+<!-- ============================================================
+     登录闸门：未登录或非管理员不渲染后台数据
+     ============================================================ -->
+<div class="zjh_gate" id="zjh_gate">
+  <div class="zjh_gate_card">
+    <img src="assets/images/logo.svg" alt="有谱么图标">
+    <h1>有谱么 · 后台管理</h1>
+    <p class="zjh_gate_sub">请使用管理员账号登录后查看运营数据</p>
+
+    <form id="zjh_gate_form" novalidate>
+      <label class="zjh_gate_field">
+        <svg class="zj_ic"><use href="#zj-user"/></svg>
+        <input id="zjh_gate_account" type="text" placeholder="管理员账号" autocomplete="username" maxlength="30">
+      </label>
+      <label class="zjh_gate_field">
+        <svg class="zj_ic"><use href="#zj-lock"/></svg>
+        <input id="zjh_gate_password" type="password" placeholder="密码" autocomplete="current-password" maxlength="32">
+      </label>
+      <p class="zjh_gate_tip" id="zjh_gate_tip"></p>
+      <button type="submit" class="zjh_gate_btn" id="zjh_gate_btn">登 录</button>
+    </form>
+
+    <p class="zjh_gate_hint">课程演示账号：<b>admin</b> / <b>zjh@904</b></p>
+    <div class="zjh_gate_links">
+      <a href="index.html">← 返回前台</a>
+      <button type="button" id="zjh_offline_btn" style="display:none">后端未启动，进入离线只读预览</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     后台主体
+     ============================================================ -->
+<div class="zhangjingheng_admin" id="zjh_admin" hidden>
 
   <!-- 侧边栏 -->
   <aside class="zhangjingheng_admin_side">
@@ -36,7 +73,8 @@
       </button>
     </nav>
     <div class="zhangjingheng_admin_side_foot">
-      高级网页设计 I 期末作品<br>张敬恒 · 24001010904<br>数据来源于本地 mock 接口
+      高级网页设计 I 期末作品<br>张敬恒 · 24001010904<br>
+      数据来源：Express + MySQL（8904）
     </div>
   </aside>
 
@@ -51,19 +89,45 @@
         <svg class="zj_ic zj_ic_sm"><use href="#zj-search"/></svg>
         <input id="zhangjingheng_admin_search_input" placeholder="搜索曲谱 / 用户 / 动态">
       </label>
+      <button class="zjh_top_btn" id="zjh_refresh">刷新</button>
+      <div class="zjh_top_user">
+        <span id="zjh_current_user">管理员</span>
+        <button id="zjh_logout">退出</button>
+      </div>
+    </div>
+
+    <!-- 离线提示 -->
+    <div class="zjh_banner" id="zjh_offline_banner" hidden>
+      当前为离线只读模式：未检测到 8904 后端服务，数据来自本地 JSON，增删改按钮已禁用。
     </div>
 
     <!-- 统计卡片 -->
     <section class="zhangjingheng_admin_stats" id="zhangjingheng_admin_stats"></section>
 
+    <!-- 图表区 -->
+    <section class="zjh_charts">
+      <div class="zjh_chart_card">
+        <div class="zjh_chart_head"><h2>热门曲谱浏览 TOP6</h2><span>来源：/api/admin/stats</span></div>
+        <canvas id="zjh_chart_bar" height="190"></canvas>
+      </div>
+      <div class="zjh_chart_card">
+        <div class="zjh_chart_head"><h2>近 7 日新增用户</h2><span>按注册时间统计</span></div>
+        <canvas id="zjh_chart_line" height="190"></canvas>
+      </div>
+      <div class="zjh_chart_card">
+        <div class="zjh_chart_head"><h2>曲谱类型分布</h2><span>按上架曲谱统计</span></div>
+        <canvas id="zjh_chart_donut" height="190"></canvas>
+      </div>
+    </section>
+
     <!-- 数据概览面板 -->
     <section class="zhangjingheng_admin_panel" id="zhangjingheng_panel_overview">
       <div class="zhangjingheng_admin_panel_head">
         <h2>最新曲谱</h2>
-        <span class="zj_text_sm">按上传时间排序</span>
+        <span class="zj_text_sm">按最新录入排序</span>
       </div>
       <div class="zhangjingheng_admin_thead zj_cols_song">
-        <span>封面</span><span>曲谱</span><span>类型</span><span>原调/拍速</span><span>浏览</span><span>收藏</span><span>操作</span>
+        <span>封面</span><span>曲谱</span><span>类型</span><span>原调/拍速</span><span>浏览</span><span>状态</span><span>操作</span>
       </div>
       <div id="zhangjingheng_overview_songs"></div>
     </section>
@@ -72,24 +136,32 @@
     <section class="zhangjingheng_admin_panel" id="zhangjingheng_panel_songs" style="display:none">
       <div class="zhangjingheng_admin_panel_head">
         <h2>曲谱管理</h2>
+        <select id="zjh_song_status" class="zjh_filter">
+          <option value="">全部状态</option>
+          <option value="1">仅上架</option>
+          <option value="0">仅下架</option>
+        </select>
+        <button class="zjh_primary_btn" id="zjh_song_add">+ 新增曲谱</button>
         <span class="zj_chip" id="zhangjingheng_song_total">共 0 首</span>
       </div>
       <div class="zhangjingheng_admin_thead zj_cols_song">
-        <span>封面</span><span>曲谱</span><span>类型</span><span>原调/拍速</span><span>浏览</span><span>收藏</span><span>操作</span>
+        <span>封面</span><span>曲谱</span><span>类型</span><span>原调/拍速</span><span>浏览</span><span>状态</span><span>操作</span>
       </div>
       <div id="zhangjingheng_admin_songs"></div>
+      <div class="zjh_pager" id="zjh_song_pager"></div>
     </section>
 
     <!-- 用户管理面板 -->
     <section class="zhangjingheng_admin_panel" id="zhangjingheng_panel_users" style="display:none">
       <div class="zhangjingheng_admin_panel_head">
         <h2>用户管理</h2>
-        <span class="zj_chip">练琴榜 TOP 8</span>
+        <span class="zj_chip" id="zjh_user_total">共 0 人</span>
       </div>
       <div class="zhangjingheng_admin_thead zj_cols_user">
-        <span>用户</span><span>乐器</span><span>本周练琴</span><span>排名</span><span>操作</span>
+        <span>用户</span><span>乐器</span><span>累计练琴</span><span>状态</span><span>操作</span>
       </div>
       <div id="zhangjingheng_admin_users"></div>
+      <div class="zjh_pager" id="zjh_user_pager"></div>
     </section>
 
     <!-- 社区管理面板 -->
@@ -102,23 +174,75 @@
         <span>动态内容</span><span>作者/话题</span><span>点赞</span><span>评论</span><span>时间</span><span>操作</span>
       </div>
       <div id="zhangjingheng_admin_posts"></div>
+      <div class="zjh_pager" id="zjh_post_pager"></div>
     </section>
 
     <!-- 谱豆流水面板 -->
     <section class="zhangjingheng_admin_panel" id="zhangjingheng_panel_beans" style="display:none">
       <div class="zhangjingheng_admin_panel_head">
         <h2>谱豆流水</h2>
-        <span class="zj_text_sm">数据来源：data/user.json</span>
+        <span class="zj_chip" id="zjh_bean_total">共 0 条</span>
       </div>
       <div class="zhangjingheng_admin_thead zj_cols_bean">
-        <span>日期</span><span>动作</span><span>数量</span><span>状态</span>
+        <span>用户</span><span>动作</span><span>数量</span><span>状态</span>
       </div>
       <div id="zhangjingheng_admin_beans"></div>
+      <div class="zjh_pager" id="zjh_bean_pager"></div>
     </section>
   </main>
 </div>
 
+<!-- ============================================================
+     曲谱新增 / 编辑弹窗
+     ============================================================ -->
+<div class="zjh_modal" id="zjh_song_modal" hidden>
+  <div class="zjh_modal_mask" data-close="1"></div>
+  <form class="zjh_modal_card" id="zjh_song_form" novalidate>
+    <h3 id="zjh_modal_title">新增曲谱</h3>
+    <div class="zjh_form_grid">
+      <label>曲名 *<input id="zjh_f_name" maxlength="60" placeholder="如：晴天"></label>
+      <label>歌手<input id="zjh_f_artist" maxlength="40" placeholder="如：周杰伦"></label>
+      <label>专辑<input id="zjh_f_album" maxlength="60" placeholder="选填"></label>
+      <label>类型（/ 分隔）<input id="zjh_f_types" maxlength="60" placeholder="吉他谱 / 弹唱"></label>
+      <label>原调<input id="zjh_f_key" maxlength="8" placeholder="C"></label>
+      <label>拍速 BPM<input id="zjh_f_tempo" type="number" min="40" max="220" value="90"></label>
+      <label>浏览人次<input id="zjh_f_views" type="number" min="0" value="0"></label>
+      <label>收藏数<input id="zjh_f_favors" type="number" min="0" value="0"></label>
+      <label>难度
+        <select id="zjh_f_difficulty">
+          <option value="1">入门</option>
+          <option value="2">进阶</option>
+          <option value="3">挑战</option>
+        </select>
+      </label>
+      <label>封面
+        <select id="zjh_f_cover">
+          <option value="assets/images/cover-1.svg">封面 1</option>
+          <option value="assets/images/cover-2.svg">封面 2</option>
+          <option value="assets/images/cover-3.svg">封面 3</option>
+          <option value="assets/images/cover-4.svg">封面 4</option>
+          <option value="assets/images/cover-5.svg">封面 5</option>
+          <option value="assets/images/cover-6.svg">封面 6</option>
+        </select>
+      </label>
+      <label>上传者<input id="zjh_f_uploader" maxlength="40" placeholder="后台运营"></label>
+      <label>状态
+        <select id="zjh_f_status">
+          <option value="1">上架</option>
+          <option value="0">下架</option>
+        </select>
+      </label>
+    </div>
+    <p class="zjh_modal_tip" id="zjh_modal_tip"></p>
+    <div class="zjh_modal_ops">
+      <button type="button" data-close="1">取消</button>
+      <button type="submit" class="zjh_primary_btn" id="zjh_modal_save">保存</button>
+    </div>
+  </form>
+</div>
+
 <script src="js/common.js"></script>
+<script src="js/zjh_chart.js"></script>
 <script src="js/admin.js"></script>
 </body>
 </html>

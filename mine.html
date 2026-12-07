@@ -1,4 +1,8 @@
 <!DOCTYPE html>
+<!--
+  姓名：张敬恒 | 学号：24001010904 | 时间：2026-12-07 | 大模型：DeepSeek-V4.1-Flash
+  页面：我的页 —— 登录/游客两态、设置项、后台隐藏入口
+-->
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
@@ -9,8 +13,7 @@
   <link rel="stylesheet" href="css/pages.css">
 </head>
 <body>
-<!-- 张敬恒 24001010904 · 个人页面：我的（Tab 页） -->
-<div class="zhangjingheng_phone">
+<div class="zhangjingheng_phone zj_white">
 
   <!-- 状态栏（截图样式：时间 + 灵动岛 + 信号电量） -->
   <div class="zhangjingheng_statusbar">
@@ -28,102 +31,111 @@
   <main class="zhangjingheng_page">
     <div class="zhangjingheng_content">
 
-      <!-- 顶部：昵称 + 头像 -->
+      <!-- 顶部：昵称 + 个人页入口 + 头像（未登录时显示登录入口） -->
       <section class="zhangjingheng_mine_top">
         <div>
-          <div class="zhangjingheng_mine_nick" id="zhangjingheng_mine_nick">zjh</div>
+          <div class="zhangjingheng_mine_nick" id="zhangjingheng_mine_nick">Hengx1ng</div>
           <a class="zhangjingheng_mine_link" href="profile.html" id="zhangjingheng_btn_profile">
             我的个人页 <svg class="zj_ic"><use href="#zj-chevron"/></svg>
+          </a>
+          <a class="zhangjingheng_mine_link" href="login.html" id="zhangjingheng_btn_login" style="display:none">
+            登录 / 注册 <svg class="zj_ic"><use href="#zj-chevron"/></svg>
           </a>
         </div>
         <div class="zhangjingheng_mine_avatar">
           <img id="zhangjingheng_mine_avatar_img" src="assets/images/avatar-6.svg" alt="头像">
-          <span id="zhangjingheng_btn_edit">✎ 个人信息</span>
+          <a id="zhangjingheng_btn_edit" href="profile-edit.html">
+            <svg class="zj_ic"><use href="#zj-edit"/></svg>个人信息
+          </a>
         </div>
       </section>
 
-      <!-- VIP 会员横幅 -->
-      <a class="zhangjingheng_vipbanner" href="javascript:void(0)" id="zhangjingheng_btn_vip">
-        <span class="zhangjingheng_vipbanner_icon">
-          <svg class="zj_ic"><use href="#zj-vip"/></svg>
+      <!-- 会员卡 -->
+      <a class="zhangjingheng_vipcard" href="javascript:void(0)" id="zhangjingheng_btn_vip">
+        <span class="zhangjingheng_vipcard_left">
+          <svg class="zj_ic"><use href="#zj-vip"/></svg>会员
         </span>
-        <span>
-          <b>会员功能了解一下</b>
-          <span class="zhangjingheng_vipbanner_desc" style="display:block">海量曲谱 · 高清打印 · 免广告</span>
+        <span class="zhangjingheng_vipcard_right">
+          <span>
+            <span class="zhangjingheng_vipcard_txt">会员功能了解一下</span>
+            <span class="zhangjingheng_vipcard_sub">走起</span>
+          </span>
+          <svg class="zj_ic"><use href="#zj-chevron"/></svg>
         </span>
-        <span class="zhangjingheng_vipbanner_go">走起 <svg class="zj_ic"><use href="#zj-chevron"/></svg></span>
       </a>
 
-      <!-- 设置分组一：乐器 / 黑夜模式 -->
+      <!-- 分组一：乐器 / 黑夜模式 -->
       <div class="zhangjingheng_minelist">
         <button class="zhangjingheng_minerow" id="zhangjingheng_row_instrument">
-          <span class="zhangjingheng_minerow_icon zj_orange"><svg class="zj_ic"><use href="#zj-guitar"/></svg></span>
           <span class="zhangjingheng_minerow_name">乐器</span>
           <span class="zhangjingheng_minerow_value" id="zhangjingheng_instrument_value">吉他 <svg class="zj_ic"><use href="#zj-sortupdown"/></svg></span>
         </button>
         <button class="zhangjingheng_minerow" id="zhangjingheng_row_darkmode">
-          <span class="zhangjingheng_minerow_icon zj_purple"><svg class="zj_ic"><use href="#zj-moon"/></svg></span>
           <span class="zhangjingheng_minerow_name">黑夜模式</span>
           <span class="zhangjingheng_minerow_value" id="zhangjingheng_darkmode_value">自动 <svg class="zj_ic"><use href="#zj-sortupdown"/></svg></span>
         </button>
       </div>
 
-      <!-- 设置分组二：AI 智能中心 / 客服 / 通知 / 工具 -->
+      <!-- 分组二：帮助 / 通知 / 工具 -->
       <div class="zhangjingheng_minelist">
-        <a class="zhangjingheng_minerow" href="frontend/index.html">
-          <span class="zhangjingheng_minerow_icon zj_red"><svg class="zj_ic"><use href="#zj-fire"/></svg></span>
-          <span class="zhangjingheng_minerow_name">AI 智能中心</span>
-          <span class="zhangjingheng_minerow_value">大模型问答</span>
-          <span class="zhangjingheng_minerow_arrow"><svg class="zj_ic"><use href="#zj-chevron"/></svg></span>
-        </a>
         <button class="zhangjingheng_minerow" id="zhangjingheng_row_service">
-          <span class="zhangjingheng_minerow_icon zj_blue"><svg class="zj_ic"><use href="#zj-service"/></svg></span>
+          <span class="zhangjingheng_rowic"><svg class="zj_ic"><use href="#zj-hand"/></svg></span>
           <span class="zhangjingheng_minerow_name">客服与帮助</span>
           <span class="zhangjingheng_minerow_arrow"><svg class="zj_ic"><use href="#zj-chevron"/></svg></span>
         </button>
         <button class="zhangjingheng_minerow" id="zhangjingheng_row_notice">
-          <span class="zhangjingheng_minerow_icon zj_blue"><svg class="zj_ic"><use href="#zj-bell"/></svg></span>
+          <span class="zhangjingheng_rowic"><svg class="zj_ic"><use href="#zj-bell"/></svg></span>
           <span class="zhangjingheng_minerow_name">系统通知</span>
           <span class="zhangjingheng_minerow_value">有未读消息 <i class="zhangjingheng_minerow_dot" id="zhangjingheng_notice_dot"></i></span>
           <span class="zhangjingheng_minerow_arrow"><svg class="zj_ic"><use href="#zj-chevron"/></svg></span>
         </button>
         <a class="zhangjingheng_minerow" href="category.html#chords">
-          <span class="zhangjingheng_minerow_icon zj_green"><svg class="zj_ic"><use href="#zj-chord"/></svg></span>
+          <span class="zhangjingheng_rowic_am">Am</span>
           <span class="zhangjingheng_minerow_name">和弦查询</span>
           <span class="zhangjingheng_minerow_arrow"><svg class="zj_ic"><use href="#zj-chevron"/></svg></span>
         </a>
         <a class="zhangjingheng_minerow" href="ranking.html">
-          <span class="zhangjingheng_minerow_icon zj_orange"><svg class="zj_ic"><use href="#zj-trophy"/></svg></span>
+          <span class="zhangjingheng_rowic"><svg class="zj_ic"><use href="#zj-chart"/></svg></span>
           <span class="zhangjingheng_minerow_name">有谱榜</span>
           <span class="zhangjingheng_minerow_arrow"><svg class="zj_ic"><use href="#zj-chevron"/></svg></span>
         </a>
         <button class="zhangjingheng_minerow" id="zhangjingheng_row_pc">
-          <span class="zhangjingheng_minerow_icon zj_gray"><svg class="zj_ic"><use href="#zj-pc"/></svg></span>
+          <span class="zhangjingheng_rowic"><svg class="zj_ic"><use href="#zj-pc"/></svg></span>
           <span class="zhangjingheng_minerow_name">有谱么电脑版</span>
           <span class="zhangjingheng_minerow_arrow"><svg class="zj_ic"><use href="#zj-chevron"/></svg></span>
         </button>
         <button class="zhangjingheng_minerow" id="zhangjingheng_row_about">
-          <span class="zhangjingheng_minerow_icon zj_gray"><svg class="zj_ic"><use href="#zj-info"/></svg></span>
+          <span class="zhangjingheng_rowic"><svg class="zj_ic"><use href="#zj-info"/></svg></span>
           <span class="zhangjingheng_minerow_name">关于</span>
-          <span class="zhangjingheng_minerow_value">v3.48a 复刻版</span>
           <span class="zhangjingheng_minerow_arrow"><svg class="zj_ic"><use href="#zj-chevron"/></svg></span>
         </button>
+        <a class="zhangjingheng_minerow" href="frontend/index.html">
+          <span class="zhangjingheng_rowic"><svg class="zj_ic"><use href="#zj-fire"/></svg></span>
+          <span class="zhangjingheng_minerow_name">AI 智能中心</span>
+          <span class="zhangjingheng_minerow_value">大模型问答</span>
+          <span class="zhangjingheng_minerow_arrow"><svg class="zj_ic"><use href="#zj-chevron"/></svg></span>
+        </a>
       </div>
 
-      <!-- 设置分组三：隐私 / 退出 -->
+      <!-- 分组三：隐私 / 退出 -->
       <div class="zhangjingheng_minelist">
         <button class="zhangjingheng_minerow" id="zhangjingheng_row_privacy">
-          <span class="zhangjingheng_minerow_icon zj_blue"><svg class="zj_ic"><use href="#zj-lock"/></svg></span>
           <span class="zhangjingheng_minerow_name">隐私设置</span>
           <span class="zhangjingheng_minerow_arrow"><svg class="zj_ic"><use href="#zj-chevron"/></svg></span>
         </button>
-        <button class="zhangjingheng_minerow" id="zhangjingheng_btn_logout">
-          <span class="zhangjingheng_minerow_icon zj_red"><svg class="zj_ic"><use href="#zj-back"/></svg></span>
-          <span class="zhangjingheng_minerow_name" style="color:var(--zj-red)">退出登录</span>
+        <button class="zhangjingheng_minerow" id="zhangjingheng_btn_logout" style="display:none">
+          <span class="zhangjingheng_minerow_name">退出登录</span>
+          <span class="zhangjingheng_minerow_arrow"><svg class="zj_ic"><use href="#zj-chevron"/></svg></span>
         </button>
+        <a class="zhangjingheng_minerow" href="login.html" id="zhangjingheng_btn_login_row">
+          <span class="zhangjingheng_minerow_name">登录 / 注册</span>
+          <span class="zhangjingheng_minerow_value">同步收藏与练琴记录</span>
+          <span class="zhangjingheng_minerow_arrow"><svg class="zj_ic"><use href="#zj-chevron"/></svg></span>
+        </a>
       </div>
 
-      <p class="zhangjingheng_mine_footer" id="zhangjingheng_mine_footer">有谱么 APP 复刻 · 张敬恒 24001010904</p>
+      <!-- 版本信息（同时作为后台管理隐藏入口） -->
+      <p class="zhangjingheng_mine_footer" id="zhangjingheng_mine_footer">有谱么 v3.48a · 张敬恒 24001010904</p>
 
     </div>
   </main>
