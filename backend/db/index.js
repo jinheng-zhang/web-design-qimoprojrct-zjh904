@@ -1,6 +1,6 @@
 /* ============================================================
  * 有谱么 APP 复刻 · 数据库连接模块
- * 姓名：张敬恒  学号：24001010904  课程：高级网页设计 I
+ * 姓名：张敬恒  学号：24001010904  课程：高级网页设计 I  时间：2026-12-10
  * 说明：使用 mysql2 连接池，凭据一律从 .env 读取，禁止硬编码
  * ============================================================ */
 
@@ -46,7 +46,9 @@ function getPool() {
       connectionLimit: 10,
       queueLimit: 0,
       charset: 'utf8mb4',
-      dateStrings: true
+      dateStrings: true,
+      /* MySQL 8 默认 caching_sha2_password；本地非 TLS 连接需允许索取 RSA 公钥 */
+      allowPublicKeyRetrieval: true
     });
   }
   return pool;

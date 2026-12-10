@@ -1,6 +1,6 @@
 /* ============================================================
  * 有谱么 APP 复刻 · 业务数据导入脚本
- * 姓名：张敬恒 | 学号：24001010904 | 时间：2026-12-07 | 大模型：DeepSeek-V4.1-Flash
+ * 姓名：张敬恒 | 学号：24001010904 | 时间：2026-12-10 | 大模型：DeepSeek-V4.1-Flash
  * 功能：把 data/*.json 的业务数据幂等导入 MySQL
  * 用法：node db/seed-catalog.js          仅补缺失数据（启动时自动调用）
  *       node db/seed-catalog.js --force  清空业务表后重新导入
@@ -29,7 +29,10 @@ function cfg() {
     port: Number(process.env.DB_PORT || 3306),
     user: process.env.DB_USER || 'root',
     password: process.env.DB_PASSWORD || '',
-    database: process.env.DB_NAME || 'youpume_llm'
+    database: process.env.DB_NAME || 'youpume_llm',
+    charset: 'utf8mb4',
+    /* MySQL 8 默认 caching_sha2_password；本地非 TLS 连接需允许索取 RSA 公钥 */
+    allowPublicKeyRetrieval: true
   };
 }
 

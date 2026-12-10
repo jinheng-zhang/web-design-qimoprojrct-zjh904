@@ -1,6 +1,6 @@
 /* ============================================================
  * 有谱么 APP 一比一复刻 · 曲谱详情页样式（转调/变调夹/拍速/图示/级数/自动滚屏）
- * 姓名：张敬恒  学号：24001010904  课程：高级网页设计 I
+ * 姓名：张敬恒  学号：24001010904  课程：高级网页设计 I  时间：2026-12-10
  * ============================================================ */
 
 /* ---------- 曲谱信息头 ---------- */
@@ -19,7 +19,7 @@
   background: var(--zj-card); border-radius: 12px; padding: 10px 0 8px;
   box-shadow: var(--zj-shadow); font-size: 11px; color: var(--zj-ink-2);
 }
-.zhangjingheng_ctrl:active { background: #faf3ef; }
+.zhangjingheng_ctrl:active { background: #fdf2f0; }
 .zhangjingheng_ctrl .zj_ic { color: var(--zj-red); }
 .zhangjingheng_ctrl b { font-size: 14px; color: var(--zj-ink); font-weight: 700; }
 
@@ -32,7 +32,7 @@
 .zhangjingheng_sections::-webkit-scrollbar { display: none; }
 .zhangjingheng_sec_chip {
   flex: none; height: 28px; padding: 0 13px; border-radius: 14px;
-  background: #f1ede4; font-size: 12px; color: var(--zj-ink);
+  background: #eef0f4; font-size: 12px; color: var(--zj-ink);
   display: inline-flex; align-items: center; gap: 4px;
 }
 .zhangjingheng_sec_chip.zj_active { background: var(--zj-red); color: #fff; font-weight: 600; }
@@ -41,7 +41,7 @@
 .zhangjingheng_practice {
   margin: 12px 14px 0;
   display: flex; align-items: center; gap: 8px;
-  background: linear-gradient(100deg, #f9efe6, #f6ece9);
+  background: linear-gradient(100deg, #fdf2f0, #fdeeec);
   border-radius: 12px; padding: 10px 14px;
   font-size: 13px; color: var(--zj-ink);
 }
@@ -95,7 +95,7 @@
 .zhangjingheng_stepper { display: flex; align-items: center; justify-content: center; gap: 22px; padding: 18px 0 22px; }
 .zhangjingheng_stepper button {
   width: 44px; height: 44px; border-radius: 50%;
-  background: #f6ece9; color: var(--zj-red);
+  background: #fdeeec; color: var(--zj-red);
   display: flex; align-items: center; justify-content: center;
 }
 .zhangjingheng_stepper_val { font-size: 30px; font-weight: 800; min-width: 74px; text-align: center; }

@@ -2,7 +2,8 @@
 
 > 姓名：张敬恒 | 学号：24001010904 | 课程：高级网页设计 I
 > 维护方式：每次创建或修改接口后追加一条，禁止覆盖历史记录
-> 基地址：`http://localhost:8904`　统一响应格式：`{ "code": 0, "msg": "提示信息", "data": {} }`
+> 基地址：`http://localhost:8904`
+> 统一响应格式：`{ "code": 0, "message": "提示信息", "data": {} }`（同时保留 `msg` 字段兼容旧前端）
 
 ---
 
@@ -47,6 +48,7 @@
 | 35 | `/api/admin/posts` | GET | 动态分页查询 |
 | 36 | `/api/admin/posts/:id` | PATCH/DELETE | 隐藏、置顶 / 删除 |
 | 37 | `/api/admin/beans` | GET | 谱豆流水分页 |
+| 38 | `/api/search` | GET | 关键词搜索（曲名 / 歌手 / 上传者 / 谱型，分页） |
 
 ---
 
@@ -922,3 +924,44 @@ curl -X POST http://localhost:8904/api/knowledge/upload \
 响应 `data.list[]`：`id / nickname / action / amount / status / createdAt`，按时间倒序。
 
 修改时间：2026-12-07
+
+---
+
+## 38. 曲谱搜索（2026-12-10 新增）
+
+`GET /api/search?kw=晴天&page=1&pageSize=20`
+
+| 参数 | 必填 | 说明 |
+| --- | --- | --- |
+| kw | 是 | 关键词，同时匹配曲名、歌手、上传者、谱型 |
+| page / pageSize | 否 | 默认 1 / 20，单页上限 50 |
+
+响应示例：
+
+```json
+{
+  "code": 0,
+  "message": "ok",
+  "data": {
+    "keyword": "晴天",
+    "total": 1,
+    "page": 1,
+    "pageSize": 20,
+    "songs": [
+      {
+        "id": 1, "name": "晴天", "artist": "周杰伦",
+        "key": "C", "tempo": 92, "rate": 4.5, "comments": 5531,
+        "types": ["吉他谱", "弹唱"], "uploader": "谱友·老吉他"
+      }
+    ]
+  }
+}
+```
+
+说明：
+
+- 仅返回 `status=1` 的上架曲谱；排序规则为「曲名以关键词开头优先，其次按浏览量倒序」。
+- 关键词为空返回 `400` / `code=4001`「请输入搜索关键词」。
+- 前端 `js/search.js` 优先调用本接口，接口不可用（静态托管、`file://`）时自动回退本地 JSON 过滤，两种路径渲染结构一致。
+
+修改时间：2026-12-10

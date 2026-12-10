@@ -1,22 +1,22 @@
 /* ============================================================
  * 有谱么 APP 一比一复刻 · 公共基础样式
- * 姓名：张敬恒  学号：24001010904  课程：高级网页设计 I
+ * 姓名：张敬恒  学号：24001010904  课程：高级网页设计 I  时间：2026-12-10
  * 说明：设计变量、手机外壳、状态栏、底部导航、页面通用组件
  * ============================================================ */
 
 /* ---------- 设计变量 ---------- */
 :root {
-  --zj-red: #d63c2f;          /* 品牌主色 · 曲谱红 */
-  --zj-red-deep: #b52f24;     /* 主色按压态 */
-  --zj-paper: #f7f4ee;        /* 曲谱纸底色 */
+  --zj-red: #e8503f;          /* 品牌主色 · 曲谱红 */
+  --zj-red-deep: #cf4030;     /* 主色按压态 */
+  --zj-paper: #f5f6f8;        /* 页面背景 · 冷白灰 */
   --zj-card: #ffffff;         /* 卡片底色 */
-  --zj-ink: #2a2521;          /* 主文字 · 墨色 */
-  --zj-ink-2: #8a8178;        /* 次要文字 */
-  --zj-ink-3: #b9b1a6;        /* 辅助文字 */
-  --zj-line: #ece6dc;         /* 分隔线 */
+  --zj-ink: #23262b;          /* 主文字 · 墨色 */
+  --zj-ink-2: #8b9099;        /* 次要文字 */
+  --zj-ink-3: #b3b8c0;        /* 辅助文字 */
+  --zj-line: #eef0f3;         /* 分隔线 */
   --zj-gold: #c9973f;         /* 谱豆金 */
-  --zj-shadow: 0 2px 12px rgba(42, 37, 33, 0.08);
-  --zj-radius: 14px;
+  --zj-shadow: 0 1px 2px rgba(23, 26, 31, 0.04), 0 6px 18px rgba(23, 26, 31, 0.05);
+  --zj-radius: 12px;
 }
 
 /* ---------- 基础重置 ---------- */
@@ -24,7 +24,7 @@
 html { font-size: 16px; }
 body {
   font-family: -apple-system, "PingFang SC", "HarmonyOS Sans SC", "Microsoft YaHei", sans-serif;
-  background: #e7e1d6;
+  background: #d7dae0;
   color: var(--zj-ink);
   line-height: 1.6;
 }
@@ -61,7 +61,7 @@ ul, ol { list-style: none; }
     align-items: center;
     min-height: 100vh;
     padding: 28px 0;
-    background: radial-gradient(circle at 30% 20%, #4a4238, #2a2521 70%);
+    background: radial-gradient(circle at 30% 20%, #3d444c, #23262b 70%);
   }
   .zhangjingheng_phone {
     height: min(858px, calc(100vh - 56px));
@@ -202,7 +202,7 @@ ul, ol { list-style: none; }
   color: #fff;
 }
 .zj_btn:active { background: var(--zj-red-deep); }
-.zj_btn_plain { background: #f6ece9; color: var(--zj-red); }
+.zj_btn_plain { background: #fdeeec; color: var(--zj-red); }
 .zj_btn_block { display: flex; width: 100%; }
 .zj_btn[disabled] { background: var(--zj-ink-3); pointer-events: none; }
 
@@ -213,7 +213,7 @@ ul, ol { list-style: none; }
   height: 30px;
   padding: 0 13px;
   border-radius: 15px;
-  background: #f1ede4;
+  background: #eef0f4;
   font-size: 13px;
   color: var(--zj-ink);
 }
@@ -224,7 +224,7 @@ ul, ol { list-style: none; }
   padding: 1px 8px;
   border-radius: 4px;
   font-size: 11px;
-  background: #f6ece9;
+  background: #fdeeec;
   color: var(--zj-red);
   margin-right: 6px;
 }
@@ -258,7 +258,7 @@ ul, ol { list-style: none; }
 /* ---------- 骨架屏加载 ---------- */
 .zj_skeleton {
   border-radius: 8px;
-  background: linear-gradient(90deg, #efeae0 25%, #f7f3ea 50%, #efeae0 75%);
+  background: linear-gradient(90deg, #e9ecf0 25%, #f2f4f7 50%, #e9ecf0 75%);
   background-size: 200% 100%;
   animation: zj_loading 1.2s infinite;
 }
@@ -280,7 +280,7 @@ ul, ol { list-style: none; }
 .zj_listrow_icon {
   width: 36px; height: 36px;
   border-radius: 10px;
-  background: #f6ece9;
+  background: #fdeeec;
   color: var(--zj-red);
   display: flex; align-items: center; justify-content: center;
   flex: none;
@@ -346,7 +346,7 @@ ul, ol { list-style: none; }
 }
 .zjh_skeleton {
   border-radius: 12px;
-  background: #efe9df linear-gradient(90deg, #efe9df 0%, #f8f4ec 40%, #efe9df 80%);
+  background: #e7eaee linear-gradient(90deg, #e7eaee 0%, #f3f5f8 40%, #e7eaee 80%);
   background-size: 320px 100%;
   animation: zjh_shimmer 1.2s linear infinite;
 }

@@ -1,6 +1,6 @@
 /* ============================================================
  * 有谱么 APP 复刻 · 业务接口路由（前台 + 后台）
- * 姓名：张敬恒 | 学号：24001010904 | 时间：2026-12-07 | 大模型：DeepSeek-V4.1-Flash
+ * 姓名：张敬恒 | 学号：24001010904 | 时间：2026-12-10 | 大模型：DeepSeek-V4.1-Flash
  * 功能：曲谱列表/详情、注册登录、后台统计、曲谱增删改查、
  *       用户与动态管理、谱豆流水、结构数据块查询
  * 说明：统一响应 { code, msg, data }；管理接口均需管理员令牌
@@ -17,12 +17,15 @@ const router = express.Router();
 /* ============================================================
  * 通用工具
  * ============================================================ */
-function ok(res, data, msg) {
-  res.json({ code: 0, msg: msg || 'ok', data: data === undefined ? null : data });
+/* 统一响应：{ code, message, data }
+ * 说明：三级项目指导书表 2 约定 message 字段；同时保留 msg 兼容既有前端 */
+function ok(res, data, message) {
+  const msg = message || 'ok';
+  res.json({ code: 0, message: msg, msg: msg, data: data === undefined ? null : data });
 }
 
-function fail(res, status, code, msg) {
-  res.status(status).json({ code: code, msg: msg, data: null });
+function fail(res, status, code, message) {
+  res.status(status).json({ code: code, message: message, msg: message, data: null });
 }
 
 function text(value, max) {
@@ -255,6 +258,38 @@ router.get('/songs/:id', async function (req, res, next) {
     const rows = await db.query('SELECT * FROM zjh_song WHERE id = ? LIMIT 1', [toInt(req.params.id, 0)]);
     if (!rows.length) { return fail(res, 404, 4041, '曲谱不存在'); }
     ok(res, songFromRow(rows[0]));
+  } catch (err) { next(err); }
+});
+
+/* ============================================================
+ * 搜索：GET /api/search?kw=晴天&page=1&pageSize=10
+ * 说明：指导书要求「列表、详情、搜索」三件套，此处提供独立搜索接口，
+ *       按曲名 / 歌手 / 上传者 / 谱型模糊匹配，返回 total 与命中列表
+ * ============================================================ */
+router.get('/search', async function (req, res, next) {
+  try {
+    const keyword = text(req.query.kw || req.query.keyword || '', 40);
+    if (!keyword) { return fail(res, 400, 4001, '请输入搜索关键词'); }
+
+    const pager = pagination(req, 20);
+    const like = '%' + keyword + '%';
+    const whereSql = ' WHERE status = 1 AND (name LIKE ? OR artist LIKE ? OR uploader LIKE ? OR types LIKE ?)';
+    const params = [like, like, like, like];
+
+    const totalRows = await db.query('SELECT COUNT(*) AS cnt FROM zjh_song' + whereSql, params);
+    const rows = await db.query(
+      'SELECT * FROM zjh_song' + whereSql +
+      ' ORDER BY (name LIKE ?) DESC, views DESC LIMIT ? OFFSET ?',
+      params.concat([keyword + '%', pager.pageSize, pager.offset])
+    );
+
+    ok(res, {
+      keyword: keyword,
+      songs: rows.map(songFromRow),
+      total: totalRows[0].cnt,
+      page: pager.page,
+      pageSize: pager.pageSize
+    });
   } catch (err) { next(err); }
 });
 

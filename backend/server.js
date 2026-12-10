@@ -1,7 +1,7 @@
 /* ============================================================
  * 有谱么 APP 复刻 · LLM 应用设计后端服务主程序
  * 姓名：张敬恒  学号：24001010904  课程：高级网页设计 I
- * 时间：2026-12-03  使用模型：CodeBuddy (Tencent Hunyuan Hy)
+ * 时间：2026-12-10  使用模型：DeepSeek-V4.1-Flash
  * 说明：Express 中间层，屏蔽大模型 API Key、解决跨域、统一响应格式
  * ============================================================ */
 
@@ -80,7 +80,7 @@ app.get('/api/health', function (req, res) {
 
 /* ---------- 404 ---------- */
 app.use(function (req, res) {
-  res.status(404).json({ code: 4040, msg: '接口不存在：' + req.originalUrl, data: null });
+  res.status(404).json({ code: 4040, message: '接口不存在：' + req.originalUrl, msg: '接口不存在：' + req.originalUrl, data: null });
 });
 
 /* ---------- 全局错误处理 ---------- */
@@ -88,6 +88,7 @@ app.use(function (err, req, res, next) { // eslint-disable-line no-unused-vars
   console.error('[错误] ' + (err && err.stack ? err.stack : err));
   res.status(500).json({
     code: 5000,
+    message: '服务器内部错误：' + (err && err.message ? err.message : '未知错误'),
     msg: '服务器内部错误：' + (err && err.message ? err.message : '未知错误'),
     data: null
   });

@@ -1,6 +1,6 @@
 /* ============================================================
  * 有谱么 APP 一比一复刻 · 我的收藏页脚本
- * 姓名：张敬恒 | 学号：24001010904 | 时间：2026-12-07 | 大模型：DeepSeek-V4.1-Flash
+ * 姓名：张敬恒 | 学号：24001010904 | 时间：2026-12-10 | 大模型：DeepSeek-V4.1-Flash
  * 数据接口：data/songs.json、data/user.json、data/practice.json + 本地收藏/浏览记录
  * 功能：今日练琴圆环、本月坚持天数、曲谱/谱单/最近浏览、更多操作面板、排序、下拉刷新
  * ============================================================ */
@@ -48,7 +48,7 @@
   }
 
   /* ============================================================
-   * 列表渲染（纯文字行：曲名 + 歌手·谱型·调 | 收藏数）
+   * 列表渲染（纯文字行：曲名 + 歌手·谱型·调 | 上传者，对齐参考图 2）
    * ============================================================ */
   function emptyHTML(title, desc) {
     return '<div class="zj_empty">' + yoopu.icon('zj-collect') +
@@ -57,7 +57,7 @@
 
   function rowHTML(song) {
     var type = song.types[1] ? song.types[1] + '谱' : (song.types[0] || '吉他谱');
-    var meta = song.artist + '·' + type + '·' + song.key + '调 | ' + yoopu.formatCount(song.favors);
+    var meta = song.artist + ' · ' + type + ' · ' + song.key + '调 | ' + (song.uploader || '谱友');
     return '<div class="zhangjingheng_favrow">' +
       '<a href="song.html?id=' + song.id + '" class="zj_flex1">' +
       '<span class="zhangjingheng_favrow_title">' + yoopu.escapeHTML(song.name) + '</span>' +

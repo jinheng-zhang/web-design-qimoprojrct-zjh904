@@ -167,7 +167,7 @@
         throw new Error('接口返回不是 JSON（HTTP ' + res.status + '）');
       }).then(function (json) {
         if (!res.ok || json.code !== 0) {
-          var err = new Error(json.msg || ('接口请求失败：HTTP ' + res.status));
+          var err = new Error(json.message || json.msg || ('接口请求失败：HTTP ' + res.status));
           err.code = json.code;
           err.status = res.status;
           throw err;

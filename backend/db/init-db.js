@@ -1,6 +1,6 @@
 /* ============================================================
  * 有谱么 APP 复刻 · 数据库一键初始化脚本
- * 姓名：张敬恒  学号：24001010904  课程：高级网页设计 I
+ * 姓名：张敬恒  学号：24001010904  课程：高级网页设计 I  时间：2026-12-10
  * 说明：执行 npm run init-db 即可建库、建表并导入测试数据
  *       凭据从 backend/.env 读取，不会出现在命令行历史里
  * ============================================================ */
@@ -58,7 +58,8 @@ async function main() {
     port: cfg.port,
     user: cfg.user,
     password: cfg.password,
-    charset: 'utf8mb4'
+    charset: 'utf8mb4',
+    allowPublicKeyRetrieval: true
   });
 
   try {
@@ -78,7 +79,8 @@ async function main() {
     user: cfg.user,
     password: cfg.password,
     database: cfg.database,
-    charset: 'utf8mb4'
+    charset: 'utf8mb4',
+    allowPublicKeyRetrieval: true
   });
 
   try {
