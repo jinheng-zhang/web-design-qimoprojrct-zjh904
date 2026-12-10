@@ -1,31 +1,25 @@
 <!DOCTYPE html>
 <!--
   姓名：张敬恒 | 学号：24001010904 | 时间：2026-12-07 | 大模型：DeepSeek-V4.1-Flash
-  页面：AI 智能中心 —— 四项 AI 能力导航
+  页面：首页（发现）—— 推荐/分类切换、曲谱版本卡、歌手横滑
 -->
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>有谱么 · AI 智能中心 — 张敬恒 24001010904</title>
-  <link rel="icon" type="image/svg+xml" href="../assets/images/logo.svg">
-  <link rel="stylesheet" href="../css/base.css">
-  <link rel="stylesheet" href="css/ai.css">
+  <title>有谱么 · 发现 — 张敬恒 24001010904</title>
+  <link rel="icon" type="image/svg+xml" href="assets/images/logo.svg">
+  <link rel="stylesheet" href="css/zhangjingheng.css">
 </head>
 <body>
-<!--
-  功能名称：AI 智能中心导航页
-  功能简介：LLM 应用设计功能的统一入口，聚合 AI 聊天、知识库问答、
-            评论情感分析与提示词对比实验四个模块
-  作者：张敬恒
-  时间：2026-12-03
-  使用模型：CodeBuddy (Tencent Hunyuan Hy)
--->
+<!-- 张敬恒 24001010904 · 网站首页（一级页面）：发现 -->
 <div class="zhangjingheng_phone">
+
+  <!-- 状态栏（截图样式：时间 + 灵动岛 + 信号电量） -->
   <div class="zhangjingheng_statusbar">
     <span class="zhangjingheng_statusbar_time">9:41</span>
     <span class="zhangjingheng_dynamic_island">
-      <img src="../assets/images/avatar-6.svg" alt="">
+      <img src="assets/images/avatar-6.svg" alt="">
       <i class="zhangjingheng_island_dot"></i>
     </span>
     <span class="zhangjingheng_statusbar_icons">
@@ -34,120 +28,79 @@
     </span>
   </div>
 
-  <div class="zjh_ai_page">
-    <header class="zjh_ai_head">
-      <a class="zjh_ai_back" href="../index.html" title="返回有谱么首页">
-        <svg class="zj_ic"><use href="#zj-back"/></svg>
+  <!-- 顶部：推荐 / 分类 + 求谱 -->
+  <nav class="zhangjingheng_topnav">
+    <button class="zhangjingheng_topnav_tab zj_active" data-tab="recommend">推荐</button>
+    <button class="zhangjingheng_topnav_tab" data-tab="category">分类</button>
+    <a class="zhangjingheng_askbtn" href="community.html">＋ 求谱</a>
+  </nav>
+
+  <!-- 页面滚动区 -->
+  <main class="zhangjingheng_page">
+    <div class="zhangjingheng_content">
+
+      <!-- 推荐 Tab：歌曲分组卡片流 -->
+      <div id="zhangjingheng_tab_recommend">
+        <div id="zhangjingheng_songblocks"></div>
+
+        <!-- 歌手横滑区 -->
+        <section class="zhangjingheng_artistblock">
+          <div class="zhangjingheng_artistblock_title">热门歌手</div>
+          <div class="zhangjingheng_artistblock_sub">按曲谱数量排序 · 左右滑动查看</div>
+          <div class="zhangjingheng_artiststrip" id="zhangjingheng_artiststrip"></div>
+        </section>
+
+        <!-- AI 智能中心入口（LLM 应用设计模块） -->
+        <a class="zj_listrow" href="frontend/index.html" style="margin:14px;border-radius:14px;box-shadow:var(--zj-shadow)">
+          <span class="zhangjingheng_minerow_icon zj_red"><svg class="zj_ic"><use href="#zj-fire"/></svg></span>
+          <span class="zj_flex1">
+            <span style="font-size:15px">AI 智能中心</span>
+            <span style="display:block;font-size:12px;color:var(--zj-ink-3)">大模型问答 · 知识库 · 评论情感分析</span>
+          </span>
+          <span class="zhangjingheng_minerow_arrow"><svg class="zj_ic"><use href="#zj-chevron"/></svg></span>
+        </a>
+      </div>
+
+      <!-- 分类 Tab：艺人分类 chips + 艺人卡片列表（按截图复刻） -->
+      <div id="zhangjingheng_tab_category" style="display:none">
+        <div class="zhangjingheng_artchips" id="zhangjingheng_artchips"></div>
+        <div class="zhangjingheng_artistlist" id="zhangjingheng_artistlist"></div>
+
+        <a class="zj_listrow" href="category.html" style="margin:14px;border-radius:14px;box-shadow:var(--zj-shadow)">
+          <span class="zhangjingheng_minerow_icon zj_orange"><svg class="zj_ic"><use href="#zj-guitar"/></svg></span>
+          <span class="zj_flex1" style="font-size:15px">全部乐器与曲谱分类</span>
+          <span class="zhangjingheng_minerow_arrow"><svg class="zj_ic"><use href="#zj-chevron"/></svg></span>
+        </a>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- 底部导航：发现 / 收藏 / 搜索 / 谱豆 / 我 -->
+  <nav class="zhangjingheng_tabbar" aria-label="底部导航">
+    <div class="zhangjingheng_tabbar_items">
+      <a class="zhangjingheng_tabbar_item" href="index.html">
+        <svg class="zj_ic"><use href="#zj-discover"/></svg><span>发现</span>
       </a>
-      <div class="zjh_ai_head_title">
-        <b>AI 智能中心</b>
-        <span id="zjh_ai_model_label">大模型应用 · LLM API 接入</span>
-      </div>
-      <select class="zjh_ai_select" id="zjh_ai_platform_select" title="切换模型平台"></select>
-    </header>
+      <a class="zhangjingheng_tabbar_item" href="favorite.html">
+        <svg class="zj_ic"><use href="#zj-collect"/></svg><span>收藏</span>
+      </a>
+      <a class="zhangjingheng_tabbar_item zhangjingheng_tabbar_search" href="search.html">
+        <span class="zhangjingheng_searchbtn"><svg class="zj_ic"><use href="#zj-search"/></svg></span>
+      </a>
+      <a class="zhangjingheng_tabbar_item" href="pudou.html">
+        <svg class="zj_ic"><use href="#zj-bean"/></svg><span>谱豆</span>
+      </a>
+      <a class="zhangjingheng_tabbar_item" href="mine.html">
+        <svg class="zj_ic"><use href="#zj-me"/></svg><span>我</span>
+      </a>
+    </div>
+    <div class="zhangjingheng_homebar"></div>
+  </nav>
 
-    <main class="zjh_ai_body">
-      <!-- 状态卡 -->
-      <div class="zjh_ai_result" style="margin-top:14px">
-        <div class="zjh_ai_result_title">
-          <svg class="zj_ic zj_ic_sm"><use href="#zj-fire"/></svg>服务状态
-        </div>
-        <div class="zjh_ai_field"><label>后端</label><span id="zjh_ai_status_backend">检测中…</span></div>
-        <div class="zjh_ai_field"><label>模型</label><span id="zjh_ai_status_model">检测中…</span></div>
-        <div class="zjh_ai_field"><label>数据库</label><span id="zjh_ai_status_db">检测中…</span></div>
-        <div class="zjh_ai_field"><label>上下文</label><span id="zjh_ai_status_ctx">检测中…</span></div>
-      </div>
-
-      <!-- 功能入口 -->
-      <div class="zjh_ai_doclist">
-        <a class="zjh_ai_doc" href="ai-chat.html">
-          <span class="zjh_ai_docicon"><svg class="zj_ic"><use href="#zj-chat"/></svg></span>
-          <span class="zjh_ai_docinfo">
-            <span class="zjh_ai_docname">AI 曲谱助手</span>
-            <span class="zjh_ai_docmeta">多轮对话 · 上下文压缩 · 会话管理 · 在线客服人设</span>
-          </span>
-          <svg class="zj_ic zj_ic_sm" style="color:var(--zj-ink-3)"><use href="#zj-chevron"/></svg>
-        </a>
-
-        <a class="zjh_ai_doc" href="ai-knowledge.html">
-          <span class="zjh_ai_docicon"><svg class="zj_ic"><use href="#zj-doc"/></svg></span>
-          <span class="zjh_ai_docinfo">
-            <span class="zjh_ai_docname">曲谱知识库（RAG）</span>
-            <span class="zjh_ai_docmeta">文件上传 · 解析切分 · Top-K 检索 · 引用来源标注</span>
-          </span>
-          <svg class="zj_ic zj_ic_sm" style="color:var(--zj-ink-3)"><use href="#zj-chevron"/></svg>
-        </a>
-
-        <a class="zjh_ai_doc" href="ai-review.html">
-          <span class="zjh_ai_docicon"><svg class="zj_ic"><use href="#zj-comment"/></svg></span>
-          <span class="zjh_ai_docinfo">
-            <span class="zjh_ai_docname">评论情感分析</span>
-            <span class="zjh_ai_docmeta">Harness Engineering · 结构化 JSON · 校验重试兜底</span>
-          </span>
-          <svg class="zj_ic zj_ic_sm" style="color:var(--zj-ink-3)"><use href="#zj-chevron"/></svg>
-        </a>
-      </div>
-
-      <!-- 说明卡 -->
-      <div class="zjh_ai_result">
-        <div class="zjh_ai_result_title">
-          <svg class="zj_ic zj_ic_sm"><use href="#zj-lock"/></svg>安全提示
-        </div>
-        <div class="zjh_ai_compare_text">
-          API Key 仅保存在服务端 <code class="zjh_ai_inlinecode">backend/.env</code>，
-          浏览器端不含任何密钥；前端仅通过 <code class="zjh_ai_inlinecode">/api/ai/*</code>
-          与自建 Express 中间层通信，由后端携带密钥转发至大模型平台。
-        </div>
-      </div>
-    </main>
-  </div>
 </div>
 
-<script src="../js/common.js"></script>
-<script src="js/ai-common.js"></script>
-<script>
-/* ============================================================
- * 功能名称：AI 智能中心导航页脚本
- * 作用：读取后端健康检查与平台信息，展示服务状态
- * ============================================================ */
-(function () {
-  'use strict';
-  var ai = window.aiCommon;
-
-  function setText(id, value) {
-    var el = document.getElementById(id);
-    if (el) { el.textContent = value; }
-  }
-
-  /* 读取平台列表并填充下拉框 */
-  ai.loadPlatforms(function (data) {
-    var select = document.getElementById('zjh_ai_platform_select');
-    var html = '';
-    (data.platforms || []).forEach(function (p) {
-      html += '<option value="' + p.code + '">' + ai.escapeHTML(p.name + ' · ' + p.model) + '</option>';
-    });
-    select.innerHTML = html;
-    if (data.current && data.current.code) { select.value = data.current.code; }
-
-    setText('zjh_ai_status_model',
-      (data.current && data.current.model ? data.current.model : '未配置') +
-      '（' + (data.current && data.current.name ? data.current.name : '—') + '）');
-    setText('zjh_ai_status_ctx',
-      'Token 预算 ' + data.contextBudget + '，保留最近 ' + data.keepRounds + ' 轮原文');
-
-    /* 后端连通性 */
-    fetch(ai.BASE + '/api/health')
-      .then(function (r) { return r.json(); })
-      .then(function (json) {
-        setText('zjh_ai_status_backend', json.code === 0 ? '已连接（端口 ' + (location.port || '8904') + '）' : '异常');
-        setText('zjh_ai_status_db', json.data && json.data.db === 'connected' ? 'MySQL 已连接' : '未连接（会话不落库）');
-      })
-      .catch(function () {
-        setText('zjh_ai_status_backend', '未连接，请先启动 node backend/server.js');
-        setText('zjh_ai_status_db', '未知');
-      });
-  });
-})();
-</script>
+<script src="js/common.js"></script>
+<script src="js/index.js"></script>
 </body>
 </html>

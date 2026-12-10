@@ -1,5 +1,5 @@
 /* ============================================================
- * 有谱么 APP 复刻 · 数据库连接模块
+ * 有谱么 APP 复刻 · 数据库连接配置（config 层）
  * 姓名：张敬恒  学号：24001010904  课程：高级网页设计 I  时间：2026-12-10
  * 说明：使用 mysql2 连接池，凭据一律从 .env 读取，禁止硬编码
  * ============================================================ */
@@ -90,11 +90,11 @@ async function init() {
 
 /* ============================================================
  * 功能名称：确保表结构存在
- * 作用：按 db/schema.sql 中的建表语句逐条执行
+ * 作用：按 scripts/schema.sql 中的建表语句逐条执行
  * 关键实现思路：按分号切分语句并逐条 await，兼容多语句 SQL 文件
  * ============================================================ */
 async function ensureSchema() {
-  const sqlPath = path.join(__dirname, 'schema.sql');
+  const sqlPath = path.join(__dirname, '..', 'scripts', 'schema.sql');
   if (!fs.existsSync(sqlPath)) { return; }
   const raw = fs.readFileSync(sqlPath, 'utf8');
   const statements = splitSqlStatements(raw);
@@ -122,7 +122,7 @@ async function ensureSchema() {
  * 关键实现思路：执行 ALTER TABLE，重复字段错误（1060）直接忽略
  * ============================================================ */
 async function ensureColumns() {
-  const migrations = require('./migrations');
+  const migrations = require('../scripts/migrations');
   for (const sql of migrations) {
     try {
       await query(sql);

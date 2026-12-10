@@ -1,14 +1,14 @@
 {
   "name": "youpume-llm-backend",
   "version": "1.0.0",
-  "description": "有谱么 APP 复刻 · LLM 应用设计后端中间层（张敬恒 24001010904）",
-  "main": "server.js",
+  "description": "有谱么 APP 复刻 · LLM 应用设计后端中间层（张敬恒 24001010904）· 分层结构",
+  "main": "app.js",
   "scripts": {
-    "start": "node server.js",
-    "dev": "node server.js",
-    "init-db": "node db/init-db.js",
-    "init-catalog": "node db/seed-catalog.js --force",
-    "export-sql": "node db/export-sql.js"
+    "start": "node app.js",
+    "dev": "node app.js",
+    "init-db": "node scripts/init-db.js",
+    "init-catalog": "node scripts/seed-catalog.js --force",
+    "export-sql": "node scripts/export-sql.js"
   },
   "keywords": [
     "llm",

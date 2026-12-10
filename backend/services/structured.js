@@ -241,7 +241,7 @@ async function analyze(text, options) {
  * 作用：把结构化结果写入 zjh_review_result
  * ============================================================ */
 async function saveResult(sourceText, result, rawOutput, retryCount) {
-  const db = require('../db');
+  const db = require('../config/db');
   if (!db.isReady()) { return; }
   try {
     await db.query(
@@ -269,7 +269,7 @@ async function saveResult(sourceText, result, rawOutput, retryCount) {
  * 作用：返回最近的 N 条分析记录，用于前端历史列表
  * ============================================================ */
 async function listResults(limit) {
-  const db = require('../db');
+  const db = require('../config/db');
   if (!db.isReady()) { return []; }
   return db.query(
     'SELECT id, source_text, sentiment, confidence, aspects, entities, summary, need_review, retry_count, created_at ' +

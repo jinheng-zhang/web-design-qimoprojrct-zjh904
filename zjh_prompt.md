@@ -60,3 +60,24 @@
 | 文件头注释补「时间」 | `css/admin.css`、`js/song.js` 等 8 个文件 | 全站 HTML/CSS/JS 头部均含姓名 + 学号 + 时间 |
 | 全站统一姓名全拼 CSS | 新增 `css/zhangjingheng.css`，`song.css`/`admin.css` 改名 | 18 个前台页面只引用 `css/zhangjingheng.css`，其余样式文件以姓名全拼开头 |
 | 鉴权中间件响应补 message 字段 | `backend/services/auth.js` | 401/403 响应同时含 `message` 与 `msg`，与统一响应格式一致 |
+
+2026-12-10 14:27 | 我所课堂记录的代码模块的结构，把我的代码进行分类，进行重组。把大小模块的代码模块优化。（附 5 张课堂 IDE 截图：backend 下 scripts / services / utils / config / controllers / middleware / models / routes 分层，frontend 下 css / images / js / 页面，routes/gj_api.js 统一聚合路由，.env 集中配置） | DeepSeek-V4.1-Flash
+
+---
+
+## 本轮产出与修改（2026-12-10，对应上一条提示词）
+
+| 修改项 | 处理方式 | 涉及文件 |
+| --- | --- | --- |
+| 前端统一收口 | 19 个页面 + css / js / data / assets 全部迁入 `frontend/`，页面内相对路径不变，AI 页面原先的 `../` 引用改为同级 | `frontend/**` |
+| AI 导航页改名 | 原 `frontend/index.html` 与首页同名，改为 `ai.html`，返回链接指向真正首页 | `frontend/ai.html` |
+| 后端入口瘦身 | 原 132 行 `server.js` 只保留装配逻辑，日志 / 404 / 异常拆成中间件 | `backend/app.js`、`middleware/requestLog.js`、`middleware/error.js` |
+| 配置层独立 | 端口与目录常量、连接池、建表与迁移从 `db/` 提到 `config/` | `config/index.js`、`config/db.js` |
+| 路由按域拆分 | 原 1154 行 `routes/business.js` 拆成 content / auth / admin 三个路由文件 + `routes/index.js` 总入口 | `routes/*.js` |
+| 控制器按实体拆分 | 每个实体一个小文件，只做校验与响应 | `controllers/*.js`（7 个） |
+| SQL 下沉到模型 | 8 个 `*Model.js`，一表一文件；控制器不再出现 `db.query` | `models/*.js` |
+| 鉴权职责分离 | 密码与令牌留在 services，`requireAuth / requireAdmin` 移到 middleware | `services/auth.js`、`middleware/auth.js` |
+| 工具函数收敛 | `ok / fail`、分页、文本截断、账号脱敏从业务文件移到 utils | `utils/response.js`、`utils/helper.js` |
+| 运维脚本归位 | 初始化、种子、导出、迁移、建表 SQL 统一放 `scripts/`，npm 脚本同步改路径 | `scripts/*.js`、`package.json` |
+| 导出文件落项目内 | 导出 SQL 从上一级目录改为项目根目录，重新导出 14 表 343 行并重建校验 | `24001010904-张敬恒.sql` |
+| 回归验证 | 53 个接口逐条实测（前台 7 + 后台四实体增删改查 + 账号五条链路），23 个页面 0 控制台错误、0 资源 404 | — |

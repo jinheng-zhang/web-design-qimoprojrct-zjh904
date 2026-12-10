@@ -17,7 +17,7 @@ const path = require('path');
 const mysql = require('mysql2/promise');
 const auth = require('../services/auth');
 
-const DATA_DIR = path.join(__dirname, '..', '..', 'data');
+const DATA_DIR = path.join(__dirname, '..', '..', 'frontend', 'data');
 
 function readJSON(name) {
   const file = path.join(DATA_DIR, name);

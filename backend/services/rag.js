@@ -8,7 +8,7 @@
 
 const fs = require('fs');
 const path = require('path');
-const db = require('../db');
+const db = require('../config/db');
 
 /* 上传目录 */
 const UPLOAD_DIR = path.join(__dirname, '..', 'uploads');

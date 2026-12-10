@@ -751,12 +751,12 @@ curl -X POST http://localhost:8904/api/knowledge/upload \
 
 | 路径 | 对应本地文件 | 响应 data |
 | --- | --- | --- |
-| `GET /api/categories` | `data/categories.json` | `{ instruments[], chords[] }` |
-| `GET /api/artists` | `data/artists.json` | `{ artists[], groups[] }` |
-| `GET /api/banners` | `data/banners.json` | `{ banners[] }` |
-| `GET /api/ranking` | `data/ranking.json` | `{ hotSongs[], practiceUsers[], collectSongs[] }` |
-| `GET /api/user/profile` | `data/user.json` | `{ profile, practiceLog[], beansLog[] }` |
-| `GET /api/practice` | `data/practice.json` | 练琴统计对象 |
+| `GET /api/categories` | `frontend/data/categories.json` | `{ instruments[], chords[] }` |
+| `GET /api/artists` | `frontend/data/artists.json` | `{ artists[], groups[] }` |
+| `GET /api/banners` | `frontend/data/banners.json` | `{ banners[] }` |
+| `GET /api/ranking` | `frontend/data/ranking.json` | `{ hotSongs[], practiceUsers[], collectSongs[] }` |
+| `GET /api/user/profile` | `frontend/data/user.json` | `{ profile, practiceLog[], beansLog[] }` |
+| `GET /api/practice` | `frontend/data/practice.json` | 练琴统计对象 |
 
 说明：结构与本地 JSON 完全一致，因此前端 `fetchJSON()` 可在接口与静态文件之间无缝切换。
 
@@ -977,7 +977,7 @@ curl -X POST http://localhost:8904/api/knowledge/upload \
 
 - 仅返回 `status=1` 的上架曲谱；排序规则为「曲名以关键词开头优先，其次按浏览量倒序」。
 - 关键词为空返回 `400` / `code=4001`「请输入搜索关键词」。
-- 前端 `js/search.js` 优先调用本接口，接口不可用（静态托管、`file://`）时自动回退本地 JSON 过滤，两种路径渲染结构一致。
+- 前端 `frontend/js/search.js` 优先调用本接口，接口不可用（静态托管、`file://`）时自动回退本地 JSON 过滤，两种路径渲染结构一致。
 
 修改时间：2026-12-10
 

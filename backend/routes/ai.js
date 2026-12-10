@@ -14,7 +14,7 @@ const prompts = require('../services/prompt');
 const contextService = require('../services/context');
 const structured = require('../services/structured');
 const rag = require('../services/rag');
-const db = require('../db');
+const db = require('../config/db');
 
 /* ============================================================
  * 功能名称：获取可用模型平台

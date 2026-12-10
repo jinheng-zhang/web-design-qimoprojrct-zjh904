@@ -22,7 +22,7 @@ mysql -uroot -p < db/schema.sql
 #    DB_NAME=youpume_llm
 ```
 
-表结构与全部测试数据同时保存在 `backend/db/schema.sql`，直接执行该文件即可完成初始化。
+表结构与全部测试数据同时保存在 `backend/scripts/schema.sql`，直接执行该文件即可完成初始化。
 
 ## 二、表结构总览
 
@@ -39,13 +39,13 @@ mysql -uroot -p < db/schema.sql
 
 | 表名 | 说明 | 数据来源 | 条数 |
 | --- | --- | --- | --- |
-| `zjh_song` | 曲谱表，`payload` 存完整曲谱对象 | `data/songs.json` | 16 |
+| `zjh_song` | 曲谱表，`payload` 存完整曲谱对象 | `frontend/data/songs.json` | 16 |
 | `zjh_user` | 用户表，scrypt 密码哈希、角色与状态 | 榜单 + 演示账号 | 10 |
 | `zjh_auth_token` | 登录令牌表，7 天过期 | 登录时写入 | 动态 |
-| `zjh_post` | 社区动态表，`payload` 存评论数组 | `data/community.json` | 6 |
+| `zjh_post` | 社区动态表，`payload` 存评论数组 | `frontend/data/community.json` | 6 |
 | `zjh_favorite` | 收藏表，用户+曲谱唯一 | 演示账号预置 | 4 |
-| `zjh_bean_log` | 谱豆流水表 | `data/user.json` | 8 |
-| `zjh_content_block` | 结构数据块（分类/歌手/轮播/榜单/资料/练琴/热搜） | `data/*.json` | 7 |
+| `zjh_bean_log` | 谱豆流水表 | `frontend/data/user.json` | 8 |
+| `zjh_content_block` | 结构数据块（分类/歌手/轮播/榜单/资料/练琴/热搜） | `frontend/data/*.json` | 7 |
 | `zjh_verify_code` | 验证码表（6 位码、5 分钟有效、用后置 used） | 发送验证码时写入 | 动态 |
 
 > 合计 14 张表（AI 6 张 + 业务 8 张）。`zjh_user` 于 2026-12-10 补充
@@ -293,7 +293,7 @@ GROUP BY s.id, s.title ORDER BY s.id;
 
 ## 六、后端自动建表说明
 
-`backend/server.js` 启动时会自动执行 `backend/db/schema.sql` 中的建表语句
+`backend/app.js` 启动时会自动执行 `backend/scripts/schema.sql` 中的建表语句
 （`CREATE TABLE IF NOT EXISTS` 幂等执行），因此即使数据库为空也能自动创建表结构。
 测试数据需通过本文件的 INSERT 语句或页面「知识库上传」功能产生。
 
@@ -460,11 +460,11 @@ npm run init-catalog
 
 导入脚本 `db/seed-catalog.js` 的行为：
 
-1. 读取 `data/songs.json` → `zjh_song`（完整对象写入 `payload`）；
-2. 读取 `data/community.json` → `zjh_post`（评论数组写入 `payload`）；
-3. 读取 `data/ranking.json` 的练琴榜 → `zjh_user`（练琴榜账号无密码，不可登录）；
+1. 读取 `frontend/data/songs.json` → `zjh_song`（完整对象写入 `payload`）；
+2. 读取 `frontend/data/community.json` → `zjh_post`（评论数组写入 `payload`）；
+3. 读取 `frontend/data/ranking.json` 的练琴榜 → `zjh_user`（练琴榜账号无密码，不可登录）；
 4. 写入管理员 `admin / zjh@904` 与演示账号 `24001010904 / zjh123456`；
-5. `data/user.json` 的谱豆记录 → `zjh_bean_log`，并预置 4 条收藏；
+5. `frontend/data/user.json` 的谱豆记录 → `zjh_bean_log`，并预置 4 条收藏；
 6. 其余 JSON 整块写入 `zjh_content_block`（键：categories / artists / banners / ranking / user / practice / songs_meta）。
 
 > 安全说明：本文件不记录任何明文密码的哈希值；`admin / zjh@904` 仅为课程演示账号，
@@ -505,7 +505,7 @@ GROUP BY d ORDER BY d;
 
 ## 附：数据库导出与一键重建（2026-12-10 新增）
 
-提交要求除本文件外还需一份可直接执行的导出文件。导出脚本已随项目提供：
+提交要求除本文件外还需一份可直接执行的导出文件。导出脚本已随项目提供（2026-12-10 重组后位于 `backend/scripts/`）：
 
 ```bash
 cd backend
@@ -513,7 +513,7 @@ npm run export-sql        # 等价于 node db/export-sql.js
 # 输出：项目上一级目录/24001010904-张敬恒.sql（建表 + 全部测试数据，含 DROP TABLE IF EXISTS）
 ```
 
-导出实测结果：**14 张表 / 344 行数据**，在临时库 `youpume_verify` 中重建后表数与行数一致，
+导出实测结果：**14 张表 / 343 行数据**，在临时库 `youpume_verify` 中重建后表数与行数一致，
 中文与 JSON 字段（`zjh_song.payload`）均正常，可用于答辩现场演示「按导出文件重建数据库」。
 
 | 表 | 行数 | 表 | 行数 |
@@ -521,7 +521,7 @@ npm run export-sql        # 等价于 node db/export-sql.js
 | `zjh_song` | 16 | `zjh_user` | 10 |
 | `zjh_post` | 6 | `zjh_bean_log` | 8 |
 | `zjh_favorite` | 4 | `zjh_content_block` | 7 |
-| `zjh_auth_token` | 6 | `zjh_verify_code` | 5 |
+| `zjh_auth_token` | 6 | `zjh_verify_code` | 0（运行期临时表，用后即弃） |
 | `zjh_ai_session` | 43 | `zjh_ai_message` | 111 |
 | `zjh_kb_document` | 40 | `zjh_kb_chunk` | 40 |
 | `zjh_review_result` | 40 | `zjh_ai_platform` | 8 |

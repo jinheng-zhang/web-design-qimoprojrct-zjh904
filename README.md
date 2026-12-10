@@ -13,7 +13,7 @@
 
 | 模块 | 页面 | 能力 |
 | --- | --- | --- |
-| AI 智能中心 | `frontend/index.html` | 服务状态检测、模型平台切换、统一导航入口 |
+| AI 智能中心 | `frontend/ai.html` | 服务状态检测、模型平台切换、统一导航入口 |
 | AI 曲谱助手 | `frontend/ai-chat.html` | 多轮对话、历史会话增删改查、历史回放、上下文 Token 预算与压缩、在线客服人设、Markdown 与代码块渲染、Enter 发送 / Shift+Enter 换行、请求中断 |
 | 曲谱知识库 | `frontend/ai-knowledge.html` | 文件上传（拖拽）、文本解析、分块切分、关键词向量化入库、Top-K 检索、带引用来源的知识库问答、文档删除 |
 | 评论情感分析 | `frontend/ai-review.html` | 评论转结构化 JSON（情感极性 / 置信度 / 维度 / 实体 / 摘要 / 人工复核标记）、字段校验、失败重试与兜底、提示词对比实验 |
@@ -96,7 +96,7 @@ npm run init-db
 
 ```bash
 # 方式二：手工执行 SQL（注意指定 utf8mb4，否则中文会乱码）
-mysql -uroot -p --default-character-set=utf8mb4 < backend/db/schema.sql
+mysql -uroot -p --default-character-set=utf8mb4 < backend/scripts/schema.sql
 ```
 
 该脚本创建 **13** 张表，分两部分：
@@ -104,7 +104,7 @@ mysql -uroot -p --default-character-set=utf8mb4 < backend/db/schema.sql
 - LLM 应用（6 张）：`zjh_ai_session`、`zjh_ai_message`、`zjh_kb_document`、`zjh_kb_chunk`、
   `zjh_review_result`、`zjh_ai_platform`，每张表插入不少于 8 条真实业务测试数据。
 - 三级项目业务（7 张）：`zjh_song`、`zjh_user`、`zjh_auth_token`、`zjh_post`、`zjh_favorite`、
-  `zjh_bean_log`、`zjh_content_block`，由 `db/seed-catalog.js` 从 `data/*.json` 幂等导入。
+  `zjh_bean_log`、`zjh_content_block`，由 `db/seed-catalog.js` 从 `frontend/data/*.json` 幂等导入。
 
 后端启动时也会自动执行建表语句（幂等），但测试数据需通过上述方式导入。
 只想重置业务数据时，可单独执行 `npm run init-catalog`。
@@ -126,7 +126,7 @@ npm start
  模型名称   : deepseek-ai/DeepSeek-V4-Flash
  数据库     : 已连接 youpume_llm
  静态页面   : http://localhost:8904/index.html
- AI 导航页  : http://localhost:8904/frontend/index.html
+ AI 导航页  : http://localhost:8904/ai.html
 ============================================================
 ```
 
@@ -136,7 +136,7 @@ npm start
 | --- | --- |
 | `http://localhost:8904/index.html` | 有谱么首页（三级项目 19 个页面） |
 | `http://localhost:8904/mine.html` | 我的页面（含「AI 智能中心」入口） |
-| `http://localhost:8904/frontend/index.html` | AI 智能中心（推荐入口） |
+| `http://localhost:8904/ai.html` | AI 智能中心（推荐入口） |
 
 > 未配置 API Key 时后端自动进入 **Mock 模式**，返回本地构造的回答，
 > 保证页面与流程可完整演示；填入 Key 并重启后即为真实模型调用。
@@ -161,7 +161,7 @@ npm start
 | `zjh_prompt.md` | 提示词记录：`时间 \| 提示词全文 \| 大模型名称` |
 | `zjh_interface.md` | 接口文档：53 个接口（AI 18 + 业务 35），含路径、方法、请求参数与响应 JSON 示例 |
 | `zjh_database.md` | 数据库文档：建表 SQL + 每表 ≥8 条测试数据，可据此完整重建数据库 |
-| `24001010904-张敬恒.sql` | 数据库导出文件（14 张表 / 344 行），位于项目上一级目录，由 `npm run export-sql` 生成 |
+| `24001010904-张敬恒.sql` | 数据库导出文件（14 张表 / 343 行），位于项目根目录，由 `npm run export-sql` 生成，实测可完整重建 |
 
 ---
 
@@ -171,13 +171,13 @@ npm start
 
 | 能力 | 实现 | 相关文件 |
 | --- | --- | --- |
-| 曲谱 REST 接口 | 列表/详情/增删改查/上下架，支持关键词、状态、分页 | `backend/routes/business.js` |
+| 曲谱 REST 接口 | 列表/详情/增删改查/上下架，支持关键词、状态、分页 | `backend/routes/`（content / auth / admin 三个路由） |
 | 注册登录 | scrypt 加盐密码、7 天令牌、Bearer 校验、禁用即失效 | `backend/services/auth.js` |
 | 后台统计 | 曲谱/用户/动态/收藏聚合 + 图表数据 | `GET /api/admin/stats` |
-| 业务数据表 | 曲谱、用户、令牌、动态、收藏、谱豆、内容块 | `backend/db/schema.sql` |
-| 数据导入 | 从 `data/*.json` 幂等导入，启动自动补齐 | `backend/db/seed-catalog.js` |
-| 前端接口层 | 自动探测接口，失败回退本地 JSON | `js/common.js` |
-| Canvas 图表 | 柱状/折线/环形，无第三方库 | `js/zjh_chart.js` |
+| 业务数据表 | 曲谱、用户、令牌、动态、收藏、谱豆、内容块 | `backend/scripts/schema.sql` |
+| 数据导入 | 从 `frontend/data/*.json` 幂等导入，启动自动补齐 | `backend/scripts/seed-catalog.js` |
+| 前端接口层 | 自动探测接口，失败回退本地 JSON | `frontend/js/common.js` |
+| Canvas 图表 | 柱状/折线/环形，无第三方库 | `frontend/js/zjh_chart.js` |
 
 启动后即可用 `admin / zjh@904` 进入 `admin.html`；接口文档见 `zjh_interface.md`，表结构见 `zjh_database.md`。
 
@@ -220,39 +220,85 @@ npm start
 ## 三、技术架构
 
 ```
-youpume/
-├── index.html 等 19 个页面        # 纯原生 HTML5，语义化标签
-├── css/
-│   ├── zhangjingheng.css          # 全站唯一入口（姓名全拼命名），@import 组合下面两个模块
-│   ├── base.css                   # 设计变量、手机外壳、状态栏（灵动岛）、TabBar、通用组件、动画三件套
-│   ├── pages.css                  # 各业务页面样式（含登录/注册双模式）
-│   ├── zhangjingheng-song.css     # 曲谱详情页（和弦排版、控制条、滚屏）
-│   └── zhangjingheng-admin.css    # 后台管理页（登录闸门、图表、弹窗、分页）
-├── js/
-│   ├── common.js                  # SVG 图标库、接口层与静态回退、登录态、Toast、本地存储、指板图渲染
-│   ├── zjh_chart.js               # 原生 Canvas 图表（柱状/折线/环形，含动画与自适应）
-│   └── 各页面脚本                  # 每页独立 IIFE，函数命名语义化
-├── data/
-│   ├── songs.json                 # 16 首曲谱（段落/和弦/歌词结构化数据，含 scoreVersions 上传者版本数据）
-│   ├── banners.json               # 轮播图接口
-│   ├── categories.json            # 乐器分类 + 常用和弦指法
-│   ├── ranking.json               # 三类榜单接口
-│   ├── community.json             # 社区动态接口
-│   ├── artists.json               # 热门歌手接口（艺人分类 chips 分组 + 周杰伦 630 歌曲 · 4185 曲谱等）
-│   ├── practice.json              # 练琴记录接口（当月 105 分钟、3 个打卡日、练习排名）
-│   └── user.json                  # 用户资料（昵称 Hengx1ng、所在地、Pu龄）/练琴记录/谱豆流水接口
-├── assets/
-│   └── images/                    # 本地 SVG：logo、8 张封面、6 个头像（均不含文字）
+youpume/                                 # 项目根目录（独立仓库）
+├── frontend/                            # 前端：23 个页面 + 样式 + 脚本 + 图片 + 静态数据
+│   ├── index.html                       # 首页（发现）
+│   ├── song.html 等 22 个页面            # 列表 / 详情 / 搜索 / 收藏 / 社区 / 练琴 / 我的 / 登录注册 / 后台 / AI 四页
+│   ├── css/
+│   │   ├── zhangjingheng.css            # 全站唯一入口（姓名全拼），@import 基础与页面两个模块
+│   │   ├── base.css                     # 设计变量、手机外壳、状态栏（灵动岛）、TabBar、通用组件、动画三件套
+│   │   ├── pages.css                    # 各业务页面样式（含登录 / 注册双模式）
+│   │   ├── zhangjingheng-song.css       # 曲谱详情页（和弦排版、控制条、滚屏）
+│   │   ├── zhangjingheng-admin.css      # 后台管理页（登录闸门、图表、弹窗、分页）
+│   │   └── ai.css                       # AI 三页样式
+│   ├── js/
+│   │   ├── common.js                    # 图标库、接口层与静态回退、登录态、Toast、本地存储、指板图
+│   │   ├── zjh_chart.js                 # 原生 Canvas 图表（柱状 / 折线 / 环形，含动画与自适应）
+│   │   ├── admin.js / song.js 等         # 每页独立 IIFE
+│   │   └── ai-chat.js / ai-knowledge.js  # AI 页面脚本
+│   ├── data/                            # 8 份静态 JSON，接口不可用时自动回退
+│   └── assets/images/                   # 本地 SVG：logo、8 张封面、6 个头像（均不含文字）
+├── backend/                             # 后端：按 config → routes → controllers → models → services 分层
+│   ├── app.js                           # 入口：跨域 → 请求体 → 日志 → 静态资源 → 路由 → 404/错误 → 启动
+│   ├── config/
+│   │   ├── index.js                     # 端口与目录常量（唯一路径来源）
+│   │   └── db.js                        # MySQL 连接池、query、启动建表与字段迁移
+│   ├── routes/                          # 只写「路径 → 控制器」
+│   │   ├── index.js                     # 接口总入口：内容 / 账号 / 后台 / AI 四个模块
+│   │   ├── content.js                   # 结构数据块、社区、曲谱、搜索
+│   │   ├── auth.js                      # 注册登录、验证码、微信、我的资料与设备
+│   │   ├── admin.js                     # 统计 + 曲谱 / 用户 / 动态 / 谱豆四个实体
+│   │   └── ai.js / knowledge.js / session.js
+│   ├── controllers/                     # 取参数、校验、组织响应（每个实体一个小文件）
+│   │   ├── contentController.js         # 前台内容
+│   │   ├── authController.js            # 账号体系
+│   │   ├── adminSongController.js       # 后台曲谱
+│   │   ├── adminUserController.js       # 后台用户
+│   │   ├── adminPostController.js       # 后台动态
+│   │   ├── adminBeanController.js       # 后台谱豆
+│   │   └── statsController.js           # 仪表盘统计
+│   ├── models/                          # 只写 SQL 与行结构转换
+│   │   ├── songModel.js                 # zjh_song：列表 / 详情 / 搜索 / 增删改查 / 上下架
+│   │   ├── userModel.js                 # zjh_user：查人 / 建号 / 改资料 / 后台增删改查
+│   │   ├── postModel.js                 # zjh_post：动态前台与后台
+│   │   ├── beanModel.js                 # zjh_bean_log：谱豆流水
+│   │   ├── tokenModel.js                # zjh_auth_token：签发 / 校验 / 吊销 / 设备
+│   │   ├── codeModel.js                 # zjh_verify_code：验证码
+│   │   ├── blockModel.js                # zjh_content_block：结构数据块
+│   │   └── statsModel.js                # 统计聚合与图表数据
+│   ├── middleware/                      # auth.js（requireAuth / requireAdmin）、requestLog.js、error.js
+│   ├── services/                        # auth.js（scrypt 密码 / 令牌）、llm.js、prompt.js、rag.js、structured.js、context.js
+│   ├── utils/                           # response.js（统一响应）、helper.js（文本 / 分页 / 账号脱敏）
+│   ├── scripts/                         # init-db.js、seed-catalog.js、export-sql.js、migrations.js、schema.sql
+│   ├── uploads/                         # 知识库上传文件
+│   ├── .env / .env.example              # 数据库与模型密钥（.env 不入库）
+│   └── package.json
+├── zjh_prompt.md / zjh_interface.md / zjh_database.md / zjh_AGENTS.md
+├── 24001010904-张敬恒.sql                # 数据库导出（建表 + 测试数据，可完整重建）
 └── README.md
-```
+**后端分层职责**（按课堂结构：controller / model / route / middleware 各管一件事）
+
+| 层 | 目录 | 只负责 | 不负责 |
+| --- | --- | --- | --- |
+| 入口 | `backend/app.js` | 装配中间件、静态资源、挂路由、启动 | 任何业务判断 |
+| 配置 | `backend/config/` | 端口、目录常量、连接池与建表 | 业务查询 |
+| 路由 | `backend/routes/` | 路径 → 控制器，挂鉴权中间件 | 参数校验与 SQL |
+| 控制器 | `backend/controllers/` | 取参数、校验、组织响应 | 拼 SQL |
+| 模型 | `backend/models/` | 单表 SQL 与行结构转换 | HTTP 状态与文案 |
+| 中间件 | `backend/middleware/` | 鉴权、日志、404 与异常 | 业务逻辑 |
+| 服务 | `backend/services/` | 密码哈希、令牌、大模型调度、RAG | 路由注册 |
+| 工具 | `backend/utils/` | 统一响应、分页、文本与脱敏 | 业务规则 |
+
+这样拆分后，每个文件只做一件事：改一个接口只需动「路由一行 + 控制器一个函数」，
+查一处 SQL 只需打开对应 `*Model.js`，答辩时按层次讲解也不会绕。
 
 **技术要点**
 
 - 零依赖：不适用任何第三方 CSS / JS 库（无 Bootstrap / jQuery / Vue / React / Tailwind），无 CDN、无网络字体、无网络图片；
 - 图标全部为手绘 SVG（`common.js` 内置图标库 + `<use>` 引用），封面/头像为本地 SVG 插画；
 - 数据层双通道：启动时探测 `/api/health`，后端在线则走 REST 接口（Express + MySQL），
-  离线或静态托管时自动回退 `data/*.json`，页面无需改代码即可在两种环境运行；
-- 后台图表为手写 Canvas（`js/zjh_chart.js`），数据全部来自 `/api/admin/stats` 的 SQL 聚合结果；
+  离线或静态托管时自动回退 `frontend/data/*.json`，页面无需改代码即可在两种环境运行；
+- 后台图表为手写 Canvas（`frontend/js/zjh_chart.js`），数据全部来自 `/api/admin/stats` 的 SQL 聚合结果；
 - 布局未使用 `<table>`，后台管理表格使用 div + CSS Grid 实现；
 - 命名规范：布局选择器统一 `zhangjingheng_` 前缀（如 `zhangjingheng_tabbar`），所有文件注释含完整学号姓名，页面 `<title>` 含学号姓名。
 
@@ -295,7 +341,7 @@ cd youpume/backend
 npm install            # 首次运行
 npm run init-db        # 建库 + 建表 + 导入业务数据（需要 MySQL 8.0）
 npm run export-sql     # 可选：导出 24001010904-张敬恒.sql（建表 + 全部测试数据）
-npm start              # 监听 8904
+npm start              # 等价 node app.js，监听 8904
 ```
 
 浏览器访问：
@@ -304,7 +350,7 @@ npm start              # 监听 8904
 | --- | --- |
 | <http://localhost:8904/index.html> | 有谱么前台首页 |
 | <http://localhost:8904/admin.html> | 后台管理（需管理员登录） |
-| <http://localhost:8904/frontend/index.html> | AI 智能中心 |
+| <http://localhost:8904/ai.html> | AI 智能中心（对话 / 知识库 / 评审三页入口） |
 
 课程演示账号：
 
@@ -316,11 +362,11 @@ npm start              # 监听 8904
 **方式二：静态服务器（无需后端）**
 
 ```bash
-cd youpume
+cd youpume/frontend
 python -m http.server 8080
 ```
 
-浏览器访问 <http://localhost:8080/index.html>。此时接口自动回退到 `data/*.json`，
+浏览器访问 <http://localhost:8080/index.html>。此时接口自动回退到 `frontend/data/*.json`，
 登录状态仅保存在浏览器，后台管理可点「离线只读预览」查看数据（写操作禁用）。
 
 **方式三：直接双击打开（受限）**
@@ -341,8 +387,8 @@ git push -u origin master
 
 ## 六、目录与命名规范说明
 
-- 首页统一为 `index.html`，图片统一置于 `assets/images/`，无中文目录与中文文件名；
-- 前台 18 个页面统一只引用一个外部样式 `css/zhangjingheng.css`（姓名全拼，按指导书要求），内部再 `@import` 基础与页面两个模块；
+- 前端页面统一放在 `frontend/`，首页为 `frontend/index.html`；图片统一置于 `frontend/assets/images/`，无中文目录与中文文件名；
+- 前台 18 个页面统一只引用一个外部样式 `frontend/css/zhangjingheng.css`（姓名全拼，按指导书要求），内部再 `@import` 基础与页面两个模块；
 - 布局选择器以姓名拼音 `zhangjingheng_` 开头（如 `zhangjingheng_phone`、`zhangjingheng_tabbar`、`zhangjingheng_songsec`）；
 - 每个 CSS / JS 文件头部注释均包含完整学号与姓名，每个页面 `<title>` 亦包含学号姓名；
 - 所有图片为本地 SVG，不含任何文字，避免「带文字的图」违规；

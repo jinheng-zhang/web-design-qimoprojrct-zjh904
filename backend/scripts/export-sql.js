@@ -64,7 +64,7 @@ function sqlValue(value) {
 
 async function main() {
   const target = process.argv[2]
-    || path.join(__dirname, '..', '..', '..', '24001010904-张敬恒.sql');
+    || path.join(__dirname, '..', '..', '24001010904-张敬恒.sql');
   const conn = await mysql.createConnection(cfg());
   const lines = [];
 

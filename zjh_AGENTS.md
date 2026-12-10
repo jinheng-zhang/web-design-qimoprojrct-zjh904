@@ -19,47 +19,48 @@
 
 ## 二、目录结构与技术栈
 
+> 2026-12-10 按课堂记录的模块结构重组：页面统一进 `frontend/`，后端按
+> config → routes → controllers → models → services / middleware / utils 分层。
+
 ```
 youpume/
-├── index.html 等 15 个页面      # 三级项目成果，保持不动
-├── css/  js/  data/  assets/   # 三级项目成果，保持不动
-├── frontend/                    # 本次新增：AI 前端
-│   ├── index.html               # AI 智能中心（导航页，必须在此追加新页面入口）
-│   ├── ai-chat.html             # AI 曲谱助手（多轮对话）
-│   ├── ai-knowledge.html        # 曲谱知识库（RAG）
-│   ├── ai-review.html           # 评论情感分析（Harness）
-│   ├── css/ai.css
-│   └── js/ai-common.js / ai-chat.js / ai-knowledge.js / ai-review.js
-├── backend/                     # 本次新增：Express 中间层
-│   ├── server.js                # 服务入口，静态托管 + 路由挂载
-│   ├── .env                     # 真实凭据，禁止提交（已在 .gitignore 中）
-│   ├── .env.example             # 环境变量模板
-│   ├── package.json
-│   ├── db/index.js              # mysql2 连接池
-│   ├── db/schema.sql            # 建表语句 + 测试数据
-│   ├── routes/ai.js             # /api/ai/*        聊天、知识库问答、情感分析、对比实验
-│   ├── routes/knowledge.js      # /api/knowledge/* 上传、文档列表、删除、检索测试
-│   ├── routes/session.js        # /api/session/*   会话增删改查、历史回放、压缩
-│   └── services/
-│       ├── llm.js               # OpenAI 兼容调用封装、平台切换、错误码映射
-│       ├── prompt.js            # 各场景 system prompt 与少样本示例
-│       ├── context.js           # Token 预算控制与历史压缩
-│       ├── rag.js               # 解析、切分、关键词向量化、Top-K 检索
-│       └── structured.js        # JSON 解析、字段校验、重试与兜底
-├── zjh_AGENTS.md                # 本文件（项目规则，zjh_ 前缀）
-├── AGENTS.md                    # 规则入口（仅指向本文件，便于工具自动读取）
-├── zjh_prompt.md                # 提示词记录（时间 | 提示词全文 | 大模型名称）
-├── zjh_interface.md             # 接口文档（53 个接口，含请求与响应示例）
-├── zjh_database.md              # 数据库文档（14 张表，可完整重建）
+├── frontend/                    # 全部页面与前端资源（静态根目录）
+│   ├── index.html               # 首页；其余 22 页（含后台 admin.html、AI 四页）
+│   ├── css/                     # zhangjingheng.css 为全站唯一入口，其余按层拆分子文件
+│   ├── js/                      # common.js 公共层 + 每页一个 IIFE 脚本
+│   ├── data/                    # 8 份静态 JSON，接口不可用时回退
+│   └── assets/images/           # 本地 SVG 图标、封面、头像
+├── backend/
+│   ├── app.js                   # 入口：中间件 → 静态资源 → 路由 → 404/错误 → 启动
+│   ├── config/                  # index.js 端口与目录常量；db.js 连接池、建表、迁移
+│   ├── routes/                  # index.js 总入口；content / auth / admin / ai / knowledge / session
+│   ├── controllers/             # 每个实体一个：content / auth / adminSong / adminUser / adminPost / adminBean / stats
+│   ├── models/                  # 每表一个：song / user / post / bean / token / code / block / stats
+│   ├── middleware/              # auth（requireAuth / requireAdmin）、requestLog、error
+│   ├── services/                # auth（scrypt 与令牌）、llm、prompt、rag、structured、context
+│   ├── utils/                   # response（统一响应）、helper（文本 / 分页 / 脱敏）
+│   ├── scripts/                 # init-db、seed-catalog、export-sql、migrations、schema.sql
+│   ├── uploads/                 # 知识库上传文件
+│   └── .env / .env.example / package.json
+├── zjh_prompt.md / zjh_interface.md / zjh_database.md / zjh_AGENTS.md
+├── 24001010904-张敬恒.sql        # 数据库导出（14 表，可完整重建）
 └── README.md
 ```
+
+**分层硬约束**
+
+- 路由文件只写「路径 → 控制器 + 中间件」，不得出现 SQL 与业务判断；
+- 控制器只做参数校验与响应组装，不得直接 `db.query`；
+- 模型层只写 SQL 与行结构转换，不得调用 `res`、不得返回 HTTP 状态；
+- 新增一张表 → 新增一个 `models/xxxModel.js`；新增一个业务域 → 路由 + 控制器各一个文件；
+- 共享能力（统一响应、分页、文本清洗）只放 `utils/`，禁止在多个控制器里复制粘贴。
 
 **技术栈约束**
 
 - 前端：仅原生 HTML / CSS / JavaScript，禁止第三方框架与 CDN 链接；复用三级项目的
-  `css/base.css` 设计变量与 `js/common.js` 公共能力（SVG 图标库、Toast、本地存储）
+  `frontend/css/zhangjingheng.css` 设计变量与 `frontend/js/common.js` 公共能力（SVG 图标库、Toast、本地存储）
 - 后端：Node.js + Express，RESTful 风格；所有接口以 `/api/` 为前缀；端口固定 **8904**
-  （学号后三位 904）；用 `express.static` 托管项目根目录与 `frontend/`
+  （学号后三位 904）；用 `express.static` 托管 `frontend/`（静态根目录）
 - 数据库：MySQL 8.0，凭据只写入 `backend/.env`（`DB_USER`、`DB_PASSWORD`、`DB_HOST`、
   `DB_PORT`、`DB_NAME`），不得出现在代码与本文件中；`.env` 必须加入 `.gitignore`
 - 依赖安装：`npm config set registry https://registry.npmmirror.com` 后 `npm i`
@@ -73,7 +74,7 @@ youpume/
   - 三级项目业务 8 张：`zjh_song`、`zjh_user`、`zjh_auth_token`、`zjh_post`、`zjh_favorite`、
     `zjh_bean_log`、`zjh_content_block`、`zjh_verify_code`
 - 三级项目既有类名 `zhangjingheng_` / `zj_` 属于历史代码，保持不变、不追溯改名
-- 前台 18 个页面统一只引用 `css/zhangjingheng.css`（姓名全拼，指导书约定），新增页面沿用该入口，
+- 前台 18 个页面统一只引用 `frontend/css/zhangjingheng.css`（姓名全拼，指导书约定），新增页面沿用该入口，
   不直接引用 base.css / pages.css；后台单独引用 base.css + zhangjingheng-admin.css
 - 每个新增文件头部包含注释块：
   `姓名：张敬恒 | 学号：24001010904 | 时间：yyyy-mm-dd | 大模型：{本次使用的大模型名称}`
@@ -116,7 +117,7 @@ youpume/
 
 ## 八、前端约定
 
-- 新建 HTML 页面后，必须在 `frontend/index.html` 中追加超链接入口
+- 新建 HTML 页面后，在 `frontend/index.html`（首页导航）或 `frontend/ai.html`（AI 导航）中追加入口
 - 任意页面之间的跳转不超过两次点击
 - 聊天页必须支持：Enter 发送、Shift+Enter 换行、加载状态、请求中断、
   Markdown 与代码块渲染、会话列表与历史回放
