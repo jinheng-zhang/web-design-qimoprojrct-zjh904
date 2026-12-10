@@ -1,6 +1,6 @@
 /* ============================================================
  * 有谱么 APP 一比一复刻 · 后台管理页样式
- * 姓名：张敬恒  学号：24001010904  课程：高级网页设计 I
+ * 姓名：张敬恒  学号：24001010904  课程：高级网页设计 I  时间：2026-12-10
  * 说明：后台管理为桌面端布局（侧边栏 + 内容区），与手机端复刻页形成完整站点
  * ============================================================ */
 
@@ -81,7 +81,7 @@
 .zhangjingheng_admin_thead.zj_cols_song, .zhangjingheng_admin_trow.zj_cols_song { grid-template-columns: 64px 2fr 1.2fr 1fr 0.8fr 0.9fr 1.2fr; }
 .zhangjingheng_admin_thead.zj_cols_user, .zhangjingheng_admin_trow.zj_cols_user { grid-template-columns: 2fr 1.4fr 1fr 1fr 1.2fr; }
 .zhangjingheng_admin_thead.zj_cols_post, .zhangjingheng_admin_trow.zj_cols_post { grid-template-columns: 2fr 1.4fr 1fr 0.8fr 1fr 1fr; }
-.zhangjingheng_admin_thead.zj_cols_bean, .zhangjingheng_admin_trow.zj_cols_bean { grid-template-columns: 1fr 2fr 1fr 1fr; }
+.zhangjingheng_admin_thead.zj_cols_bean, .zhangjingheng_admin_trow.zj_cols_bean { grid-template-columns: 1fr 2fr 0.8fr 0.9fr 1.3fr; }
 .zhangjingheng_admin_trow img.zhangjingheng_admin_cover { width: 44px; height: 44px; border-radius: 8px; object-fit: cover; }
 .zhangjingheng_admin_trow img.zhangjingheng_admin_avatar { width: 34px; height: 34px; border-radius: 50%; }
 .zhangjingheng_admin_trow_name { display: flex; align-items: center; gap: 10px; min-width: 0; }
@@ -233,6 +233,14 @@
   height: 36px; border-radius: 9px; padding: 0 11px;
   background: #f2f4f7; font-size: 13px; color: var(--zj-ink);
 }
+/* 动态正文等整行字段 */
+.zjh_form_grid label.zj_full { grid-column: 1 / -1; }
+.zjh_form_grid textarea {
+  border-radius: 9px; padding: 9px 11px; background: #f2f4f7;
+  font-size: 13px; color: var(--zj-ink); line-height: 1.6; resize: vertical;
+  font-family: inherit;
+}
+.zjh_form_grid input[readonly] { color: #8b9099; background: #eceff3; }
 .zjh_modal_tip { min-height: 16px; font-size: 12px; color: #cf4030; margin: 10px 0 4px; }
 .zjh_modal_ops { display: flex; justify-content: flex-end; gap: 10px; margin-top: 8px; }
 .zjh_modal_ops button {

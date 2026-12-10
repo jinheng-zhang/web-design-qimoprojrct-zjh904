@@ -43,3 +43,20 @@
 ---
 
 2026-12-10 14:05 | 按 4 张有谱么真机截图重做登录注册与个人信息页，并补齐服务端：登录入口改微信一键授权（粉紫柔光背景 + 头像昵称 + 绿色按钮 + 底部手机/Apple/QQ 圆形入口），新增「手机、邮箱登录」页（左对齐大标题、白色胶囊输入框、下一步按钮禁用态浅粉）与「创建账号」页（验证码输入 + 内嵌发送验证码按钮 + 60 秒倒计时，`?mode=login` 复用为验证码登录），保留账号密码登录作为管理员入口；个人信息页改为无「更多」按钮、浅底白卡、头像网格选择、设备列表与绑定状态；后端新增 `POST /api/auth/exists|send-code|login-code|wechat`、`GET|PUT /api/me/profile`、`GET /api/me/devices`、`DELETE /api/me`，`zjh_user` 补 location/gender/bio/wechat_openid/last_login_at 五个字段，新增 `zjh_verify_code` 表（共 14 张表），迁移语句抽到 `db/migrations.js` 供启动与初始化共用 | WorkBuddy (DeepSeek-V4.1-Flash)
+2026-12-10 14:05 | 对照《高级网页设计I 三级项目实验指导书》（20 项评分标准 + 附录 B 提交清单）与《三级项目报告2026》模板，逐项检查 youpume 项目是否达标：后台三个实体是否都有增删改查与搜索分页、文件头注释是否含姓名学号时间、全站是否统一一个姓名全拼 CSS、是否缺少数据库导出 SQL、记录文件是否都在根目录；缺什么补什么，最后给报告写作指引，先不填代码 | DeepSeek-V4.1-Flash
+
+---
+
+## 本轮产出与修改（2026-12-10，对应上一条提示词）
+
+| 修改项 | 涉及文件 | 验收方式 |
+| --- | --- | --- |
+| 后台用户实体补齐「新增 / 编辑」 | `backend/routes/business.js`、`js/admin.js`、`admin.html`、`css/admin.css` | 后台用户页新增「+ 新增用户」与「编辑」按钮，实测建号、改昵称与练琴时长、删除全部 200 |
+| 后台动态实体补齐「新增 / 编辑」 | 同上 | 新增动态后用搜索框能查到，编辑正文后列表即时刷新 |
+| 后台谱豆实体补齐「搜索 / 新增 / 编辑 / 删除」 | 同上（`GET/POST/PUT/DELETE /api/admin/beans`） | `keyword=练琴` 命中 3 条；补发 +20 后可改数量与状态、可删除 |
+| 接口文档补 8 个接口与实体矩阵 | `zjh_interface.md` | 总览表由 45 条扩到 53 条，新增第 46–53 节与附录对照表 |
+| 记录文件归位到根目录 | `zjh_interface.md`、`zjh_database.md`（原在 `backend/`） | 根目录同时存在提示词/接口/数据库三份记录文件 |
+| 补数据库导出 SQL | `backend/db/export-sql.js`、`backend/package.json` | `npm run export-sql` 生成 `24001010904-张敬恒.sql`（14 表 344 行），在临时库重建校验通过 |
+| 文件头注释补「时间」 | `css/admin.css`、`js/song.js` 等 8 个文件 | 全站 HTML/CSS/JS 头部均含姓名 + 学号 + 时间 |
+| 全站统一姓名全拼 CSS | 新增 `css/zhangjingheng.css`，`song.css`/`admin.css` 改名 | 18 个前台页面只引用 `css/zhangjingheng.css`，其余样式文件以姓名全拼开头 |
+| 鉴权中间件响应补 message 字段 | `backend/services/auth.js` | 401/403 响应同时含 `message` 与 `msg`，与统一响应格式一致 |

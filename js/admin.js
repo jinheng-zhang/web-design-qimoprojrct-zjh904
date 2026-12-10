@@ -26,9 +26,9 @@
   var PANEL_TITLES = {
     overview: ['数据概览', '有谱么 APP 复刻 · 运营数据面板'],
     songs: ['曲谱管理', '新增、编辑、上下架与删除，实时同步前台'],
-    users: ['用户管理', '账号状态与练琴数据，禁用后令牌立即失效'],
-    posts: ['社区管理', '动态审核：隐藏、置顶与删除'],
-    beans: ['谱豆流水', '签到、练琴、分享产生的谱豆记录']
+    users: ['用户管理', '新增、编辑、禁用与删除，覆盖前台昵称与练琴数据'],
+    posts: ['社区管理', '新增、编辑、隐藏、置顶与删除，同步前台社区页'],
+    beans: ['谱豆流水', '发放、编辑、撤销与删除，按用户与动作检索']
   };
 
   /* ============================================================
@@ -124,7 +124,10 @@
       : '离线预览';
     yoopu.$('#zjh_offline_banner').hidden = online;
     /* 离线只读：禁用所有写入口 */
-    yoopu.$('#zjh_song_add').disabled = !online;
+    ['#zjh_song_add', '#zjh_user_add', '#zjh_post_add', '#zjh_bean_add'].forEach(function (sel) {
+      var btn = yoopu.$(sel);
+      if (btn) { btn.disabled = !online; }
+    });
 
     if (!bound) {
       bindNav();
@@ -132,7 +135,9 @@
       bindSongPanel();
       bindUserPanel();
       bindPostPanel();
+      bindBeanPanel();
       bindModal();
+      bindEntityModal();
       yoopu.$('#zjh_refresh').addEventListener('click', function () {
         loadStats();
         loadPanel(state.panel);
@@ -352,6 +357,7 @@
         '<span>' + yoopu.formatMinutes(user.minutes) + '</span>' +
         '<span>' + statusBadge(user.status, '正常', '已禁用') + '</span>' +
         '<div class="zhangjingheng_admin_ops">' +
+        '<button data-user-action="edit" data-id="' + user.id + '"' + disabled + '>编辑</button>' +
         '<button data-user-action="toggle" data-id="' + user.id + '"' + disabled + '>' +
         (user.status === 1 ? '禁用' : '启用') + '</button>' +
         '<button class="zj_danger" data-user-action="delete" data-id="' + user.id + '"' + disabled + '>删除</button>' +
@@ -364,6 +370,8 @@
         var id = Number(btn.dataset.id);
         var user = q.list.filter(function (item) { return item.id === id; })[0];
         if (!user) { return; }
+
+        if (btn.dataset.userAction === 'edit') { openEntity('users', user); return; }
 
         if (btn.dataset.userAction === 'toggle') {
           var next = user.status === 1 ? 0 : 1;
@@ -388,7 +396,10 @@
     });
   }
 
-  function bindUserPanel() { /* 事件在渲染时逐个绑定 */ }
+  function bindUserPanel() {
+    var addBtn = yoopu.$('#zjh_user_add');
+    if (addBtn) { addBtn.addEventListener('click', function () { openEntity('users', null); }); }
+  }
 
   /* ============================================================
    * 社区列表
@@ -420,6 +431,7 @@
         '<span>' + post.comments + '</span>' +
         '<span>' + fmtTime(post.createdAt) + '</span>' +
         '<div class="zhangjingheng_admin_ops">' +
+        '<button data-post-action="edit" data-id="' + post.id + '"' + disabled + '>编辑</button>' +
         '<button data-post-action="toggle" data-id="' + post.id + '"' + disabled + '>' +
         (post.status === 1 ? '隐藏' : '显示') + '</button>' +
         '<button data-post-action="pin" data-id="' + post.id + '"' + disabled + '>' +
@@ -435,6 +447,8 @@
         var post = q.list.filter(function (item) { return item.id === id; })[0];
         if (!post) { return; }
         var action = btn.dataset.postAction;
+
+        if (action === 'edit') { openEntity('posts', post); return; }
 
         if (action === 'delete') {
           if (!window.confirm('确定删除这条动态吗？')) { return; }
@@ -461,7 +475,10 @@
     });
   }
 
-  function bindPostPanel() { /* 事件在渲染时逐个绑定 */ }
+  function bindPostPanel() {
+    var addBtn = yoopu.$('#zjh_post_add');
+    if (addBtn) { addBtn.addEventListener('click', function () { openEntity('posts', null); }); }
+  }
 
   /* ============================================================
    * 谱豆流水
@@ -469,7 +486,9 @@
   function loadBeans() {
     var q = state.beans;
     if (!online) { renderOfflineBeans(); return; }
-    yoopu.api.request('admin/beans' + queryString({ page: q.page, pageSize: q.pageSize }))
+    yoopu.api.request('admin/beans' + queryString({
+      page: q.page, pageSize: q.pageSize, keyword: q.keyword
+    }))
       .then(function (data) {
         q.list = data.list;
         q.total = data.total;
@@ -481,6 +500,7 @@
 
   function renderBeans() {
     var q = state.beans;
+    var disabled = online ? '' : ' disabled';
     yoopu.$('#zhangjingheng_admin_beans').innerHTML = q.list.length ? q.list.map(function (log) {
       return '<div class="zhangjingheng_admin_trow zj_cols_bean">' +
         '<span>' + esc(log.nickname) + '</span>' +
@@ -488,9 +508,36 @@
         fmtTime(log.createdAt) + '</small></span>' +
         '<span style="color:' + (log.amount >= 0 ? '#2e7d32' : '#b52f24') + ';font-weight:700">' +
         (log.amount >= 0 ? '+' : '') + log.amount + '</span>' +
-        '<span class="zhangjingheng_admin_state zj_on">' + esc(log.status) + '</span></div>';
+        '<span class="zhangjingheng_admin_state zj_on">' + esc(log.status) + '</span>' +
+        '<div class="zhangjingheng_admin_ops">' +
+        '<button data-bean-action="edit" data-id="' + log.id + '"' + disabled + '>编辑</button>' +
+        '<button class="zj_danger" data-bean-action="delete" data-id="' + log.id + '"' + disabled + '>删除</button>' +
+        '</div></div>';
     }).join('') : emptyRow('zj_cols_bean', '暂无流水');
     yoopu.$('#zjh_bean_total').textContent = '共 ' + q.total + ' 条';
+
+    yoopu.$$('#zhangjingheng_admin_beans [data-bean-action]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var id = Number(btn.dataset.id);
+        var log = q.list.filter(function (item) { return item.id === id; })[0];
+        if (!log) { return; }
+
+        if (btn.dataset.beanAction === 'edit') { openEntity('beans', log); return; }
+
+        if (!window.confirm('确定删除这条谱豆流水吗？')) { return; }
+        yoopu.api.request('admin/beans/' + id, { method: 'DELETE' }).then(function () {
+          yoopu.toast('流水已删除');
+          if (q.list.length === 1 && q.page > 1) { q.page -= 1; }
+          loadBeans();
+          loadStats();
+        }).catch(handleError);
+      });
+    });
+  }
+
+  function bindBeanPanel() {
+    var addBtn = yoopu.$('#zjh_bean_add');
+    if (addBtn) { addBtn.addEventListener('click', function () { openEntity('beans', null); }); }
   }
 
   /* ============================================================
@@ -523,13 +570,14 @@
       var value = this.value.trim();
       clearTimeout(timer);
       timer = setTimeout(function () {
-        ['songs', 'users', 'posts'].forEach(function (key) {
+        ['songs', 'users', 'posts', 'beans'].forEach(function (key) {
           state[key].keyword = value;
           state[key].page = 1;
         });
         if (state.panel === 'songs') { loadSongs(); }
         else if (state.panel === 'users') { loadUsers(); }
         else if (state.panel === 'posts') { loadPosts(); }
+        else if (state.panel === 'beans') { loadBeans(); }
         else { loadSongs(); }
       }, 300);
     });
@@ -619,6 +667,173 @@
         btn.disabled = false;
         btn.textContent = '保存';
         modalTip(err.message || '保存失败');
+      });
+    });
+  }
+
+  /* ============================================================
+   * 用户 / 动态 / 谱豆：通用新增·编辑弹窗
+   * 说明：三个实体的字段数量不同，用同一套弹窗按类型动态生成表单，
+   *       提交时按类型走 POST（新增）或 PUT（编辑），复用后台鉴权接口
+   * ============================================================ */
+  var entityState = { type: 'users', id: null };
+
+  var ENTITY_BASE = {
+    users: { label: '用户', path: 'admin/users' },
+    posts: { label: '动态', path: 'admin/posts' },
+    beans: { label: '谱豆流水', path: 'admin/beans' }
+  };
+
+  var AVATAR_LIST = [
+    'assets/images/avatar-1.svg', 'assets/images/avatar-2.svg', 'assets/images/avatar-3.svg',
+    'assets/images/avatar-4.svg', 'assets/images/avatar-5.svg', 'assets/images/avatar-6.svg'
+  ];
+
+  function fieldText(field, label, value, options) {
+    var opt = options || {};
+    return '<label>' + label +
+      '<input data-field="' + field + '" type="' + (opt.type || 'text') + '"' +
+      (opt.placeholder ? ' placeholder="' + esc(opt.placeholder) + '"' : '') +
+      (opt.readonly ? ' readonly' : '') +
+      ' value="' + esc(value === undefined || value === null ? '' : value) + '"></label>';
+  }
+
+  function fieldArea(field, label, value, placeholder) {
+    return '<label class="zj_full">' + label +
+      '<textarea data-field="' + field + '" rows="3" maxlength="600" placeholder="' +
+      esc(placeholder || '') + '">' + esc(value || '') + '</textarea></label>';
+  }
+
+  function fieldPick(field, label, value, pairs) {
+    return '<label>' + label + '<select data-field="' + field + '">' + pairs.map(function (pair) {
+      return '<option value="' + pair[0] + '"' +
+        (String(value) === String(pair[0]) ? ' selected' : '') + '>' + pair[1] + '</option>';
+    }).join('') + '</select></label>';
+  }
+
+  var STATUS_PAIRS = [['1', '正常'], ['0', '禁用']];
+  var BEAN_STATUS_PAIRS = [['已完成', '已完成'], ['处理中', '处理中'], ['已撤销', '已撤销']];
+
+  function buildEntityFields(type, row) {
+    if (type === 'users') {
+      return fieldText('account', '账号 *', row ? row.account : '', {
+        readonly: !!row, placeholder: '手机号 / 邮箱 / 学号'
+      }) +
+        fieldText('nickname', '昵称 *', row ? row.nickname : '', { placeholder: '如 Hengx1ng' }) +
+        fieldPick('avatar', '头像', row ? row.avatar : AVATAR_LIST[0], AVATAR_LIST.map(function (src, i) {
+          return [src, '头像 ' + (i + 1)];
+        })) +
+        fieldText('instrument', '主修乐器', row ? row.instrument : '木吉他') +
+        fieldText('minutes', '累计练琴（分钟）', row ? row.minutes : 0, { type: 'number' }) +
+        fieldText('password', row ? '重置密码（留空不改）' : '初始密码（留空为 zjh123456）', '', {
+          type: 'password', placeholder: '至少 6 位'
+        }) +
+        fieldPick('status', '状态', row ? row.status : 1, STATUS_PAIRS);
+    }
+    if (type === 'posts') {
+      return fieldText('userName', '发布者', row ? row.userName : '后台运营') +
+        fieldText('topic', '话题', row ? row.topic : '推荐', { placeholder: '如 求谱 / 推荐' }) +
+        fieldArea('content', '正文 *', row ? row.content : '', '请输入动态正文，最多 600 字') +
+        fieldText('likes', '点赞数', row ? row.likes : 0, { type: 'number' }) +
+        fieldText('comments', '评论数', row ? row.comments : 0, { type: 'number' }) +
+        fieldPick('status', '状态', row ? row.status : 1, [['1', '显示'], ['0', '隐藏']]) +
+        fieldPick('pinned', '置顶', row ? row.pinned : 0, [['0', '普通'], ['1', '置顶']]);
+    }
+    return fieldText('account', '用户账号 / 昵称', row ? row.nickname : '', {
+      readonly: !!row, placeholder: '新增时填写，如 24001010904'
+    }) +
+      fieldText('action', '流水动作 *', row ? row.action : '', { placeholder: '如 每日练琴打卡 +10' }) +
+      fieldText('amount', '谱豆数量 *', row ? row.amount : 10, { type: 'number', placeholder: '正数为收入' }) +
+      fieldPick('status', '状态', row ? row.status : '已完成', BEAN_STATUS_PAIRS);
+  }
+
+  function openEntity(type, row) {
+    if (!online) { yoopu.toast('离线只读模式：启动 8904 后端后才能编辑'); return; }
+    entityState.type = type;
+    entityState.id = row ? row.id : null;
+    yoopu.$('#zjh_entity_title').textContent = (row ? '编辑' : '新增') + ENTITY_BASE[type].label;
+    yoopu.$('#zjh_entity_tip').textContent = '';
+    yoopu.$('#zjh_entity_fields').innerHTML = buildEntityFields(type, row);
+    yoopu.$('#zjh_entity_modal').hidden = false;
+    var first = yoopu.$('#zjh_entity_fields [data-field]');
+    if (first && !first.readOnly) { first.focus(); }
+  }
+
+  function closeEntity() {
+    yoopu.$('#zjh_entity_modal').hidden = true;
+    entityState.id = null;
+  }
+
+  function collectEntity() {
+    var body = {};
+    yoopu.$$('#zjh_entity_fields [data-field]').forEach(function (el) {
+      var key = el.dataset.field;
+      var value = String(el.value || '').trim();
+      if (key === 'minutes' || key === 'likes' || key === 'comments' || key === 'amount') {
+        body[key] = Number(value || 0);
+      } else if (value !== '' || key === 'password') {
+        body[key] = value;
+      }
+    });
+    return body;
+  }
+
+  function validateEntity(type, body) {
+    if (type === 'users') {
+      if (!body.account && !entityState.id) { return '账号不能为空'; }
+      if (body.account && !/^[0-9A-Za-z_@.\-]{4,60}$/.test(body.account)) {
+        return '账号需为 4–60 位字母、数字或 _ - @ . 组合';
+      }
+      if (!body.nickname) { return '昵称不能为空'; }
+      if (body.password && body.password.length < 6) { return '密码至少 6 位'; }
+      return '';
+    }
+    if (type === 'posts') {
+      return body.content ? '' : '动态正文不能为空';
+    }
+    if (!body.action) { return '流水动作不能为空'; }
+    if (!body.amount) { return '谱豆数量需为非 0 整数'; }
+    return '';
+  }
+
+  function bindEntityModal() {
+    yoopu.$$('#zjh_entity_modal [data-close]').forEach(function (el) {
+      el.addEventListener('click', closeEntity);
+    });
+    document.addEventListener('keydown', function (event) {
+      if (event.key === 'Escape' && !yoopu.$('#zjh_entity_modal').hidden) { closeEntity(); }
+    });
+
+    yoopu.$('#zjh_entity_form').addEventListener('submit', function (event) {
+      event.preventDefault();
+      var type = entityState.type;
+      var body = collectEntity();
+      var tip = yoopu.$('#zjh_entity_tip');
+      var error = validateEntity(type, body);
+      if (error) { tip.textContent = error; return; }
+      if (!body.password) { delete body.password; }
+
+      var btn = yoopu.$('#zjh_entity_save');
+      var isEdit = !!entityState.id;
+      btn.disabled = true;
+      btn.textContent = '保存中…';
+      tip.textContent = '';
+
+      var request = isEdit
+        ? yoopu.api.request(ENTITY_BASE[type].path + '/' + entityState.id, { method: 'PUT', body: body })
+        : yoopu.api.request(ENTITY_BASE[type].path, { method: 'POST', body: body });
+
+      request.then(function () {
+        btn.disabled = false;
+        btn.textContent = '保存';
+        closeEntity();
+        yoopu.toast(isEdit ? ENTITY_BASE[type].label + '已更新' : ENTITY_BASE[type].label + '已新增');
+        loadPanel(type);
+        loadStats();
+      }).catch(function (err) {
+        btn.disabled = false;
+        btn.textContent = '保存';
+        tip.textContent = err.message || '保存失败';
       });
     });
   }

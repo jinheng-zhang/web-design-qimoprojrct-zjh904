@@ -49,8 +49,8 @@ youpume/
 ├── zjh_AGENTS.md                # 本文件（项目规则，zjh_ 前缀）
 ├── AGENTS.md                    # 规则入口（仅指向本文件，便于工具自动读取）
 ├── zjh_prompt.md                # 提示词记录（时间 | 提示词全文 | 大模型名称）
-├── backend/zjh_interface.md     # 接口文档
-├── backend/zjh_database.md      # 数据库文档
+├── zjh_interface.md             # 接口文档（53 个接口，含请求与响应示例）
+├── zjh_database.md              # 数据库文档（14 张表，可完整重建）
 └── README.md
 ```
 
@@ -73,6 +73,8 @@ youpume/
   - 三级项目业务 8 张：`zjh_song`、`zjh_user`、`zjh_auth_token`、`zjh_post`、`zjh_favorite`、
     `zjh_bean_log`、`zjh_content_block`、`zjh_verify_code`
 - 三级项目既有类名 `zhangjingheng_` / `zj_` 属于历史代码，保持不变、不追溯改名
+- 前台 18 个页面统一只引用 `css/zhangjingheng.css`（姓名全拼，指导书约定），新增页面沿用该入口，
+  不直接引用 base.css / pages.css；后台单独引用 base.css + zhangjingheng-admin.css
 - 每个新增文件头部包含注释块：
   `姓名：张敬恒 | 学号：24001010904 | 时间：yyyy-mm-dd | 大模型：{本次使用的大模型名称}`
 - 页面 `<title>` 必须包含「张敬恒 24001010904」
@@ -81,10 +83,11 @@ youpume/
 
 - `zjh_prompt.md`（项目根目录）：每次向 AI 发出开发指令后，追加一行
   `时间 | 提示词全文 | 大模型名称`
-- `backend/zjh_interface.md`：每次创建或修改接口后，追加
+- `zjh_interface.md`（项目根目录）：每次创建或修改接口后，追加
   `接口路径 | HTTP 方法 | 请求参数（含示例）| 响应格式（含 JSON 示例）| 修改时间`
-- `backend/zjh_database.md`：每次建表、改表或插入数据后，按执行顺序追加对应 SQL
-  （含测试数据的 INSERT），要求仅凭此文件即可在新机器上完整重建数据库
+- `zjh_database.md`（项目根目录）：每次建表、改表或插入数据后，按执行顺序追加对应 SQL
+  （含测试数据的 INSERT），要求仅凭此文件即可在新机器上完整重建数据库；
+  改完库执行 `npm run export-sql`（在 backend 下）同步导出 `24001010904-张敬恒.sql`
 
 ## 五、接口与响应规范
 

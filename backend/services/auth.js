@@ -129,7 +129,7 @@ function requireAuth(req, res, next) {
   const token = parseToken(req);
   findUserByToken(token).then(function (user) {
     if (!user) {
-      res.status(401).json({ code: 4010, msg: '登录已失效，请重新登录', data: null });
+      res.status(401).json({ code: 4010, message: '登录已失效，请重新登录', msg: '登录已失效，请重新登录', data: null });
       return;
     }
     req.user = user;
@@ -145,7 +145,7 @@ function requireAuth(req, res, next) {
 function requireAdmin(req, res, next) {
   requireAuth(req, res, function () {
     if (req.user.role !== 'admin') {
-      res.status(403).json({ code: 4030, msg: '仅管理员可访问该接口', data: null });
+      res.status(403).json({ code: 4030, message: '仅管理员可访问该接口', msg: '仅管理员可访问该接口', data: null });
       return;
     }
     next();

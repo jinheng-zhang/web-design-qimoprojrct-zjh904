@@ -56,6 +56,14 @@
 | 43 | `/api/me/profile` | GET/PUT | 读取 / 保存当前用户资料 |
 | 44 | `/api/me/devices` | GET | 当前登录设备列表 |
 | 45 | `/api/me` | DELETE | 注销当前账号 |
+| 46 | `/api/admin/users` | POST | 后台新增用户 |
+| 47 | `/api/admin/users/:id` | PUT | 后台编辑用户（含重置密码） |
+| 48 | `/api/admin/posts` | POST | 后台新增动态 |
+| 49 | `/api/admin/posts/:id` | PUT | 后台编辑动态正文/话题/计数 |
+| 50 | `/api/admin/beans` | GET | 谱豆流水列表（支持 keyword 搜索） |
+| 51 | `/api/admin/beans` | POST | 后台新增谱豆流水（发放/扣减） |
+| 52 | `/api/admin/beans/:id` | PUT | 编辑谱豆流水 |
+| 53 | `/api/admin/beans/:id` | DELETE | 删除谱豆流水 |
 
 ---
 
@@ -1126,3 +1134,168 @@ curl -X POST http://localhost:8904/api/knowledge/upload \
 删除顺序：令牌 → 收藏 → 用户，避免留下孤儿数据。管理员账号返回 `403` / `code=4032`（不允许自助删除）。
 
 修改时间：2026-12-10
+
+---
+
+## 46. 后台新增用户（2026-12-10 新增）
+
+`POST /api/admin/users`（需管理员 Token）
+
+请求体：
+
+```json
+{ "account": "13900002222", "nickname": "新注册学员", "avatar": "assets/images/avatar-3.svg", "instrument": "尤克里里", "minutes": 0, "password": "", "status": 1 }
+```
+
+响应示例：
+
+```json
+{ "code": 0, "message": "用户已新增", "data": { "id": 168, "account": "13900002222", "nickname": "新注册学员" } }
+```
+
+校验规则：`account` 为 4–60 位字母/数字/`_ - @ .`，重复返回 `409 / code=4090`；`nickname` 必填；`password` 留空时使用默认 `zjh123456`，长度不足 6 位返回 `400 / code=4006`。密码以 scrypt 加盐后入库。
+
+---
+
+## 47. 后台编辑用户（2026-12-10 新增）
+
+`PUT /api/admin/users/:id`（需管理员 Token）
+
+请求体（字段均可选，只更新传入项）：
+
+```json
+{ "nickname": "新注册学员(改)", "minutes": 120, "instrument": "吉他", "status": 1, "password": "" }
+```
+
+响应示例：
+
+```json
+{ "code": 0, "message": "用户已更新", "data": { "id": 168 } }
+```
+
+说明：`status=0` 会同时清空该用户令牌；`password` 非空时重置密码（同样 scrypt 加盐）；管理员账号（`role=admin`）不受此接口影响，返回 `404 / code=4042`。
+
+---
+
+## 48. 后台新增动态（2026-12-10 新增）
+
+`POST /api/admin/posts`（需管理员 Token）
+
+请求体：
+
+```json
+{ "userName": "后台运营", "topic": "求谱", "content": "求《晴天》指弹谱，谢谢！", "likes": 0, "comments": 0, "status": 1, "pinned": 0 }
+```
+
+响应示例：
+
+```json
+{ "code": 0, "message": "动态已新增", "data": { "id": 9, "userName": "后台运营", "topic": "求谱", "content": "求《晴天》指弹谱，谢谢！" } }
+```
+
+说明：`content` 必填（≤600 字）；`status` 1 显示 / 0 隐藏；`pinned` 1 置顶。
+
+---
+
+## 49. 后台编辑动态（2026-12-10 新增）
+
+`PUT /api/admin/posts/:id`（需管理员 Token）
+
+请求体（字段均可选）：
+
+```json
+{ "content": "求《晴天》指弹谱（已补充说明）", "topic": "求谱", "likes": 12, "pinned": 1 }
+```
+
+响应示例：
+
+```json
+{ "code": 0, "message": "动态已更新", "data": { "id": 9 } }
+```
+
+说明：与 36 的 `PATCH` 区别在于可改正文、话题、作者与计数；`PATCH` 只用于隐藏/置顶开关。
+
+---
+
+## 50. 谱豆流水列表与搜索（2026-12-10 增强）
+
+`GET /api/admin/beans?keyword=&page=1&pageSize=8`（需管理员 Token）
+
+响应示例：
+
+```json
+{
+  "code": 0,
+  "data": {
+    "list": [
+      { "id": 63, "userId": 156, "nickname": "Hengx1ng", "action": "完成创建账号任务", "amount": 35, "status": "已完成", "createdAt": "2026-12-07 15:42:11" }
+    ],
+    "total": 8, "page": 1, "pageSize": 8, "totalPages": 1
+  }
+}
+```
+
+说明：`keyword` 同时匹配流水动作、用户昵称与状态。
+
+---
+
+## 51. 新增谱豆流水（2026-12-10 新增）
+
+`POST /api/admin/beans`（需管理员 Token）
+
+请求体：
+
+```json
+{ "account": "24001010904", "action": "后台补发", "amount": 50, "status": "已完成" }
+```
+
+响应示例：
+
+```json
+{ "code": 0, "message": "流水已新增", "data": { "id": 67, "userId": 156, "amount": 50 } }
+```
+
+说明：`account` 可填账号或昵称用于定位用户；`amount` 必须为非 0 整数（正数收入 / 负数支出），为 0 返回 `400 / code=4006`。
+
+---
+
+## 52. 编辑谱豆流水（2026-12-10 新增）
+
+`PUT /api/admin/beans/:id`（需管理员 Token）
+
+请求体：
+
+```json
+{ "action": "后台补发(修正)", "amount": 60, "status": "已撤销" }
+```
+
+响应示例：
+
+```json
+{ "code": 0, "message": "流水已更新", "data": { "id": 67 } }
+```
+
+---
+
+## 53. 删除谱豆流水（2026-12-10 新增）
+
+`DELETE /api/admin/beans/:id`（需管理员 Token）
+
+响应示例：
+
+```json
+{ "code": 0, "message": "流水已删除", "data": { "id": 67 } }
+```
+
+流水不存在时返回 `404 / code=4044`。
+
+---
+
+## 附：后台实体与接口对照（2026-12-10）
+
+| 实体 | 列表 | 搜索 | 分页 | 新增 | 编辑 | 删除 | 对应接口 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 曲谱 | √ | √ | √ | √ | √ | √ | 29 / 30 / 31 |
+| 用户 | √ | √ | √ | √ | √ | √ | 32 / 46 / 47 / 33 / 34 |
+| 动态 | √ | √ | √ | √ | √ | √ | 35 / 48 / 49 / 36 |
+| 谱豆流水 | √ | √ | √ | √ | √ | √ | 50 / 51 / 52 / 53 |

@@ -7,7 +7,8 @@
     "start": "node server.js",
     "dev": "node server.js",
     "init-db": "node db/init-db.js",
-    "init-catalog": "node db/seed-catalog.js --force"
+    "init-catalog": "node db/seed-catalog.js --force",
+    "export-sql": "node db/export-sql.js"
   },
   "keywords": [
     "llm",

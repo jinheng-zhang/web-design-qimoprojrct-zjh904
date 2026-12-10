@@ -500,3 +500,28 @@ GROUP BY d ORDER BY d;
 ```
 
 修改时间：2026-12-10
+
+---
+
+## 附：数据库导出与一键重建（2026-12-10 新增）
+
+提交要求除本文件外还需一份可直接执行的导出文件。导出脚本已随项目提供：
+
+```bash
+cd backend
+npm run export-sql        # 等价于 node db/export-sql.js
+# 输出：项目上一级目录/24001010904-张敬恒.sql（建表 + 全部测试数据，含 DROP TABLE IF EXISTS）
+```
+
+导出实测结果：**14 张表 / 344 行数据**，在临时库 `youpume_verify` 中重建后表数与行数一致，
+中文与 JSON 字段（`zjh_song.payload`）均正常，可用于答辩现场演示「按导出文件重建数据库」。
+
+| 表 | 行数 | 表 | 行数 |
+| --- | --- | --- | --- |
+| `zjh_song` | 16 | `zjh_user` | 10 |
+| `zjh_post` | 6 | `zjh_bean_log` | 8 |
+| `zjh_favorite` | 4 | `zjh_content_block` | 7 |
+| `zjh_auth_token` | 6 | `zjh_verify_code` | 5 |
+| `zjh_ai_session` | 43 | `zjh_ai_message` | 111 |
+| `zjh_kb_document` | 40 | `zjh_kb_chunk` | 40 |
+| `zjh_review_result` | 40 | `zjh_ai_platform` | 8 |

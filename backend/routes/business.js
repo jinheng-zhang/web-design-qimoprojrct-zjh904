@@ -2,7 +2,7 @@
  * 有谱么 APP 复刻 · 业务接口路由（前台 + 后台）
  * 姓名：张敬恒 | 学号：24001010904 | 时间：2026-12-10 | 大模型：DeepSeek-V4.1-Flash
  * 功能：曲谱列表/详情、注册登录、后台统计、曲谱增删改查、
- *       用户与动态管理、谱豆流水、结构数据块查询
+ *       用户/动态/谱豆三个实体的增删改查与搜索分页、结构数据块查询
  * 说明：统一响应 { code, msg, data }；管理接口均需管理员令牌
  * ============================================================ */
 
@@ -820,6 +820,87 @@ router.delete('/admin/users/:id', auth.requireAdmin, async function (req, res, n
   } catch (err) { next(err); }
 });
 
+/* 新增用户：账号唯一，密码走 scrypt 加盐入库，角色固定 user */
+router.post('/admin/users', auth.requireAdmin, async function (req, res, next) {
+  try {
+    const account = text(req.body.account, 60);
+    if (!/^[0-9A-Za-z_@.\-]{4,60}$/.test(account)) {
+      return fail(res, 400, 4005, '账号需为 4–60 位字母、数字或 _ - @ . 组合');
+    }
+    const nickname = text(req.body.nickname, 60);
+    if (!nickname) { return fail(res, 400, 4005, '昵称不能为空'); }
+    const password = text(req.body.password, 32) || 'zjh123456';
+    if (password.length < 6) { return fail(res, 400, 4006, '密码至少 6 位'); }
+
+    const exists = await db.query('SELECT id FROM zjh_user WHERE account = ? LIMIT 1', [account]);
+    if (exists.length) { return fail(res, 409, 4090, '该账号已存在'); }
+
+    const result = await db.query(
+      'INSERT INTO zjh_user (account, password_hash, nickname, avatar, instrument, minutes, ' +
+      'location, gender, bio, role, status) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)',
+      [
+        account, auth.hashPassword(password), nickname,
+        text(req.body.avatar, 200) || 'assets/images/avatar-6.svg',
+        text(req.body.instrument, 40) || '木吉他',
+        Math.max(0, toInt(req.body.minutes, 0)),
+        text(req.body.location, 60) || '地球',
+        text(req.body.gender, 10) || '保密',
+        text(req.body.bio, 200),
+        'user',
+        toInt(req.body.status, 1) === 0 ? 0 : 1
+      ]
+    );
+    ok(res, { id: result.insertId, account: account, nickname: nickname }, '用户已新增');
+  } catch (err) { next(err); }
+});
+
+/* 编辑用户：昵称/头像/乐器/练琴时长/状态，密码留空表示不修改 */
+router.put('/admin/users/:id', auth.requireAdmin, async function (req, res, next) {
+  try {
+    const id = toInt(req.params.id, 0);
+    const rows = await db.query('SELECT * FROM zjh_user WHERE id = ? AND role = ? LIMIT 1', [id, 'user']);
+    if (!rows.length) { return fail(res, 404, 4042, '用户不存在'); }
+    if (req.body.nickname !== undefined && !text(req.body.nickname, 60)) {
+      return fail(res, 400, 4005, '昵称不能为空');
+    }
+
+    const sets = [];
+    const params = [];
+    const fields = [
+      ['nickname', 60], ['avatar', 200], ['instrument', 40],
+      ['location', 60], ['gender', 10], ['bio', 200]
+    ];
+    fields.forEach(function (pair) {
+      if (req.body[pair[0]] !== undefined) {
+        sets.push(pair[0] + ' = ?');
+        params.push(text(req.body[pair[0]], pair[1]));
+      }
+    });
+    if (req.body.minutes !== undefined) {
+      sets.push('minutes = ?');
+      params.push(Math.max(0, toInt(req.body.minutes, 0)));
+    }
+    if (req.body.status !== undefined) {
+      const status = toInt(req.body.status, -1);
+      if (status !== 0 && status !== 1) { return fail(res, 400, 4007, '状态只能是 0 或 1'); }
+      sets.push('status = ?');
+      params.push(status);
+      if (status === 0) { await db.query('DELETE FROM zjh_auth_token WHERE user_id = ?', [id]); }
+    }
+    if (req.body.password) {
+      const password = text(req.body.password, 32);
+      if (password.length < 6) { return fail(res, 400, 4006, '密码至少 6 位'); }
+      sets.push('password_hash = ?');
+      params.push(auth.hashPassword(password));
+    }
+    if (!sets.length) { return fail(res, 400, 4010, '没有需要更新的字段'); }
+
+    params.push(id);
+    await db.query('UPDATE zjh_user SET ' + sets.join(', ') + ' WHERE id = ? AND role = ?', params.concat(['user']));
+    ok(res, { id: id }, '用户已更新');
+  } catch (err) { next(err); }
+});
+
 /* ============================================================
  * 七、后台 · 社区管理
  * ============================================================ */
@@ -895,26 +976,105 @@ router.delete('/admin/posts/:id', auth.requireAdmin, async function (req, res, n
   } catch (err) { next(err); }
 });
 
+/* 新增动态：正文必填，作者缺省取当前管理员昵称 */
+router.post('/admin/posts', auth.requireAdmin, async function (req, res, next) {
+  try {
+    const content = text(req.body.content, 600);
+    if (!content) { return fail(res, 400, 4005, '动态正文不能为空'); }
+    const userName = text(req.body.userName, 60) || (req.user && req.user.nickname) || '后台运营';
+    const result = await db.query(
+      'INSERT INTO zjh_post (user_name, avatar, topic, content, likes, comments, status, pinned, payload) ' +
+      'VALUES (?, ?, ?, ?, ?, ?, ?, ?, NULL)',
+      [
+        userName,
+        text(req.body.avatar, 200) || 'assets/images/avatar-2.svg',
+        text(req.body.topic, 40) || '推荐',
+        content,
+        Math.max(0, toInt(req.body.likes, 0)),
+        Math.max(0, toInt(req.body.comments, 0)),
+        toInt(req.body.status, 1) === 0 ? 0 : 1,
+        toInt(req.body.pinned, 0) === 1 ? 1 : 0
+      ]
+    );
+    const rows = await db.query('SELECT * FROM zjh_post WHERE id = ?', [result.insertId]);
+    ok(res, {
+      id: rows[0].id, userName: rows[0].user_name, topic: rows[0].topic,
+      content: rows[0].content, createdAt: rows[0].created_at
+    }, '动态已新增');
+  } catch (err) { next(err); }
+});
+
+/* 编辑动态：正文/话题/作者/点赞数与状态，可同时改置顶 */
+router.put('/admin/posts/:id', auth.requireAdmin, async function (req, res, next) {
+  try {
+    const id = toInt(req.params.id, 0);
+    const rows = await db.query('SELECT id FROM zjh_post WHERE id = ? LIMIT 1', [id]);
+    if (!rows.length) { return fail(res, 404, 4043, '动态不存在'); }
+
+    const sets = [];
+    const params = [];
+    if (req.body.content !== undefined) {
+      const content = text(req.body.content, 600);
+      if (!content) { return fail(res, 400, 4005, '动态正文不能为空'); }
+      sets.push('content = ?');
+      params.push(content);
+    }
+    if (req.body.topic !== undefined) { sets.push('topic = ?'); params.push(text(req.body.topic, 40)); }
+    if (req.body.userName !== undefined) { sets.push('user_name = ?'); params.push(text(req.body.userName, 60)); }
+    if (req.body.likes !== undefined) { sets.push('likes = ?'); params.push(Math.max(0, toInt(req.body.likes, 0))); }
+    if (req.body.comments !== undefined) { sets.push('comments = ?'); params.push(Math.max(0, toInt(req.body.comments, 0))); }
+    if (req.body.status !== undefined) {
+      const status = toInt(req.body.status, -1);
+      if (status !== 0 && status !== 1) { return fail(res, 400, 4008, '状态只能是 0 或 1'); }
+      sets.push('status = ?');
+      params.push(status);
+    }
+    if (req.body.pinned !== undefined) {
+      const pinned = toInt(req.body.pinned, -1);
+      if (pinned !== 0 && pinned !== 1) { return fail(res, 400, 4009, '置顶标记只能是 0 或 1'); }
+      sets.push('pinned = ?');
+      params.push(pinned);
+    }
+    if (!sets.length) { return fail(res, 400, 4010, '没有需要更新的字段'); }
+
+    params.push(id);
+    await db.query('UPDATE zjh_post SET ' + sets.join(', ') + ' WHERE id = ?', params);
+    ok(res, { id: id }, '动态已更新');
+  } catch (err) { next(err); }
+});
+
 /* ============================================================
  * 八、后台 · 谱豆流水
  * ============================================================ */
 
 router.get('/admin/beans', auth.requireAdmin, async function (req, res, next) {
   try {
+    const keyword = text(req.query.keyword, 60);
     const pager = pagination(req, 8);
-    const totalRows = await db.query('SELECT COUNT(*) AS cnt FROM zjh_bean_log');
+    const where = [];
+    const params = [];
+
+    if (keyword) {
+      where.push('(b.action LIKE ? OR u.nickname LIKE ? OR b.status LIKE ?)');
+      params.push('%' + keyword + '%', '%' + keyword + '%', '%' + keyword + '%');
+    }
+    const whereSql = where.length ? ' WHERE ' + where.join(' AND ') : '';
+    const totalRows = await db.query(
+      'SELECT COUNT(*) AS cnt FROM zjh_bean_log b LEFT JOIN zjh_user u ON u.id = b.user_id' + whereSql,
+      params
+    );
     const rows = await db.query(
-      'SELECT b.id, b.action, b.amount, b.status, b.created_at, u.nickname ' +
-      'FROM zjh_bean_log b LEFT JOIN zjh_user u ON u.id = b.user_id ' +
-      'ORDER BY b.id DESC LIMIT ? OFFSET ?',
-      [pager.pageSize, pager.offset]
+      'SELECT b.id, b.user_id, b.action, b.amount, b.status, b.created_at, u.nickname ' +
+      'FROM zjh_bean_log b LEFT JOIN zjh_user u ON u.id = b.user_id' + whereSql +
+      ' ORDER BY b.id DESC LIMIT ? OFFSET ?',
+      params.concat([pager.pageSize, pager.offset])
     );
 
     ok(res, {
       list: rows.map(function (row) {
         return {
-          id: row.id, action: row.action, amount: row.amount, status: row.status,
-          nickname: row.nickname || '—', createdAt: row.created_at
+          id: row.id, userId: row.user_id, action: row.action, amount: row.amount,
+          status: row.status, nickname: row.nickname || '—', createdAt: row.created_at
         };
       }),
       total: totalRows[0].cnt,
@@ -922,6 +1082,72 @@ router.get('/admin/beans', auth.requireAdmin, async function (req, res, next) {
       pageSize: pager.pageSize,
       totalPages: Math.max(1, Math.ceil(totalRows[0].cnt / pager.pageSize))
     });
+  } catch (err) { next(err); }
+});
+
+/* 新增谱豆流水：支持按 userId 或账号/昵称定位用户，正数为收入 */
+router.post('/admin/beans', auth.requireAdmin, async function (req, res, next) {
+  try {
+    const action = text(req.body.action, 80);
+    if (!action) { return fail(res, 400, 4005, '流水动作不能为空'); }
+    const amount = toInt(req.body.amount, NaN);
+    if (!Number.isFinite(amount) || amount === 0) { return fail(res, 400, 4006, '谱豆数量需为非 0 整数'); }
+
+    let userId = toInt(req.body.userId, 0);
+    if (!userId) {
+      const account = text(req.body.account, 60);
+      if (!account) { return fail(res, 400, 4005, '请指定用户（userId 或账号）'); }
+      const users = await db.query(
+        'SELECT id FROM zjh_user WHERE account = ? OR nickname = ? LIMIT 1', [account, account]
+      );
+      if (!users.length) { return fail(res, 404, 4042, '用户不存在'); }
+      userId = users[0].id;
+    }
+
+    const result = await db.query(
+      'INSERT INTO zjh_bean_log (user_id, action, amount, status) VALUES (?, ?, ?, ?)',
+      [userId, action, amount, text(req.body.status, 20) || '已完成']
+    );
+    ok(res, { id: result.insertId, userId: userId, amount: amount }, '流水已新增');
+  } catch (err) { next(err); }
+});
+
+/* 编辑流水：动作/数量/状态 */
+router.put('/admin/beans/:id', auth.requireAdmin, async function (req, res, next) {
+  try {
+    const id = toInt(req.params.id, 0);
+    const rows = await db.query('SELECT id FROM zjh_bean_log WHERE id = ? LIMIT 1', [id]);
+    if (!rows.length) { return fail(res, 404, 4044, '流水不存在'); }
+
+    const sets = [];
+    const params = [];
+    if (req.body.action !== undefined) {
+      const action = text(req.body.action, 80);
+      if (!action) { return fail(res, 400, 4005, '流水动作不能为空'); }
+      sets.push('action = ?');
+      params.push(action);
+    }
+    if (req.body.amount !== undefined) {
+      const amount = toInt(req.body.amount, NaN);
+      if (!Number.isFinite(amount) || amount === 0) { return fail(res, 400, 4006, '谱豆数量需为非 0 整数'); }
+      sets.push('amount = ?');
+      params.push(amount);
+    }
+    if (req.body.status !== undefined) { sets.push('status = ?'); params.push(text(req.body.status, 20)); }
+    if (!sets.length) { return fail(res, 400, 4010, '没有需要更新的字段'); }
+
+    params.push(id);
+    await db.query('UPDATE zjh_bean_log SET ' + sets.join(', ') + ' WHERE id = ?', params);
+    ok(res, { id: id }, '流水已更新');
+  } catch (err) { next(err); }
+});
+
+router.delete('/admin/beans/:id', auth.requireAdmin, async function (req, res, next) {
+  try {
+    const id = toInt(req.params.id, 0);
+    const result = await db.query('DELETE FROM zjh_bean_log WHERE id = ?', [id]);
+    if (!result.affectedRows) { return fail(res, 404, 4044, '流水不存在'); }
+    ok(res, { id: id }, '流水已删除');
   } catch (err) { next(err); }
 });
 

@@ -159,8 +159,9 @@ npm start
 | `AGENTS.md` | 规则入口：指向 `zjh_AGENTS.md`，供 AI 工具自动读取 |
 | `zjh_AGENTS.md` | 本项目的工程规范：目录结构、命名约定（zjh_ 前缀）、记录文件、响应格式、错误码映射、安全红线 |
 | `zjh_prompt.md` | 提示词记录：`时间 \| 提示词全文 \| 大模型名称` |
-| `backend/zjh_interface.md` | 接口文档：45 个接口（AI 18 + 业务 27），含路径、方法、请求参数与响应 JSON 示例 |
-| `backend/zjh_database.md` | 数据库文档：建表 SQL + 每表 ≥8 条测试数据，可据此完整重建数据库 |
+| `zjh_interface.md` | 接口文档：53 个接口（AI 18 + 业务 35），含路径、方法、请求参数与响应 JSON 示例 |
+| `zjh_database.md` | 数据库文档：建表 SQL + 每表 ≥8 条测试数据，可据此完整重建数据库 |
+| `24001010904-张敬恒.sql` | 数据库导出文件（14 张表 / 344 行），位于项目上一级目录，由 `npm run export-sql` 生成 |
 
 ---
 
@@ -178,7 +179,7 @@ npm start
 | 前端接口层 | 自动探测接口，失败回退本地 JSON | `js/common.js` |
 | Canvas 图表 | 柱状/折线/环形，无第三方库 | `js/zjh_chart.js` |
 
-启动后即可用 `admin / zjh@904` 进入 `admin.html`；接口文档见 `backend/zjh_interface.md`，表结构见 `backend/zjh_database.md`。
+启动后即可用 `admin / zjh@904` 进入 `admin.html`；接口文档见 `zjh_interface.md`，表结构见 `zjh_database.md`。
 
 ## 一、项目介绍
 
@@ -214,7 +215,7 @@ npm start
 | 创建账号 / 验证码登录 | `register.html` | 入口页 | 一页双模式（`?mode=register` 显示「创建账号 + 账号不存在」、`?mode=login` 显示「验证码登录」），内嵌「发送验证码」按钮与 60s 倒计时，验证通过即建号或登录 |
 | 账号密码登录 | `login-pass.html` | 入口页 | 管理员与演示账号专用，`POST /api/auth/login` 校验 scrypt 密码，支持密码显隐，管理员登录后直接进后台 |
 | 节拍器 | `metronome.html` | 工具页 | Web Audio 节拍器、BPM/拍号/重音、点击测速、节奏预设 |
-| 后台管理 | `admin.html` | 管理页 | 管理员令牌登录闸门、统计卡片 + 三个 Canvas 图表、曲谱增删改查/上下架、用户禁用/删除、社区隐藏/置顶/删除、谱豆流水，全部表格分页；经「我的」页底部版本文字隐藏进入 |
+| 后台管理 | `admin.html` | 管理页 | 管理员令牌登录闸门、统计卡片 + 三个 Canvas 图表、曲谱增删改查/上下架、用户/动态/谱豆三个实体各自的增删改查 + 搜索 + 分页，全部表格分页；经「我的」页底部版本文字隐藏进入 |
 
 ## 三、技术架构
 
@@ -222,10 +223,11 @@ npm start
 youpume/
 ├── index.html 等 19 个页面        # 纯原生 HTML5，语义化标签
 ├── css/
+│   ├── zhangjingheng.css          # 全站唯一入口（姓名全拼命名），@import 组合下面两个模块
 │   ├── base.css                   # 设计变量、手机外壳、状态栏（灵动岛）、TabBar、通用组件、动画三件套
 │   ├── pages.css                  # 各业务页面样式（含登录/注册双模式）
-│   ├── song.css                   # 曲谱详情页（和弦排版、控制条、滚屏）
-│   └── admin.css                  # 后台管理页（登录闸门、图表、弹窗、分页）
+│   ├── zhangjingheng-song.css     # 曲谱详情页（和弦排版、控制条、滚屏）
+│   └── zhangjingheng-admin.css    # 后台管理页（登录闸门、图表、弹窗、分页）
 ├── js/
 │   ├── common.js                  # SVG 图标库、接口层与静态回退、登录态、Toast、本地存储、指板图渲染
 │   ├── zjh_chart.js               # 原生 Canvas 图表（柱状/折线/环形，含动画与自适应）
@@ -278,7 +280,7 @@ youpume/
 19. 个人信息页：底部面板编辑昵称/所在地/性别/简介（正则校验 + 非法输入红色提示）、头像本地素材轮换、注销账号二次确认
 20. 分类页：按歌手筛选曲谱视图（`category.html?artist=`）、艺人卡片跳转搜索（`search.html?kw=`）
 21. 注册 / 密码登录：账号与密码强度实时校验、错误定位到输入框、注册即登录、管理员自动进入后台
-22. 后台管理：令牌鉴权、曲谱新增/编辑/删除/上下架弹窗、四个表格分页与服务端搜索、图片与状态即时刷新
+22. 后台管理：令牌鉴权、四个实体（曲谱/用户/动态/谱豆）各自的新增·编辑·删除弹窗、四个表格分页与服务端搜索、图片与状态即时刷新
 23. 后台图表：手写 Canvas 绘制柱状/折线/环形图，绘制过程带缓动动画，窗口缩放自动重绘
 24. 动画三件套：收藏心跳（`@keyframes` 缩放）、列表滚动淡入（`transition` + IntersectionObserver）、加载骨架屏微光（背景位移动画）
 
@@ -292,6 +294,7 @@ youpume/
 cd youpume/backend
 npm install            # 首次运行
 npm run init-db        # 建库 + 建表 + 导入业务数据（需要 MySQL 8.0）
+npm run export-sql     # 可选：导出 24001010904-张敬恒.sql（建表 + 全部测试数据）
 npm start              # 监听 8904
 ```
 
@@ -339,6 +342,7 @@ git push -u origin master
 ## 六、目录与命名规范说明
 
 - 首页统一为 `index.html`，图片统一置于 `assets/images/`，无中文目录与中文文件名；
+- 前台 18 个页面统一只引用一个外部样式 `css/zhangjingheng.css`（姓名全拼，按指导书要求），内部再 `@import` 基础与页面两个模块；
 - 布局选择器以姓名拼音 `zhangjingheng_` 开头（如 `zhangjingheng_phone`、`zhangjingheng_tabbar`、`zhangjingheng_songsec`）；
 - 每个 CSS / JS 文件头部注释均包含完整学号与姓名，每个页面 `<title>` 亦包含学号姓名；
 - 所有图片为本地 SVG，不含任何文字，避免「带文字的图」违规；
