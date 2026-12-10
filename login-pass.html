@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<!--
+  姓名：张敬恒 | 学号：24001010904 | 时间：2026-12-10 | 大模型：DeepSeek-V4.1-Flash
+  页面：账号密码登录 —— 管理员与演示账号专用入口，调用 POST /api/auth/login
+  说明：保留密码登录用于后台与报告演示；普通用户走微信 / 验证码登录
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>有谱么 · 账号密码登录 — 张敬恒 24001010904</title>
+  <link rel="icon" type="image/svg+xml" href="assets/images/logo.svg">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+<div class="zhangjingheng_phone zj_auth">
+
+  <div class="zhangjingheng_statusbar">
+    <span class="zhangjingheng_statusbar_time">13:26</span>
+    <span class="zhangjingheng_dynamic_island">
+      <img src="assets/images/avatar-6.svg" alt="">
+      <i class="zhangjingheng_island_dot"></i>
+    </span>
+    <span class="zhangjingheng_statusbar_icons">
+      <svg class="zj_ic"><use href="#zj-signal"/></svg>
+      <span class="zhangjingheng_statusbar_battery">72</span>
+    </span>
+  </div>
+
+  <button class="zhangjingheng_auth_back" id="zhangjingheng_pass_back" aria-label="返回">
+    <svg class="zj_ic"><use href="#zj-back"/></svg>
+  </button>
+
+  <main class="zhangjingheng_page">
+    <div class="zhangjingheng_auth_wrap zj_form">
+
+      <h1 class="zhangjingheng_auth_title">账号密码登录</h1>
+      <p class="zhangjingheng_auth_sub">管理员与课程演示账号入口</p>
+
+      <form id="zhangjingheng_pass_form" novalidate>
+        <div class="zhangjingheng_auth_input">
+          <input id="zhangjingheng_account" type="text" placeholder="手机号 / 邮箱 / 账号"
+                 autocomplete="username" maxlength="60">
+        </div>
+
+        <div class="zhangjingheng_auth_input">
+          <input id="zhangjingheng_password" type="password" placeholder="登录密码（至少 8 位）"
+                 autocomplete="current-password" maxlength="32">
+          <button type="button" class="zhangjingheng_auth_eye" id="zhangjingheng_eye">显示</button>
+        </div>
+
+        <p class="zhangjingheng_auth_tip" id="zhangjingheng_pass_tip"></p>
+
+        <button type="submit" class="zhangjingheng_btn_next" id="zhangjingheng_pass_btn">登 录</button>
+      </form>
+
+      <div class="zhangjingheng_pass_demo">
+        <p>演示账号：<b>admin / zjh@904</b>（管理员）</p>
+        <p><b>24001010904 / zjh123456</b>（普通用户）</p>
+      </div>
+
+      <div class="zhangjingheng_auth_social zj_bottom">
+        <button class="zj_social zj_social_green" id="zhangjingheng_pass_wechat" aria-label="微信登录">
+          <svg class="zj_ic"><use href="#zj-wechat"/></svg>
+        </button>
+        <button class="zj_social zj_social_red" id="zhangjingheng_pass_phone" aria-label="手机号登录">
+          <svg class="zj_ic"><use href="#zj-phone-solid"/></svg>
+        </button>
+        <button class="zj_social zj_social_black" data-social="Apple" aria-label="Apple 登录">
+          <svg class="zj_ic"><use href="#zj-apple"/></svg>
+        </button>
+      </div>
+
+      <p class="zhangjingheng_auth_note">
+        登录即表示同意<a href="javascript:void(0)">《用户协议》</a>与<a href="javascript:void(0)">《隐私政策》</a>
+      </p>
+
+    </div>
+  </main>
+
+</div>
+
+<script src="js/common.js"></script>
+<script src="js/login-pass.js"></script>
+</body>
+</html>

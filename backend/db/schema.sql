@@ -1,8 +1,8 @@
 -- ============================================================
 -- 有谱么 APP 复刻 · LLM 应用设计 数据库表结构
 -- 姓名：张敬恒  学号：24001010904  课程：高级网页设计 I
--- 时间：2026-12-03  使用模型：CodeBuddy (Tencent Hunyuan Hy)
--- 说明：全部表名与字段名以 zjh_ 开头；每张表插入不少于 8 条真实业务测试数据
+-- 时间：2026-12-10  使用模型：DeepSeek-V4.1-Flash
+-- 说明：全部表名与字段名以 zjh_ 开头（共 14 张：AI 6 张 + 业务 8 张）
 --       执行方式：mysql -uroot -p < db/schema.sql
 -- ============================================================
 
@@ -250,6 +250,11 @@ CREATE TABLE IF NOT EXISTS zjh_user (
   avatar        VARCHAR(200)  NOT NULL DEFAULT 'assets/images/avatar-6.svg' COMMENT '头像',
   instrument    VARCHAR(40)   NOT NULL DEFAULT '木吉他' COMMENT '主修乐器',
   minutes       INT           NOT NULL DEFAULT 0      COMMENT '累计练琴分钟',
+  location      VARCHAR(60)   NOT NULL DEFAULT '地球' COMMENT '所在地',
+  gender        VARCHAR(10)   NOT NULL DEFAULT '保密' COMMENT '性别：男 / 女 / 保密',
+  bio           VARCHAR(200)  NOT NULL DEFAULT ''     COMMENT '个人简介',
+  wechat_openid VARCHAR(80)   NOT NULL DEFAULT ''     COMMENT '微信 openid（演示环境为模拟值）',
+  last_login_at DATETIME      NULL                    COMMENT '最近登录时间',
   role          VARCHAR(20)   NOT NULL DEFAULT 'user' COMMENT 'user / admin',
   status        TINYINT       NOT NULL DEFAULT 1      COMMENT '1 正常 / 0 禁用',
   created_at    DATETIME      NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '注册时间',
@@ -332,3 +337,22 @@ CREATE TABLE IF NOT EXISTS zjh_content_block (
   updated_at    DATETIME      NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
   PRIMARY KEY (block_key)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='内容块表';
+
+-- ============================================================
+-- 表 14  zjh_verify_code  验证码表
+-- 说明：手机号 / 邮箱验证码登录与注册共用；
+--       演示环境不接短信网关，验证码在校验通过后立刻置 used=1，
+--       并设置 5 分钟有效期，避免重复使用
+-- ============================================================
+CREATE TABLE IF NOT EXISTS zjh_verify_code (
+  id            INT           NOT NULL AUTO_INCREMENT COMMENT '主键',
+  account       VARCHAR(60)   NOT NULL                COMMENT '手机号或邮箱',
+  code          CHAR(6)       NOT NULL                COMMENT '6 位数字验证码',
+  scene         VARCHAR(20)   NOT NULL DEFAULT 'login' COMMENT '场景：login / register',
+  expires_at    DATETIME      NOT NULL                COMMENT '过期时间',
+  used          TINYINT       NOT NULL DEFAULT 0      COMMENT '1 已使用',
+  created_at    DATETIME      NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '发送时间',
+  PRIMARY KEY (id),
+  KEY idx_code_account (account, scene),
+  KEY idx_code_expire (expires_at)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='验证码表';

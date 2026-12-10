@@ -49,6 +49,13 @@
 | 36 | `/api/admin/posts/:id` | PATCH/DELETE | 隐藏、置顶 / 删除 |
 | 37 | `/api/admin/beans` | GET | 谱豆流水分页 |
 | 38 | `/api/search` | GET | 关键词搜索（曲名 / 歌手 / 上传者 / 谱型，分页） |
+| 39 | `/api/auth/exists` | POST | 判断手机号 / 邮箱是否已注册 |
+| 40 | `/api/auth/send-code` | POST | 发送验证码（演示环境直接返回验证码） |
+| 41 | `/api/auth/login-code` | POST | 验证码校验：已注册即登录，未注册自动建号 |
+| 42 | `/api/auth/wechat` | POST | 微信一键登录（模拟 openid，复用同一账号） |
+| 43 | `/api/me/profile` | GET/PUT | 读取 / 保存当前用户资料 |
+| 44 | `/api/me/devices` | GET | 当前登录设备列表 |
+| 45 | `/api/me` | DELETE | 注销当前账号 |
 
 ---
 
@@ -963,5 +970,159 @@ curl -X POST http://localhost:8904/api/knowledge/upload \
 - 仅返回 `status=1` 的上架曲谱；排序规则为「曲名以关键词开头优先，其次按浏览量倒序」。
 - 关键词为空返回 `400` / `code=4001`「请输入搜索关键词」。
 - 前端 `js/search.js` 优先调用本接口，接口不可用（静态托管、`file://`）时自动回退本地 JSON 过滤，两种路径渲染结构一致。
+
+修改时间：2026-12-10
+
+---
+
+## 39. 账号存在性判断（2026-12-10 新增）
+
+`POST /api/auth/exists`
+
+| 参数 | 必填 | 说明 |
+| --- | --- | --- |
+| account | 是 | 手机号或邮箱，用于判断走登录还是走注册 |
+
+```json
+{
+  "code": 0,
+  "message": "账号不存在",
+  "data": { "account": "15840819056", "masked": "158****9056", "exists": false, "nickname": "", "avatar": "" }
+}
+```
+
+说明：手机号 / 邮箱格式不合法返回 `400` / `code=4001`；该接口只暴露「是否存在」，不返回密码等敏感信息。
+
+---
+
+## 40. 发送验证码
+
+`POST /api/auth/send-code`
+
+| 参数 | 必填 | 说明 |
+| --- | --- | --- |
+| account | 是 | 手机号或邮箱 |
+| scene | 否 | `login`（默认）/ `register`，仅用于记录场景 |
+
+```json
+{
+  "code": 0,
+  "message": "验证码已发送（演示环境直接返回，正式环境对接短信网关）",
+  "data": {
+    "account": "15840819056", "masked": "158****9056", "scene": "register",
+    "expiresIn": 300, "resendAfter": 60, "code": "196024", "mock": true
+  }
+}
+```
+
+说明：
+
+- 验证码 6 位数字、5 分钟有效，写入 `zjh_verify_code` 表，使用后立即置 `used=1`。
+- 同一账号 60 秒内重复请求返回 `429` / `code=4290`。
+- 课程环境没有短信网关，验证码随响应返回供页面提示；正式环境应删除 `code` 字段并接入短信 / 邮件服务。
+
+---
+
+## 41. 验证码登录 / 自动建号
+
+`POST /api/auth/login-code`
+
+| 参数 | 必填 | 说明 |
+| --- | --- | --- |
+| account | 是 | 手机号或邮箱 |
+| code | 是 | 6 位数字验证码 |
+
+成功响应（未注册时会先建号，`created=true`）：
+
+```json
+{
+  "code": 0,
+  "message": "账号创建成功",
+  "data": {
+    "token": "64 位随机令牌",
+    "expiresInDays": 7,
+    "created": true,
+    "user": { "id": 11, "account": "15840819056", "nickname": "琴友9056", "role": "user" }
+  }
+}
+```
+
+错误码：
+
+| HTTP | code | 含义 |
+| --- | --- | --- |
+| 400 | 4005 | 验证码已过期 / 已使用，请重新获取 |
+| 400 | 4006 | 验证码不正确 |
+| 400 | 4007 | 验证码不是 6 位数字 |
+| 403 | 4031 | 账号被禁用 |
+
+---
+
+## 42. 微信一键登录（模拟授权）
+
+`POST /api/auth/wechat`
+
+| 参数 | 必填 | 说明 |
+| --- | --- | --- |
+| openid | 否 | 模拟微信 openid，默认 `wx_demo_904`，相同 openid 复用同一账号 |
+| nickname | 否 | 首次授权时的昵称，默认「恒星」 |
+
+响应结构同登录接口，额外返回 `mock: true`。首次授权会创建 `account = wx_<8 位随机>` 的账号并写入 `wechat_openid`，因此 `user.bindings.wechat = true`。
+
+---
+
+## 43. 我的资料
+
+`GET /api/me/profile`（需 Bearer Token）
+
+```json
+{
+  "code": 0,
+  "data": {
+    "id": 3, "account": "24001010904", "nickname": "Hengx1ng",
+    "avatar": "assets/images/avatar-6.svg", "instrument": "木吉他",
+    "location": "地球", "gender": "男", "bio": "每天练一点，慢慢来。",
+    "role": "user", "status": 1, "lastLoginAt": null,
+    "bindings": { "wechat": false, "phone": false, "email": false },
+    "isWechatUser": false, "deviceCount": 3
+  }
+}
+```
+
+`PUT /api/me/profile` 可提交 `nickname / location / gender / bio / avatar / instrument` 任意子集，返回保存后的完整资料。
+
+| 校验 | 规则 |
+| --- | --- |
+| nickname | 中英文、数字、下划线，2–12 位，否则 `400` / `code=4001` |
+| gender | 只能是 男 / 女 / 保密，否则 `code=4008` |
+| bio | 最多 200 字（超出截断） |
+
+---
+
+## 44. 当前登录设备
+
+`GET /api/me/devices`（需 Bearer Token）
+
+```json
+{
+  "code": 0,
+  "data": {
+    "count": 3,
+    "list": [
+      { "id": "ed93cc8a", "name": "当前设备 · 网页端", "current": true, "createdAt": "2026-12-10 13:53:06", "expiresAt": "2026-12-17 13:53:06" }
+    ]
+  }
+}
+```
+
+说明：只统计 `expires_at > NOW()` 的令牌，当前请求携带的令牌标记为 `current=true`。
+
+---
+
+## 45. 注销账号
+
+`DELETE /api/me`（需 Bearer Token）
+
+删除顺序：令牌 → 收藏 → 用户，避免留下孤儿数据。管理员账号返回 `403` / `code=4032`（不允许自助删除）。
 
 修改时间：2026-12-10

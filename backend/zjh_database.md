@@ -46,6 +46,11 @@ mysql -uroot -p < db/schema.sql
 | `zjh_favorite` | 收藏表，用户+曲谱唯一 | 演示账号预置 | 4 |
 | `zjh_bean_log` | 谱豆流水表 | `data/user.json` | 8 |
 | `zjh_content_block` | 结构数据块（分类/歌手/轮播/榜单/资料/练琴/热搜） | `data/*.json` | 7 |
+| `zjh_verify_code` | 验证码表（6 位码、5 分钟有效、用后置 used） | 发送验证码时写入 | 动态 |
+
+> 合计 14 张表（AI 6 张 + 业务 8 张）。`zjh_user` 于 2026-12-10 补充
+> `location / gender / bio / wechat_openid / last_login_at` 五个字段，
+> 支撑个人信息页的读写与微信一键登录。
 
 ---
 
@@ -395,7 +400,53 @@ CREATE TABLE IF NOT EXISTS zjh_content_block (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 ```
 
-## 八、业务数据导入
+## 八、个人信息与验证码表变更（2026-12-10）
+
+### 1. zjh_user 新增字段
+
+```sql
+ALTER TABLE zjh_user ADD COLUMN location      VARCHAR(60)  NOT NULL DEFAULT '地球' COMMENT '所在地';
+ALTER TABLE zjh_user ADD COLUMN gender        VARCHAR(10)  NOT NULL DEFAULT '保密' COMMENT '性别';
+ALTER TABLE zjh_user ADD COLUMN bio           VARCHAR(200) NOT NULL DEFAULT ''     COMMENT '个人简介';
+ALTER TABLE zjh_user ADD COLUMN wechat_openid VARCHAR(80)  NOT NULL DEFAULT ''     COMMENT '微信 openid';
+ALTER TABLE zjh_user ADD COLUMN last_login_at DATETIME     NULL                    COMMENT '最近登录时间';
+```
+
+> 这五条同时写在 `db/migrations.js` 里，后端启动与 `npm run init-db` 都会执行，
+> 重复执行产生的 1060（字段已存在）错误会被忽略，不需要手动判断。
+
+### 2. 验证码表 zjh_verify_code
+
+```sql
+CREATE TABLE IF NOT EXISTS zjh_verify_code (
+  id         INT          NOT NULL AUTO_INCREMENT COMMENT '主键',
+  account    VARCHAR(60)  NOT NULL                COMMENT '手机号或邮箱',
+  code       CHAR(6)      NOT NULL                COMMENT '6 位数字验证码',
+  scene      VARCHAR(20)  NOT NULL DEFAULT 'login' COMMENT '场景：login / register',
+  expires_at DATETIME     NOT NULL                COMMENT '过期时间',
+  used       TINYINT      NOT NULL DEFAULT 0      COMMENT '1 已使用',
+  created_at DATETIME     NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '发送时间',
+  PRIMARY KEY (id),
+  KEY idx_code_account (account, scene),
+  KEY idx_code_expire (expires_at)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='验证码表';
+```
+
+### 3. 验证码校验 SQL（接口内部实际执行）
+
+```sql
+-- 取该账号最新一条未使用且未过期的验证码
+SELECT * FROM zjh_verify_code
+WHERE account = ? AND used = 0 AND expires_at > NOW()
+ORDER BY id DESC LIMIT 1;
+
+-- 校验通过后立即置为已使用，避免重复登录
+UPDATE zjh_verify_code SET used = 1 WHERE id = ?;
+```
+
+---
+
+## 九、业务数据导入
 
 ```bash
 cd backend
@@ -419,7 +470,7 @@ npm run init-catalog
 > 安全说明：本文件不记录任何明文密码的哈希值；`admin / zjh@904` 仅为课程演示账号，
 > 生产环境必须改为强密码并删除演示账号。
 
-## 九、校验语句
+## 十、校验语句
 
 ```sql
 USE youpume_llm;
@@ -429,6 +480,15 @@ SELECT COUNT(*) AS users FROM zjh_user;            -- 10
 SELECT COUNT(*) AS posts FROM zjh_post;            -- 6
 SELECT COUNT(*) AS beans FROM zjh_bean_log;        -- 8
 SELECT COUNT(*) AS blocks FROM zjh_content_block;  -- 7
+SELECT COUNT(*) AS codes FROM zjh_verify_code;     -- 动态（用后保留，便于答辩演示）
+
+-- 个人信息字段与微信绑定情况
+SELECT account, nickname, location, gender, bio, wechat_openid, last_login_at
+FROM zjh_user ORDER BY id LIMIT 5;
+
+-- 某用户的登录设备数（个人页「当前登录 N 台设备」同源）
+SELECT COUNT(*) AS devices FROM zjh_auth_token
+WHERE user_id = ? AND expires_at > NOW();
 
 -- 曲谱类型分布（后台环形图同源）
 SELECT types, COUNT(*) FROM zjh_song WHERE status = 1 GROUP BY types;
@@ -439,4 +499,4 @@ FROM zjh_user WHERE role = 'user' AND created_at >= DATE_SUB(CURDATE(), INTERVAL
 GROUP BY d ORDER BY d;
 ```
 
-修改时间：2026-12-07
+修改时间：2026-12-10

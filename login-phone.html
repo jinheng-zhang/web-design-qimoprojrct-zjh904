@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<!--
+  姓名：张敬恒 | 学号：24001010904 | 时间：2026-12-10 | 大模型：DeepSeek-V4.1-Flash
+  页面：手机、邮箱登录 —— 输入账号后判断是否存在（POST /api/auth/exists）
+  说明：未注册的账号进入「创建账号」流程，已注册的进入「验证码登录」流程
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>有谱么 · 手机邮箱登录 — 张敬恒 24001010904</title>
+  <link rel="icon" type="image/svg+xml" href="assets/images/logo.svg">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+<div class="zhangjingheng_phone zj_auth">
+
+  <div class="zhangjingheng_statusbar">
+    <span class="zhangjingheng_statusbar_time">13:26</span>
+    <span class="zhangjingheng_dynamic_island">
+      <img src="assets/images/avatar-6.svg" alt="">
+      <i class="zhangjingheng_island_dot"></i>
+    </span>
+    <span class="zhangjingheng_statusbar_icons">
+      <svg class="zj_ic"><use href="#zj-signal"/></svg>
+      <span class="zhangjingheng_statusbar_battery">72</span>
+    </span>
+  </div>
+
+  <button class="zhangjingheng_auth_back" id="zhangjingheng_phone_back" aria-label="返回">
+    <svg class="zj_ic"><use href="#zj-back"/></svg>
+  </button>
+
+  <main class="zhangjingheng_page">
+    <div class="zhangjingheng_auth_wrap zj_form">
+
+      <h1 class="zhangjingheng_auth_title">手机、邮箱登录</h1>
+      <p class="zhangjingheng_auth_sub">未注册的将生成新账号</p>
+
+      <form id="zhangjingheng_phone_form" novalidate>
+        <div class="zhangjingheng_auth_input">
+          <input id="zhangjingheng_account" type="text" inputmode="text"
+                 placeholder="请输入手机或邮箱" autocomplete="username" maxlength="60">
+        </div>
+
+        <p class="zhangjingheng_auth_tip" id="zhangjingheng_phone_tip"></p>
+
+        <button type="submit" class="zhangjingheng_btn_next" id="zhangjingheng_next" disabled>下一步</button>
+      </form>
+
+      <div class="zhangjingheng_auth_social zj_bottom">
+        <button class="zj_social zj_social_black" data-social="Apple" aria-label="Apple 登录">
+          <svg class="zj_ic"><use href="#zj-apple"/></svg>
+        </button>
+        <button class="zj_social zj_social_green" id="zhangjingheng_back_wechat" aria-label="微信登录">
+          <svg class="zj_ic"><use href="#zj-wechat"/></svg>
+        </button>
+        <button class="zj_social zj_social_blue" data-social="QQ" aria-label="QQ 登录">
+          <svg class="zj_ic"><use href="#zj-qq"/></svg>
+        </button>
+      </div>
+
+      <p class="zhangjingheng_auth_note">
+        <a href="login-pass.html">使用账号密码登录</a><span>·</span><a href="index.html">先随便逛逛</a>
+      </p>
+
+    </div>
+  </main>
+
+</div>
+
+<script src="js/common.js"></script>
+<script src="js/login-phone.js"></script>
+</body>
+</html>

@@ -1,7 +1,9 @@
 <!DOCTYPE html>
 <!--
-  姓名：张敬恒 | 学号：24001010904 | 时间：2026-12-07 | 大模型：DeepSeek-V4.1-Flash
-  页面：资料编辑页 —— 头像昵称、乐器与账号安全
+  姓名：张敬恒 | 学号：24001010904 | 时间：2026-12-10 | 大模型：DeepSeek-V4.1-Flash
+  页面：个人信息编辑 —— 头像、昵称、所在地、性别、简介与账号管理
+  说明：资料读写走 GET/PUT /api/me/profile，设备数走 GET /api/me/devices，
+        注销走 DELETE /api/me；未登录自动跳登录页
 -->
 <html lang="zh-CN">
 <head>
@@ -13,29 +15,25 @@
   <link rel="stylesheet" href="css/pages.css">
 </head>
 <body>
-<div class="zhangjingheng_phone zj_white">
+<div class="zhangjingheng_phone zj_profile">
 
   <!-- 状态栏（截图样式：时间 + 灵动岛 + 信号电量） -->
   <div class="zhangjingheng_statusbar">
-    <span class="zhangjingheng_statusbar_time">9:41</span>
+    <span class="zhangjingheng_statusbar_time">13:22</span>
     <span class="zhangjingheng_dynamic_island">
       <img src="assets/images/avatar-6.svg" alt="">
       <i class="zhangjingheng_island_dot"></i>
     </span>
     <span class="zhangjingheng_statusbar_icons">
       <svg class="zj_ic"><use href="#zj-signal"/></svg>
-      <span class="zhangjingheng_statusbar_battery">48</span>
+      <span class="zhangjingheng_statusbar_battery">78</span>
     </span>
   </div>
 
-  <!-- 页面头部：返回 + 更多（截图无标题） -->
-  <header class="zhangjingheng_header" style="border-bottom:none">
+  <!-- 页面头部：只有返回（与截图一致） -->
+  <header class="zhangjingheng_header zj_plain">
     <button class="zhangjingheng_header_btn" id="zhangjingheng_btn_back" aria-label="返回">
       <svg class="zj_ic"><use href="#zj-back"/></svg>
-    </button>
-    <div class="zhangjingheng_header_title"></div>
-    <button class="zhangjingheng_header_btn" id="zhangjingheng_btn_more" aria-label="更多">
-      <svg class="zj_ic"><use href="#zj-more"/></svg>
     </button>
   </header>
 
@@ -54,7 +52,7 @@
       </div>
 
       <!-- 资料分组 -->
-      <div class="zhangjingheng_minelist">
+      <div class="zhangjingheng_minelist zj_pe_card">
         <button class="zhangjingheng_minerow" data-field="name">
           <span class="zhangjingheng_minerow_name">昵称</span>
           <span class="zhangjingheng_pe_value" id="zhangjingheng_pe_name">Hengx1ng</span>
@@ -79,25 +77,25 @@
 
       <!-- 账号管理 -->
       <p class="zhangjingheng_pe_group">账号管理</p>
-      <div class="zhangjingheng_minelist">
+      <div class="zhangjingheng_minelist zj_pe_card">
         <button class="zhangjingheng_minerow" id="zhangjingheng_pe_devices">
           <span class="zhangjingheng_minerow_name">当前登录</span>
-          <span class="zhangjingheng_pe_value">3台设备</span>
+          <span class="zhangjingheng_pe_value" id="zhangjingheng_pe_device_count">1台设备</span>
           <span class="zhangjingheng_minerow_arrow"><svg class="zj_ic"><use href="#zj-chevron"/></svg></span>
         </button>
         <button class="zhangjingheng_minerow" id="zhangjingheng_pe_wechat">
           <span class="zhangjingheng_minerow_name">微信</span>
-          <span class="zhangjingheng_pe_value">已绑定</span>
+          <span class="zhangjingheng_pe_value" id="zhangjingheng_pe_wechat_value">已绑定</span>
           <span class="zhangjingheng_minerow_arrow"><svg class="zj_ic"><use href="#zj-chevron"/></svg></span>
         </button>
         <button class="zhangjingheng_minerow" id="zhangjingheng_pe_phone">
           <span class="zhangjingheng_minerow_name">手机</span>
-          <span class="zhangjingheng_pe_value">未绑定</span>
+          <span class="zhangjingheng_pe_value" id="zhangjingheng_pe_phone_value">未绑定</span>
           <span class="zhangjingheng_minerow_arrow"><svg class="zj_ic"><use href="#zj-chevron"/></svg></span>
         </button>
         <button class="zhangjingheng_minerow" id="zhangjingheng_pe_mail">
           <span class="zhangjingheng_minerow_name">邮箱</span>
-          <span class="zhangjingheng_pe_value">未绑定</span>
+          <span class="zhangjingheng_pe_value" id="zhangjingheng_pe_mail_value">未绑定</span>
           <span class="zhangjingheng_minerow_arrow"><svg class="zj_ic"><use href="#zj-chevron"/></svg></span>
         </button>
       </div>

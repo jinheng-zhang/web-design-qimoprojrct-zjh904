@@ -1,6 +1,6 @@
 /* ============================================================
  * 有谱么 APP 一比一复刻 · 公共脚本
- * 姓名：张敬恒  学号：24001010904  课程：高级网页设计 I
+ * 姓名：张敬恒  学号：24001010904  课程：高级网页设计 I  时间：2026-12-10
  * 说明：本地 SVG 图标库注入、mock 数据接口封装、Toast、本地存储、通用渲染器
  * ============================================================ */
 (function () {
@@ -82,7 +82,12 @@
     'zj-moon': '<path d="M20.2 13.6A8.6 8.6 0 0 1 10.4 3.8 8.6 8.6 0 1 0 20.2 13.6z"/>',
     'zj-vip': '<path d="M4 17.5 5.5 8l5 4L12 6.5l1.5 5.5 5-4L20 17.5z"/><path d="M6.5 20.5h11"/>',
     'zj-redpack': '<rect x="4" y="3.5" width="16" height="17" rx="2.5"/><circle cx="12" cy="9.5" r="3.4"/><path d="M12 12.9c1.6 1.2 3 1.5 4.6 1.3"/><path d="M8.4 15.8c1.1.7 2.3 1 3.6 1s2.5-.3 3.6-1"/>',
-    'zj-doc': '<path d="M6 3.5h8L19 8.5V20a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4.5a1 1 0 0 1 1-1z"/><path d="M13.5 3.5V9H19"/><path d="M8.8 12.5h6.4M8.8 16h4.2"/>'
+    'zj-doc': '<path d="M6 3.5h8L19 8.5V20a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4.5a1 1 0 0 1 1-1z"/><path d="M13.5 3.5V9H19"/><path d="M8.8 12.5h6.4M8.8 16h4.2"/>',
+    /* 第三方登录品牌图标：实心绘制，去掉描边以保持品牌识别度 */
+    'zj-wechat': '<path fill="currentColor" fill-rule="evenodd" stroke="none" d="M9.2 3.4c-3.7 0-6.7 2.5-6.7 5.6 0 1.8 1 3.3 2.6 4.4l-.7 2.4 2.6-1.3c.7.2 1.5.3 2.2.3h.4a5.3 5.3 0 0 1-.2-1.4c0-3 2.7-5.4 6.1-5.4h.6c-.7-2.6-3.4-4.6-6.9-4.6zm-2.4 3.1a.95.95 0 1 1 0 1.9.95.95 0 0 1 0-1.9zm4.8 0a.95.95 0 1 1 0 1.9.95.95 0 0 1 0-1.9z"/><path fill="currentColor" stroke="none" d="M17.6 8.9c-3.1 0-5.6 2.1-5.6 4.7s2.5 4.7 5.6 4.7c.7 0 1.4-.1 2-.3l2.2 1.1-.6-2c1.2-.9 2-2.1 2-3.5 0-2.6-2.5-4.7-5.6-4.7zm-1.7 2.5a.8.8 0 1 1 0 1.6.8.8 0 0 1 0-1.6zm3.5 0a.8.8 0 1 1 0 1.6.8.8 0 0 1 0-1.6z"/>',
+    'zj-apple': '<path fill="currentColor" stroke="none" d="M16.4 12.6c0-2.2 1.8-3.3 1.9-3.4-1-1.5-2.6-1.7-3.2-1.7-1.4-.1-2.6.8-3.3.8-.7 0-1.7-.8-2.8-.8-1.5 0-2.8.9-3.6 2.2-1.5 2.6-.4 6.5 1.1 8.6.7 1 1.6 2.2 2.7 2.1 1.1 0 1.5-.7 2.8-.7s1.6.7 2.7.7c1.1 0 1.8-1 2.5-2 .8-1.1 1.1-2.2 1.1-2.3-.1 0-2-.8-2-2.4zM14.3 6c.6-.7 1-1.7.9-2.7-.9 0-1.9.6-2.5 1.3-.6.6-1 1.6-.9 2.6 1 .1 2-.5 2.5-1.2z"/>',
+    'zj-qq': '<path fill="currentColor" fill-rule="evenodd" stroke="none" d="M12 2.9c-2.5 0-4.2 1.8-4.2 4.2 0 .5-.2 1-.5 1.4-1 1.3-1.7 2.9-1.7 4.5 0 .7.1 1.3.4 1.8-.4.5-.7 1.1-.7 1.7 0 1.2 1.3 2.2 3.2 2.2.5 0 .9 0 1.3-.1.5.2 1 .3 1.7.3h1c.7 0 1.2-.1 1.7-.3.4.1.8.1 1.3.1 1.9 0 3.2-1 3.2-2.2 0-.6-.3-1.2-.7-1.7.3-.5.4-1.1.4-1.8 0-1.6-.7-3.2-1.7-4.5-.3-.4-.5-.9-.5-1.4 0-2.4-1.7-4.2-4.2-4.2zm-1.7 5.2a.95.95 0 1 1 0 1.9.95.95 0 0 1 0-1.9zm3.4 0a.95.95 0 1 1 0 1.9.95.95 0 0 1 0-1.9z"/>',
+    'zj-phone-solid': '<path fill="currentColor" stroke="none" d="M8.2 2.6h7.6a1.8 1.8 0 0 1 1.8 1.8v15.2a1.8 1.8 0 0 1-1.8 1.8H8.2a1.8 1.8 0 0 1-1.8-1.8V4.4a1.8 1.8 0 0 1 1.8-1.8zm2.3 2.1a.7.7 0 0 0 0 1.4h3a.7.7 0 0 0 0-1.4h-3zm1.5 13.4a1 1 0 1 0 0-2 1 1 0 0 0 0 2z"/>'
   };
 
   /* 注入 SVG 图标库到文档 */
@@ -281,6 +286,146 @@
     return probeAPI().then(function (online) {
       if (!online) { done(); return null; }
       return apiRequest('auth/logout', { method: 'POST' }).then(done).catch(done);
+    });
+  }
+
+  /* ============================================================
+   * 验证码登录 / 微信授权登录 / 资料维护
+   * 说明：在线走后端接口，离线（静态托管、file://）用本地演示逻辑，
+   *      保证四个登录相关页面在没有后端时也能演示完整流程
+   * ============================================================ */
+  function offlineUser(account, nickname) {
+    return {
+      id: 'local-' + Date.now(),
+      account: account,
+      nickname: nickname || ('琴友' + String(account).slice(-4)),
+      avatar: 'assets/images/avatar-6.svg',
+      instrument: '木吉他',
+      minutes: 0,
+      location: '地球',
+      gender: '保密',
+      bio: '',
+      role: 'user',
+      status: 1,
+      offline: true,
+      bindings: {
+        wechat: /^wx_/.test(String(account)),
+        phone: /^1[3-9]\d{9}$/.test(String(account)),
+        email: /@/.test(String(account))
+      }
+    };
+  }
+
+  /* 判断账号是否已注册 */
+  function checkAccount(account) {
+    return probeAPI().then(function (online) {
+      if (!online) {
+        var exists = localAccounts().some(function (item) { return item.account === account; });
+        return { account: account, masked: account, exists: exists, nickname: '', avatar: '' };
+      }
+      return apiRequest('auth/exists', {
+        method: 'POST', auth: false, body: { account: account }
+      });
+    });
+  }
+
+  /* 发送验证码：演示环境后端直接回传验证码 */
+  function sendCode(account, scene) {
+    return probeAPI().then(function (online) {
+      if (!online) {
+        return { account: account, masked: account, code: '123456', mock: true, resendAfter: 60, expiresIn: 300 };
+      }
+      return apiRequest('auth/send-code', {
+        method: 'POST', auth: false, body: { account: account, scene: scene || 'login' }
+      });
+    });
+  }
+
+  /* 验证码登录：未注册时由后端自动建号 */
+  function loginByCode(account, code) {
+    return probeAPI().then(function (online) {
+      if (!online) {
+        if (String(code).trim() !== '123456') {
+          throw new Error('离线演示模式下验证码固定为 123456');
+        }
+        var hit = localAccounts().filter(function (item) { return item.account === account; })[0];
+        var user = hit ? hit.user : offlineUser(account);
+        if (!hit) {
+          var list = localAccounts();
+          list.push({ account: account, pwd: '', user: user });
+          store.set('localAccounts', list);
+        }
+        saveSession({ token: 'local-' + Date.now(), user: user });
+        return { token: 'local', user: user, created: !hit, offline: true };
+      }
+      return apiRequest('auth/login-code', {
+        method: 'POST', auth: false, body: { account: account, code: String(code).trim() }
+      }).then(function (data) { saveSession(data); return data; });
+    });
+  }
+
+  /* 微信一键登录：课程环境为模拟授权 */
+  function wechatLogin(payload) {
+    payload = payload || {};
+    return probeAPI().then(function (online) {
+      if (!online) {
+        var user = offlineUser('wx_demo_904', payload.nickname || '恒星');
+        user.bindings.wechat = true;
+        saveSession({ token: 'local-' + Date.now(), user: user });
+        return { token: 'local', user: user, offline: true };
+      }
+      return apiRequest('auth/wechat', {
+        method: 'POST', auth: false,
+        body: { openid: payload.openid || 'wx_demo_904', nickname: payload.nickname || '恒星' }
+      }).then(function (data) { saveSession(data); return data; });
+    });
+  }
+
+  /* 读取当前登录用户的资料（含设备数、绑定状态） */
+  function fetchProfile() {
+    return probeAPI().then(function (online) {
+      if (!online) {
+        var user = currentUser();
+        if (!user) { throw new Error('未登录'); }
+        return Object.assign({}, user, { deviceCount: 1 });
+      }
+      return apiRequest('me/profile');
+    });
+  }
+
+  /* 更新资料：成功后同步本地用户缓存，页面其它位置立刻生效 */
+  function updateProfile(patch) {
+    return probeAPI().then(function (online) {
+      if (!online) {
+        var user = Object.assign({}, currentUser() || {}, patch);
+        store.set('user', user);
+        return Object.assign({}, user, { deviceCount: 1 });
+      }
+      return apiRequest('me/profile', { method: 'PUT', body: patch }).then(function (user) {
+        store.set('user', user);
+        return user;
+      });
+    });
+  }
+
+  /* 当前登录设备列表 */
+  function myDevices() {
+    return probeAPI().then(function (online) {
+      if (!online) {
+        return { count: 1, list: [{ id: 'local-001', name: '当前设备 · 网页端', current: true }] };
+      }
+      return apiRequest('me/devices');
+    });
+  }
+
+  /* 注销账号 */
+  function deleteAccount() {
+    return probeAPI().then(function (online) {
+      if (!online) { clearSession(); return null; }
+      return apiRequest('me', { method: 'DELETE' }).then(function (data) {
+        clearSession();
+        return data;
+      });
     });
   }
 
@@ -543,7 +688,16 @@
       currentUser: currentUser,
       isLogged: isLogged,
       isAdmin: isAdmin,
-      clear: clearSession
+      clear: clearSession,
+      /* 三级项目新增：验证码 / 微信 / 资料维护 */
+      checkAccount: checkAccount,
+      sendCode: sendCode,
+      loginByCode: loginByCode,
+      wechatLogin: wechatLogin,
+      fetchProfile: fetchProfile,
+      updateProfile: updateProfile,
+      devices: myDevices,
+      deleteAccount: deleteAccount
     }
   };
 })();

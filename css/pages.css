@@ -914,3 +914,332 @@
 
 /* 底部面板：留出安全区，最后一项不被裁切 */
 .zhangjingheng_sheet { padding-bottom: 26px; }
+
+/* ============================================================
+ * 三级项目：登录 / 注册四页（微信一键、手机邮箱、创建账号、密码登录）
+ * 设计对照：有谱么真机截图 —— 粉紫柔光背景、白色胶囊输入框、
+ *          红色主按钮（禁用态为浅粉）、底部第三方登录圆形图标
+ * ============================================================ */
+
+/* 柔光渐变背景：多层径向渐变叠加，模拟截图中的粉紫光斑 */
+.zhangjingheng_phone.zj_auth {
+  background:
+    radial-gradient(circle at 12% 6%, #f9d6de 0%, rgba(249, 214, 222, 0) 42%),
+    radial-gradient(circle at 92% 4%, #e8dcf4 0%, rgba(232, 220, 244, 0) 38%),
+    radial-gradient(circle at 4% 44%, #e2e1f8 0%, rgba(226, 225, 248, 0) 40%),
+    radial-gradient(circle at 96% 36%, #fbd9d2 0%, rgba(251, 217, 210, 0) 42%),
+    radial-gradient(circle at 46% 74%, #f6e7f1 0%, rgba(246, 231, 241, 0) 52%),
+    linear-gradient(180deg, #fdf8f9 0%, #fbf7fb 46%, #ffffff 100%);
+}
+.zj_auth .zhangjingheng_statusbar { background: transparent; }
+.zj_auth .zhangjingheng_page { background: transparent; }
+
+/* 返回箭头：浮在背景上，不占布局 */
+.zhangjingheng_auth_back {
+  position: absolute;
+  top: 52px;
+  left: 10px;
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--zj-ink);
+  z-index: 12;
+}
+.zhangjingheng_auth_back .zj_ic { width: 24px; height: 24px; stroke-width: 1.8; }
+.zhangjingheng_auth_back:active { opacity: 0.55; }
+
+.zj_auth .zhangjingheng_auth_wrap {
+  position: relative;
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+  padding: 0 24px;
+}
+
+/* ---------- 微信一键登录页 ---------- */
+.zhangjingheng_wx_head { text-align: center; padding-top: 205px; }
+.zhangjingheng_wx_avatar {
+  width: 76px; height: 76px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin: 0 auto;
+  border: 2px solid rgba(255, 255, 255, 0.9);
+  box-shadow: 0 6px 18px rgba(120, 96, 112, 0.14);
+}
+.zhangjingheng_wx_name { font-size: 19px; font-weight: 700; margin-top: 12px; letter-spacing: 0.2px; }
+.zhangjingheng_wx_hint {
+  display: flex; align-items: center; justify-content: center; gap: 5px;
+  font-size: 12px; color: var(--zj-ink-2); margin-top: 8px;
+}
+.zj_wx_badge {
+  width: 16px; height: 16px; border-radius: 50%;
+  background: #07c160; color: #fff;
+  display: inline-flex; align-items: center; justify-content: center;
+  flex: none;
+}
+.zj_wx_badge .zj_ic { width: 10px; height: 10px; stroke-width: 3; }
+
+.zhangjingheng_auth_actions { margin-top: 104px; }
+
+.zhangjingheng_btn_wx {
+  width: 100%;
+  height: 50px;
+  border-radius: 25px;
+  background: #07c160;
+  color: #fff;
+  font-size: 16px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  box-shadow: 0 8px 20px rgba(7, 193, 96, 0.24);
+  transition: transform 0.15s ease, background 0.2s ease;
+}
+.zhangjingheng_btn_wx .zj_ic { width: 21px; height: 21px; }
+.zhangjingheng_btn_wx:active { transform: scale(0.985); background: #06ad57; }
+.zhangjingheng_btn_wx[disabled] { opacity: 0.7; pointer-events: none; }
+
+.zhangjingheng_btn_ghost {
+  width: 100%;
+  height: 50px;
+  border-radius: 25px;
+  margin-top: 12px;
+  background: #fff;
+  color: var(--zj-ink-2);
+  font-size: 16px;
+  box-shadow: 0 2px 10px rgba(120, 96, 112, 0.08);
+  transition: transform 0.15s ease;
+}
+.zhangjingheng_btn_ghost:active { transform: scale(0.985); }
+
+/* ---------- 底部第三方登录圆形图标 ---------- */
+.zhangjingheng_auth_social {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 42px;
+  margin-top: auto;
+  margin-bottom: 92px;
+  padding: 0;
+}
+.zhangjingheng_auth_social.zj_bottom { margin-top: auto; }
+.zj_social {
+  width: 44px; height: 44px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  color: #fff;
+  transition: transform 0.16s ease;
+}
+.zj_social:active { transform: scale(0.92); }
+.zj_social .zj_ic { width: 23px; height: 23px; }
+.zj_social_red { background: #e8503f; }
+.zj_social_black { background: #17181b; }
+.zj_social_blue { background: #12b7f5; }
+.zj_social_green { background: #07c160; }
+
+.zhangjingheng_auth_note {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 4px;
+  text-align: center;
+  font-size: 12px;
+  color: var(--zj-ink-2);
+  padding: 0 24px 10px;
+  margin: 0;
+}
+.zhangjingheng_auth_note a { color: var(--zj-ink-2); }
+.zhangjingheng_auth_note span { margin: 0 6px; color: var(--zj-ink-3); }
+
+/* ---------- 手机邮箱登录 / 创建账号：左对齐大标题表单 ---------- */
+.zj_auth .zhangjingheng_auth_wrap.zj_form { padding-top: 200px; }
+.zhangjingheng_auth_title {
+  font-size: 27px;
+  font-weight: 800;
+  letter-spacing: -0.6px;
+  color: var(--zj-ink);
+}
+.zhangjingheng_auth_sub {
+  font-size: 13px;
+  color: var(--zj-ink-2);
+  margin-top: 10px;
+  margin-bottom: 26px;
+}
+.zhangjingheng_auth_input {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 52px;
+  padding: 0 16px;
+  border-radius: 11px;
+  background: #fff;
+  box-shadow: 0 2px 10px rgba(120, 96, 112, 0.06);
+  margin-bottom: 12px;
+  transition: box-shadow 0.2s ease;
+}
+.zhangjingheng_auth_input input {
+  flex: 1;
+  min-width: 0;
+  font-size: 15px;
+  background: transparent;
+  border: 0;
+  outline: none;
+  color: var(--zj-ink);
+}
+.zhangjingheng_auth_input input::placeholder { color: var(--zj-ink-3); }
+.zhangjingheng_auth_input.zj_invalid { box-shadow: 0 0 0 2px rgba(232, 80, 63, 0.32); }
+.zhangjingheng_auth_input.zj_code { padding-right: 8px; }
+
+.zhangjingheng_code_btn {
+  flex: none;
+  height: 34px;
+  padding: 0 13px;
+  border-radius: 8px;
+  background: var(--zj-red);
+  color: #fff;
+  font-size: 12.5px;
+  font-weight: 600;
+  transition: background 0.2s ease;
+}
+.zhangjingheng_code_btn:active { background: var(--zj-red-deep); }
+.zhangjingheng_code_btn.zj_disabled { background: #f6cfc9; pointer-events: none; }
+
+/* 主按钮：禁用态为浅粉底 + 浅红字（与截图完全一致） */
+.zhangjingheng_btn_next {
+  display: block;
+  width: 100%;
+  height: 50px;
+  border-radius: 25px;
+  margin-top: 10px;
+  background: var(--zj-red);
+  color: #fff;
+  font-size: 16px;
+  font-weight: 600;
+  transition: background 0.2s ease, color 0.2s ease, transform 0.15s ease;
+}
+.zhangjingheng_btn_next:active { transform: scale(0.988); background: var(--zj-red-deep); }
+.zhangjingheng_btn_next[disabled] {
+  background: #fbe6e3;
+  color: #f2a79f;
+  pointer-events: none;
+}
+
+.zhangjingheng_auth_eye {
+  flex: none;
+  font-size: 12px;
+  color: var(--zj-ink-2);
+  padding: 4px 2px;
+}
+
+.zj_auth .zhangjingheng_auth_tip {
+  min-height: 18px;
+  padding: 2px 4px 6px;
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--zj-ink-2);
+}
+
+/* 密码登录页的演示账号提示 */
+.zhangjingheng_pass_demo {
+  margin: 22px 0 0;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.7);
+  font-size: 12px;
+  color: var(--zj-ink-2);
+  line-height: 1.8;
+}
+.zhangjingheng_pass_demo b { color: var(--zj-ink); font-weight: 600; }
+
+/* ============================================================
+ * 个人信息页：无边框头部、卡片间距、头像选择与设备列表
+ * ============================================================ */
+.zhangjingheng_header.zj_plain { background: transparent; border-bottom: 0; }
+.zhangjingheng_pe_avatar { padding: 58px 0 26px; }
+.zhangjingheng_pe_avatar_box { width: 80px; height: 80px; }
+.zhangjingheng_pe_avatar_box img { width: 80px; height: 80px; }
+.zhangjingheng_pe_cam { width: 23px; height: 23px; right: 0; bottom: 1px; }
+.zhangjingheng_pe_tip { font-size: 12px; margin-top: 12px; }
+.zhangjingheng_pe_group { font-size: 12px; padding: 18px 26px 9px; }
+.zhangjingheng_minelist.zj_pe_card { margin: 0 16px; border-radius: 10px; box-shadow: 0 1px 2px rgba(23, 26, 31, 0.03); }
+.zhangjingheng_pe_card .zhangjingheng_minerow { padding: 16px; }
+.zhangjingheng_pe_logout { width: calc(100% - 32px); margin: 34px auto 0; }
+.zhangjingheng_pe_del { margin: 16px auto 30px; font-size: 14px; }
+
+.zhangjingheng_sheet_desc {
+  font-size: 12px;
+  color: var(--zj-ink-2);
+  text-align: center;
+  padding: 0 26px 14px;
+  line-height: 1.7;
+}
+
+.zj_avatar_grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  padding: 4px 22px 18px;
+}
+.zj_avatar_item {
+  position: relative;
+  padding: 0;
+  border-radius: 50%;
+  line-height: 0;
+}
+.zj_avatar_item img {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid transparent;
+  transition: border-color 0.2s ease, transform 0.15s ease;
+}
+.zj_avatar_item.zj_on img { border-color: var(--zj-red); }
+.zj_avatar_item:active img { transform: scale(0.94); }
+.zj_avatar_check {
+  position: absolute;
+  right: -2px; bottom: -2px;
+  width: 18px; height: 18px;
+  border-radius: 50%;
+  background: var(--zj-red);
+  color: #fff;
+  display: flex; align-items: center; justify-content: center;
+  border: 2px solid #fff;
+}
+.zj_avatar_check .zj_ic { width: 10px; height: 10px; stroke-width: 3; }
+
+.zhangjingheng_pe_devlist { padding: 0 16px 8px; }
+.zhangjingheng_pe_devrow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 12px;
+  border-radius: 10px;
+  background: #f7f8fa;
+  margin-bottom: 8px;
+  color: var(--zj-ink-2);
+}
+.zhangjingheng_pe_devrow.zj_on { background: #fdeeec; color: var(--zj-red); }
+.zhangjingheng_pe_devname { font-size: 13.5px; font-weight: 600; color: var(--zj-ink); }
+.zhangjingheng_pe_devrow.zj_on .zhangjingheng_pe_devname { color: var(--zj-red); }
+.zhangjingheng_pe_devtime { font-size: 11.5px; color: var(--zj-ink-2); margin-top: 2px; }
+
+/* 个人信息页：页面底色比全局纸灰更浅，卡片投影更弱 */
+.zhangjingheng_phone.zj_profile { background: #fafbfc; }
+.zj_profile .zhangjingheng_header.zj_plain { background: transparent; }
+
+/* 我的页：昵称与头像都可点进资料编辑页 */
+.zhangjingheng_mine_nick { color: var(--zj-ink); display: block; }
+.zhangjingheng_mine_avatar #zhangjingheng_avatar_link { display: block; line-height: 0; }
+.zhangjingheng_mine_avatar #zhangjingheng_btn_edit {
+  font-size: 11px;
+  color: var(--zj-ink-2);
+  margin-top: 7px;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}

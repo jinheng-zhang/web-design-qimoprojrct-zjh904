@@ -1,6 +1,6 @@
 /* ============================================================
  * 有谱么 APP 一比一复刻 · 我的页面脚本
- * 姓名：张敬恒 | 学号：24001010904 | 时间：2026-12-07 | 大模型：DeepSeek-V4.1-Flash
+ * 姓名：张敬恒 | 学号：24001010904 | 时间：2026-12-10 | 大模型：DeepSeek-V4.1-Flash
  * 数据接口：data/user.json
  * 功能：昵称/头像、乐器与黑夜模式切换（本地持久化）、通知红点、
  *       客服/关于等入口、退出登录、后台管理隐藏入口
@@ -25,6 +25,11 @@
     yoopu.$('#zhangjingheng_mine_nick').textContent = nickname;
     yoopu.$('#zhangjingheng_mine_avatar_img').src = avatar;
     yoopu.$('#zhangjingheng_mine_avatar_img').alt = nickname + '头像';
+
+    /* 头像与昵称：已登录进资料编辑页，游客先去登录 */
+    var target = logged ? 'profile-edit.html' : 'login.html';
+    yoopu.$('#zhangjingheng_mine_nick').setAttribute('href', target);
+    yoopu.$('#zhangjingheng_avatar_link').setAttribute('href', target);
 
     /* 已登录显示个人页与退出，游客显示登录入口 */
     yoopu.$('#zhangjingheng_btn_profile').style.display = logged ? '' : 'none';

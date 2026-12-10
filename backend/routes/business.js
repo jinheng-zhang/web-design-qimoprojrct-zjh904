@@ -9,6 +9,7 @@
 'use strict';
 
 const express = require('express');
+const crypto = require('crypto');
 const db = require('../db');
 const auth = require('../services/auth');
 
@@ -361,6 +362,234 @@ router.post('/auth/logout', auth.requireAuth, async function (req, res, next) {
   try {
     await auth.revokeToken(req.token);
     ok(res, null, '已退出登录');
+  } catch (err) { next(err); }
+});
+
+/* ============================================================
+ * 三之二、验证码登录 / 微信一键登录（本地演示版）
+ * 说明：课程环境没有短信与微信开放平台网关，
+ *       验证码由服务端生成后直接随响应返回（仅演示用），
+ *       微信授权用固定 openid 模拟，两次登录可复用同一账号
+ * ============================================================ */
+const CODE_TTL_MINUTES = 5;      /* 验证码有效期 5 分钟 */
+const CODE_RESEND_SECONDS = 60;  /* 60 秒内不允许重复发送 */
+
+function isAccount(value) {
+  return /^1[3-9]\d{9}$/.test(value) || /^[\w.-]+@[\w.-]+\.\w+$/.test(value);
+}
+
+/* 手机号 / 邮箱脱敏：158****9056、ab***@qq.com */
+function maskAccount(account) {
+  if (/^1[3-9]\d{9}$/.test(account)) { return account.slice(0, 3) + '****' + account.slice(-4); }
+  const at = account.indexOf('@');
+  if (at > 0) { return account.slice(0, Math.min(2, at)) + '***' + account.slice(at); }
+  return account;
+}
+
+/* 统计当前用户未过期的登录设备数 */
+async function deviceCount(userId) {
+  const rows = await db.query(
+    'SELECT COUNT(*) AS n FROM zjh_auth_token WHERE user_id = ? AND expires_at > NOW()',
+    [userId]
+  );
+  return Number(rows[0].n || 0);
+}
+
+/* 账号是否已注册（登录页判断走登录还是走注册） */
+router.post('/auth/exists', async function (req, res, next) {
+  try {
+    const account = text(req.body.account, 60);
+    if (!isAccount(account)) { return fail(res, 400, 4001, '请输入正确的手机号或邮箱'); }
+    const rows = await db.query(
+      'SELECT id, nickname, avatar FROM zjh_user WHERE account = ? LIMIT 1',
+      [account]
+    );
+    ok(res, {
+      account: account,
+      masked: maskAccount(account),
+      exists: rows.length > 0,
+      nickname: rows.length ? rows[0].nickname : '',
+      avatar: rows.length ? rows[0].avatar : ''
+    }, rows.length ? '账号已存在' : '账号不存在');
+  } catch (err) { next(err); }
+});
+
+/* 发送验证码：演示环境不接短信网关，验证码直接返回给前端展示 */
+router.post('/auth/send-code', async function (req, res, next) {
+  try {
+    const account = text(req.body.account, 60);
+    const scene = text(req.body.scene, 20) === 'register' ? 'register' : 'login';
+    if (!isAccount(account)) { return fail(res, 400, 4001, '请输入正确的手机号或邮箱'); }
+
+    const recent = await db.query(
+      'SELECT id FROM zjh_verify_code WHERE account = ? AND created_at > DATE_SUB(NOW(), INTERVAL ? SECOND) ORDER BY id DESC LIMIT 1',
+      [account, CODE_RESEND_SECONDS]
+    );
+    if (recent.length) {
+      return fail(res, 429, 4290, '验证码已发送，请 ' + CODE_RESEND_SECONDS + ' 秒后再试');
+    }
+
+    const code = String(crypto.randomInt(100000, 1000000));
+    await db.query(
+      'INSERT INTO zjh_verify_code (account, code, scene, expires_at) VALUES (?, ?, ?, DATE_ADD(NOW(), INTERVAL ? MINUTE))',
+      [account, code, scene, CODE_TTL_MINUTES]
+    );
+    ok(res, {
+      account: account,
+      masked: maskAccount(account),
+      scene: scene,
+      expiresIn: CODE_TTL_MINUTES * 60,
+      resendAfter: CODE_RESEND_SECONDS,
+      code: code,
+      mock: true
+    }, '验证码已发送（演示环境直接返回，正式环境对接短信网关）');
+  } catch (err) { next(err); }
+});
+
+/* 验证码校验：已注册直接登录，未注册按截图逻辑生成新账号 */
+router.post('/auth/login-code', async function (req, res, next) {
+  try {
+    const account = text(req.body.account, 60);
+    const code = text(req.body.code, 10);
+    if (!isAccount(account)) { return fail(res, 400, 4001, '请输入正确的手机号或邮箱'); }
+    if (!/^\d{6}$/.test(code)) { return fail(res, 400, 4007, '请输入 6 位数字验证码'); }
+
+    const codes = await db.query(
+      'SELECT * FROM zjh_verify_code WHERE account = ? AND used = 0 AND expires_at > NOW() ORDER BY id DESC LIMIT 1',
+      [account]
+    );
+    if (!codes.length) { return fail(res, 400, 4005, '验证码已过期，请重新获取'); }
+    if (String(codes[0].code) !== code) { return fail(res, 400, 4006, '验证码不正确'); }
+
+    await db.query('UPDATE zjh_verify_code SET used = 1 WHERE id = ?', [codes[0].id]);
+
+    let rows = await db.query('SELECT * FROM zjh_user WHERE account = ? LIMIT 1', [account]);
+    let created = false;
+
+    if (!rows.length) {
+      const result = await db.query(
+        'INSERT INTO zjh_user (account, password_hash, nickname, instrument, location, gender, role, status) VALUES (?, ?, ?, ?, ?, ?, ?, 1)',
+        [account, '', '琴友' + account.slice(-4), '木吉他', '地球', '保密', 'user']
+      );
+      rows = await db.query('SELECT * FROM zjh_user WHERE id = ?', [result.insertId]);
+      created = true;
+    }
+
+    if (rows[0].status !== 1) { return fail(res, 403, 4031, '账号已被禁用，请联系管理员'); }
+
+    const token = await auth.issueToken(rows[0].id);
+    await db.query('UPDATE zjh_user SET last_login_at = NOW() WHERE id = ?', [rows[0].id]);
+
+    ok(res, {
+      token: token.token,
+      expiresInDays: token.expiresInDays,
+      user: auth.publicUser(rows[0]),
+      created: created
+    }, created ? '账号创建成功' : '登录成功');
+  } catch (err) { next(err); }
+});
+
+/* 微信一键登录：模拟授权，固定 openid 复用同一账号 */
+router.post('/auth/wechat', async function (req, res, next) {
+  try {
+    const openid = text(req.body.openid, 80) || 'wx_demo_904';
+    const nickname = text(req.body.nickname, 60) || '恒星';
+
+    let rows = await db.query('SELECT * FROM zjh_user WHERE wechat_openid = ? LIMIT 1', [openid]);
+
+    if (!rows.length) {
+      const account = 'wx_' + crypto.randomBytes(4).toString('hex');
+      const result = await db.query(
+        'INSERT INTO zjh_user (account, password_hash, nickname, avatar, instrument, location, gender, wechat_openid, role, status) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, 1)',
+        [account, '', nickname, 'assets/images/avatar-6.svg', '木吉他', '地球', '男', openid, 'user']
+      );
+      rows = await db.query('SELECT * FROM zjh_user WHERE id = ?', [result.insertId]);
+    }
+
+    if (rows[0].status !== 1) { return fail(res, 403, 4031, '账号已被禁用，请联系管理员'); }
+
+    const token = await auth.issueToken(rows[0].id);
+    await db.query('UPDATE zjh_user SET last_login_at = NOW() WHERE id = ?', [rows[0].id]);
+
+    ok(res, {
+      token: token.token,
+      expiresInDays: token.expiresInDays,
+      user: auth.publicUser(rows[0]),
+      mock: true
+    }, '微信登录成功（课程环境为模拟授权）');
+  } catch (err) { next(err); }
+});
+
+/* ============================================================
+ * 三之三、我的资料（需登录）
+ * 说明：个人资料页读写当前账号的昵称、头像、所在地、性别、简介，
+ *       并返回登录设备数与绑定状态
+ * ============================================================ */
+router.get('/me/profile', auth.requireAuth, async function (req, res, next) {
+  try {
+    const devices = await deviceCount(req.user.id);
+    ok(res, Object.assign(auth.publicUser(req.user), { deviceCount: devices }));
+  } catch (err) { next(err); }
+});
+
+router.put('/me/profile', auth.requireAuth, async function (req, res, next) {
+  try {
+    const body = req.body || {};
+    const nickname = body.nickname === undefined ? req.user.nickname : text(body.nickname, 60);
+    if (!/^[\u4e00-\u9fa5A-Za-z0-9_]{2,12}$/.test(nickname)) {
+      return fail(res, 400, 4001, '昵称支持中英文、数字与下划线，2–12 位');
+    }
+    const location = body.location === undefined ? req.user.location : (text(body.location, 60) || '地球');
+    const genderRaw = body.gender === undefined ? req.user.gender : text(body.gender, 10);
+    if (['男', '女', '保密'].indexOf(genderRaw) === -1) {
+      return fail(res, 400, 4008, '性别只能是 男 / 女 / 保密');
+    }
+    const bio = body.bio === undefined ? req.user.bio : text(body.bio, 200);
+    const avatar = body.avatar === undefined ? req.user.avatar : (text(body.avatar, 200) || req.user.avatar);
+    const instrument = body.instrument === undefined ? req.user.instrument : (text(body.instrument, 40) || req.user.instrument);
+
+    await db.query(
+      'UPDATE zjh_user SET nickname = ?, location = ?, gender = ?, bio = ?, avatar = ?, instrument = ? WHERE id = ?',
+      [nickname, location, genderRaw, bio, avatar, instrument, req.user.id]
+    );
+    const rows = await db.query('SELECT * FROM zjh_user WHERE id = ? LIMIT 1', [req.user.id]);
+    ok(res, auth.publicUser(rows[0]), '资料已保存');
+  } catch (err) { next(err); }
+});
+
+/* 当前登录设备：按令牌签发时间倒序，标记本次登录 */
+router.get('/me/devices', auth.requireAuth, async function (req, res, next) {
+  try {
+    const rows = await db.query(
+      'SELECT token, created_at, expires_at FROM zjh_auth_token WHERE user_id = ? AND expires_at > NOW() ORDER BY created_at DESC',
+      [req.user.id]
+    );
+    ok(res, {
+      count: rows.length,
+      list: rows.map(function (row, index) {
+        const isCurrent = row.token === req.token;
+        return {
+          id: row.token.slice(0, 8),
+          name: isCurrent ? '当前设备 · 网页端' : '设备 ' + (index + 1) + ' · 移动端',
+          current: isCurrent,
+          createdAt: row.created_at,
+          expiresAt: row.expires_at
+        };
+      })
+    });
+  } catch (err) { next(err); }
+});
+
+/* 注销账号：管理员账号受保护，普通账号连同令牌与收藏一并删除 */
+router.delete('/me', auth.requireAuth, async function (req, res, next) {
+  try {
+    if (req.user.role === 'admin') {
+      return fail(res, 403, 4032, '管理员账号不可自助删除，请在后台调整');
+    }
+    await db.query('DELETE FROM zjh_auth_token WHERE user_id = ?', [req.user.id]);
+    await db.query('DELETE FROM zjh_favorite WHERE user_id = ?', [req.user.id]);
+    await db.query('DELETE FROM zjh_user WHERE id = ?', [req.user.id]);
+    ok(res, null, '账号已删除');
   } catch (err) { next(err); }
 });
 

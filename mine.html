@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!--
-  姓名：张敬恒 | 学号：24001010904 | 时间：2026-12-07 | 大模型：DeepSeek-V4.1-Flash
+  姓名：张敬恒 | 学号：24001010904 | 时间：2026-12-10 | 大模型：DeepSeek-V4.1-Flash
   页面：我的页 —— 登录/游客两态、设置项、后台隐藏入口
 -->
 <html lang="zh-CN">
@@ -34,7 +34,7 @@
       <!-- 顶部：昵称 + 个人页入口 + 头像（未登录时显示登录入口） -->
       <section class="zhangjingheng_mine_top">
         <div>
-          <div class="zhangjingheng_mine_nick" id="zhangjingheng_mine_nick">Hengx1ng</div>
+          <a class="zhangjingheng_mine_nick" id="zhangjingheng_mine_nick" href="profile-edit.html">Hengx1ng</a>
           <a class="zhangjingheng_mine_link" href="profile.html" id="zhangjingheng_btn_profile">
             我的个人页 <svg class="zj_ic"><use href="#zj-chevron"/></svg>
           </a>
@@ -43,7 +43,9 @@
           </a>
         </div>
         <div class="zhangjingheng_mine_avatar">
-          <img id="zhangjingheng_mine_avatar_img" src="assets/images/avatar-6.svg" alt="头像">
+          <a href="profile-edit.html" id="zhangjingheng_avatar_link" aria-label="编辑个人信息">
+            <img id="zhangjingheng_mine_avatar_img" src="assets/images/avatar-6.svg" alt="头像">
+          </a>
           <a id="zhangjingheng_btn_edit" href="profile-edit.html">
             <svg class="zj_ic"><use href="#zj-edit"/></svg>个人信息
           </a>

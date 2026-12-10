@@ -122,9 +122,7 @@ async function ensureSchema() {
  * 关键实现思路：执行 ALTER TABLE，重复字段错误（1060）直接忽略
  * ============================================================ */
 async function ensureColumns() {
-  const migrations = [
-    'ALTER TABLE zjh_post ADD COLUMN payload JSON NULL COMMENT "完整动态对象（含评论列表）"'
-  ];
+  const migrations = require('./migrations');
   for (const sql of migrations) {
     try {
       await query(sql);

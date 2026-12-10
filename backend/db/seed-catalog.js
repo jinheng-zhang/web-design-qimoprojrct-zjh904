@@ -11,6 +11,7 @@
 
 require('dotenv').config();
 
+const crypto = require('crypto');
 const fs = require('fs');
 const path = require('path');
 const mysql = require('mysql2/promise');
@@ -73,26 +74,40 @@ async function seedUsers(conn) {
   ranking.practiceUsers.forEach(function (u) {
     rows.push([
       'practice_' + String(u.rank).padStart(2, '0'),
-      '', u.name, u.avatar || '', u.instrument || '木吉他', u.minutes || 0, 'user', 1,
+      '', u.name, u.avatar || '', u.instrument || '木吉他', u.minutes || 0,
+      '地球', '保密', '', 'user', 1,
       new Date(Date.now() - u.rank * 86400000)
     ]);
   });
 
   rows.push([
     'admin', auth.hashPassword('zjh@904'), '有谱么管理员',
-    'assets/images/avatar-6.svg', '木吉他', 0, 'admin', 1, new Date()
+    'assets/images/avatar-6.svg', '木吉他', 0, '地球', '保密', '', 'admin', 1, new Date()
   ]);
   rows.push([
     '24001010904', auth.hashPassword('zjh123456'), 'Hengx1ng',
-    'assets/images/avatar-6.svg', '木吉他', 1260, 'user', 1,
+    'assets/images/avatar-6.svg', '木吉他', 1260, '地球', '男', '每天练一点，慢慢来。', 'user', 1,
     new Date(Date.now() - 3 * 86400000)
   ]);
 
   const [result] = await conn.query(
     'INSERT IGNORE INTO zjh_user ' +
-    '(account, password_hash, nickname, avatar, instrument, minutes, role, status, created_at) VALUES ?',
+    '(account, password_hash, nickname, avatar, instrument, minutes, location, gender, bio, role, status, created_at) VALUES ?',
     [rows]
   );
+
+  /* 演示数据：给主账号补两条历史设备令牌，让「当前登录」显示 3 台设备 */
+  const me = await conn.query('SELECT id FROM zjh_user WHERE account = ? LIMIT 1', ['24001010904']);
+  if (me[0].length) {
+    const userId = me[0][0].id;
+    await conn.query(
+      'INSERT IGNORE INTO zjh_auth_token (token, user_id, expires_at, created_at) VALUES ?',
+      [[
+        [crypto.createHash('sha256').update('zjh-demo-phone-' + userId).digest('hex'), userId, new Date(Date.now() + 6 * 86400000), new Date(Date.now() - 2 * 3600000)],
+        [crypto.createHash('sha256').update('zjh-demo-pad-' + userId).digest('hex'), userId, new Date(Date.now() + 6 * 86400000), new Date(Date.now() - 26 * 3600000)]
+      ]]
+    );
+  }
   return result.affectedRows;
 }
 

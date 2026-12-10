@@ -39,3 +39,7 @@
 ---
 
 2026-12-10 13:25 | 按 5 张有谱么真机截图（发现 / 收藏 / 搜索 / 谱豆 / 我的）与《高级网页设计I 三级项目实验指导书》优化主要页面和后端：整体配色由暖米色迁移为冷白灰（页面 #f5f6f8、卡片 #fff、主红 #e8503f、中性灰文字），首页卡片重构为「大标题+歌手 / 谱型·调 / 浅粉曲谱预览（和弦图+六线谱+简谱+歌词）/ 作者+评分+评论数 / 本歌曲共有 N 曲谱 / 三版本卡」；搜索页改为灰底白胶囊输入框、白色圆角 chips、清除记录文案，并接入后端搜索接口；收藏页副标题改显示上传者；谱豆页封面水印图标放大、任务按钮改灰底；后端新增 GET /api/search（曲名/歌手/上传者/谱型模糊匹配 + 分页），统一响应补 message 字段（兼容 msg），修复 mysql2 3.26 本地连接的 allowPublicKeyRetrieval 报错 | WorkBuddy (DeepSeek-V4.1-Flash)
+
+---
+
+2026-12-10 14:05 | 按 4 张有谱么真机截图重做登录注册与个人信息页，并补齐服务端：登录入口改微信一键授权（粉紫柔光背景 + 头像昵称 + 绿色按钮 + 底部手机/Apple/QQ 圆形入口），新增「手机、邮箱登录」页（左对齐大标题、白色胶囊输入框、下一步按钮禁用态浅粉）与「创建账号」页（验证码输入 + 内嵌发送验证码按钮 + 60 秒倒计时，`?mode=login` 复用为验证码登录），保留账号密码登录作为管理员入口；个人信息页改为无「更多」按钮、浅底白卡、头像网格选择、设备列表与绑定状态；后端新增 `POST /api/auth/exists|send-code|login-code|wechat`、`GET|PUT /api/me/profile`、`GET /api/me/devices`、`DELETE /api/me`，`zjh_user` 补 location/gender/bio/wechat_openid/last_login_at 五个字段，新增 `zjh_verify_code` 表（共 14 张表），迁移语句抽到 `db/migrations.js` 供启动与初始化共用 | WorkBuddy (DeepSeek-V4.1-Flash)

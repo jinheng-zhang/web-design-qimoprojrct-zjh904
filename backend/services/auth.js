@@ -90,19 +90,34 @@ function parseToken(req) {
 /* ============================================================
  * 功能名称：对外输出的用户信息
  * 作用：剔除 password_hash 等敏感字段
+ * 关键实现思路：手机 / 邮箱是否绑定由账号格式推断，
+ *              微信是否绑定看 wechat_openid 是否为空
  * ============================================================ */
 function publicUser(row) {
   if (!row) { return null; }
+  const account = row.account || '';
+  const isPhone = /^1[3-9]\d{9}$/.test(account);
+  const isEmail = /^[\w.-]+@[\w.-]+\.\w+$/.test(account);
   return {
     id: row.id,
-    account: row.account,
+    account: account,
     nickname: row.nickname,
     avatar: row.avatar,
     instrument: row.instrument,
     minutes: row.minutes,
+    location: row.location || '地球',
+    gender: row.gender || '保密',
+    bio: row.bio || '',
     role: row.role,
     status: row.status,
-    createdAt: row.created_at
+    createdAt: row.created_at,
+    lastLoginAt: row.last_login_at || null,
+    bindings: {
+      wechat: !!(row.wechat_openid && String(row.wechat_openid).length),
+      phone: isPhone,
+      email: isEmail
+    },
+    isWechatUser: /^wx_/.test(account)
   };
 }
 

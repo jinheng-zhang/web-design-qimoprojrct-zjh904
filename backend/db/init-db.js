@@ -101,6 +101,20 @@ async function main() {
     }
     console.log('[2/4] 表结构执行完成：成功 ' + ok + ' 条，失败 ' + fail + ' 条');
 
+    /* 第二步补充：为早期已存在的表补后加字段（重复执行会报 1060，忽略即可） */
+    let migrated = 0;
+    for (const sql of require('./migrations')) {
+      try {
+        await conn.query(sql);
+        migrated += 1;
+      } catch (err) {
+        if (err && err.errno !== 1060) {
+          console.warn('  字段迁移跳过：' + err.message.slice(0, 80));
+        }
+      }
+    }
+    if (migrated) { console.log('  补充新字段 ' + migrated + ' 个'); }
+
     /* 第三步：重置并导入业务数据（曲谱、用户、动态、谱豆、内容块） */
     const summary = await require('./seed-catalog').seed({ force: true });
     console.log('[3/4] 业务数据导入：曲谱 ' + summary.songs + ' / 用户 ' + summary.users +
@@ -111,7 +125,7 @@ async function main() {
       'zjh_ai_session', 'zjh_ai_message', 'zjh_kb_document',
       'zjh_kb_chunk', 'zjh_review_result', 'zjh_ai_platform',
       'zjh_song', 'zjh_user', 'zjh_auth_token', 'zjh_post',
-      'zjh_favorite', 'zjh_bean_log', 'zjh_content_block'
+      'zjh_favorite', 'zjh_bean_log', 'zjh_content_block', 'zjh_verify_code'
     ];
     const counts = [];
     for (const t of tables) {
