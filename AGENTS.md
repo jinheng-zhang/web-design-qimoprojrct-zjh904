@@ -72,8 +72,9 @@ youpume/
 
 - **代码标识符**：新增 CSS 类名、JS 变量、JS 函数一律 `zjh_` 开头；AI 模块样式类统一 `zjh_ai_` 前缀
 - **数据库**：表名与字段名一律 `zjh_` 开头（14 张表见第六节），新增表同步补 `models/xxxModel.js`
-- **样式入口**：前台页面只引用 `frontend/css/zhangjingheng.css`（姓名全拼，指导书要求），不再直接引用
-  base.css / pages.css；后台单独引用 `base.css` + `zhangjingheng-admin.css`
+- **样式入口**：前台页面只引用 `frontend/css/zhangjingheng.css`（姓名全拼，指导书要求），内部 `@import`
+  `zhangjingheng-base.css` 与 `zhangjingheng-pages.css`；后台单独引用 `zhangjingheng-base.css` +
+  `zhangjingheng-admin.css`；AI 页引用 `zhangjingheng-ai.css`。所有样式文件统一以姓名全拼开头
 - **历史类名**：三级项目遗留的 `zhangjingheng_` / `zj_` 前缀保持不变，不追溯改名
 - **记录文件**：提交物按附录 B 命名 `学号-姓名-xxx.md`；内部约定文件用 `zjh_` 前缀
 - **禁止**：拼音缩写无意义命名（如 `a1`、`tmp2`）、汉字文件名（提交物除外）、与业务无关的 `test.html` 等杂物

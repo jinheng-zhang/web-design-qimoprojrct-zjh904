@@ -239,11 +239,11 @@ youpume/                                 # 项目根目录（独立仓库）
 │   ├── song.html 等 22 个页面            # 列表 / 详情 / 搜索 / 收藏 / 社区 / 练琴 / 我的 / 登录注册 / 后台 / AI 四页
 │   ├── css/
 │   │   ├── zhangjingheng.css            # 全站唯一入口（姓名全拼），@import 基础与页面两个模块
-│   │   ├── base.css                     # 设计变量、手机外壳、状态栏（灵动岛）、TabBar、通用组件、动画三件套
-│   │   ├── pages.css                    # 各业务页面样式（含登录 / 注册双模式）
+│   │   ├── zhangjingheng-base.css       # 设计变量、手机外壳、状态栏（灵动岛）、TabBar、通用组件、动画三件套
+│   │   ├── zhangjingheng-pages.css      # 各业务页面样式（含登录 / 注册双模式）
 │   │   ├── zhangjingheng-song.css       # 曲谱详情页（和弦排版、控制条、滚屏）
 │   │   ├── zhangjingheng-admin.css      # 后台管理页（登录闸门、图表、弹窗、分页）
-│   │   └── ai.css                       # AI 三页样式
+│   │   └── zhangjingheng-ai.css         # AI 四页样式
 │   ├── js/
 │   │   ├── common.js                    # 图标库、接口层与静态回退、登录态、Toast、本地存储、指板图
 │   │   ├── zjh_chart.js                 # 原生 Canvas 图表（柱状 / 折线 / 环形，含动画与自适应）
