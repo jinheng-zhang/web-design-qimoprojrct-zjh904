@@ -113,7 +113,11 @@ async function ensureSchema() {
     }
   }
   await ensureColumns();
-  console.log('[数据库] 表结构检查完成，共 ' + schemaOnly.length + ' 张表');
+  /* 统计表数时排除 CREATE DATABASE，否则会虚报一张（14 表误报 15 表） */
+  const tableCount = schemaOnly.filter(function (stmt) {
+    return /^CREATE\s+TABLE/i.test(stmt);
+  }).length;
+  console.log('[数据库] 表结构检查完成，共 ' + tableCount + ' 张表');
 }
 
 /* ============================================================
