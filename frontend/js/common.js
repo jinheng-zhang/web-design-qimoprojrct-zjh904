@@ -559,7 +559,7 @@
    * 吉他和弦指板图渲染（本地 SVG 绘制，供「图示」显示与和弦查询使用）
    * 指法串格式：x32010（从六弦到一弦，x 为闷音，数字为品位）
    * ============================================================ */
-  function chordDiagramHTML(fingering, width) {
+  function chordDiagramHTML(fingering, width, dotColor) {
     width = width || 30;
     var height = Math.round(width * 1.32);
     var padX = 3;
@@ -611,7 +611,7 @@
     marks.forEach(function (m) {
       var cx = padX + m.string * stepX;
       var cy = topY + (m.fret - 0.5) * stepY;
-      parts.push('<circle cx="' + cx + '" cy="' + cy + '" r="' + (width * 0.07) + '" fill="currentColor"/>');
+      parts.push('<circle cx="' + cx + '" cy="' + cy + '" r="' + (width * 0.07) + '" fill="' + (dotColor || 'currentColor') + '"/>');
     });
 
     return '<svg width="' + width + '" height="' + height + '" viewBox="0 0 ' + width + ' ' + height + '" aria-hidden="true">' + parts.join('') + '</svg>';

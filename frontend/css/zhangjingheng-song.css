@@ -109,3 +109,130 @@
 .zhangjingheng_tempo_slider input[type="range"] { width: 100%; accent-color: var(--zj-red); height: 32px; }
 .zhangjingheng_tempo_val { text-align: center; font-size: 24px; font-weight: 800; }
 .zhangjingheng_tempo_val small { font-size: 12px; color: var(--zj-ink-2); font-weight: 400; margin-left: 4px; }
+
+/* ============================================================
+ * 移动端复刻版曲谱页（2026-12-11 改版）
+ * 对照有谱么 App 曲谱详情：G调/拍速/可弹度 · 原唱调演唱调 · 段落谱面
+ * 指板图 + 歌词行 · 段落切换条 · 横屏/分享/收藏/节奏音动作栏
+ * ============================================================ */
+
+/* ---------- 头部：曲名 + 歌手 ---------- */
+html, body { overflow-x: hidden; }
+.zjh_score_header { justify-content: space-between; }
+.zjh_header_title { flex: 1; display: flex; flex-direction: column; align-items: center; line-height: 1.25; }
+.zjh_header_title b { font-size: 16px; font-weight: 700; color: var(--zj-ink); }
+.zjh_header_title span { font-size: 11px; color: var(--zj-ink-3); }
+
+.zjh_score_content { padding-bottom: 4px; }
+
+/* ---------- 信息行：G调 / 70 / 96% / 编辑 ---------- */
+.zjh_meta { display: flex; align-items: flex-start; gap: 14px; padding: 12px 16px 4px; }
+.zjh_meta_btn { display: flex; align-items: baseline; gap: 1px; position: relative; color: var(--zj-ink-2); }
+.zjh_meta_btn b { font-size: 19px; font-weight: 800; color: var(--zj-ink); font-variant-numeric: tabular-nums; }
+.zjh_meta_unit { font-size: 15px; font-weight: 600; color: var(--zj-ink); }
+.zjh_caret { width: 13px; height: 13px; color: var(--zj-ink-3); transform: rotate(90deg); margin-left: 1px; }
+.zjh_new {
+  position: absolute; top: -7px; right: -10px;
+  background: var(--zj-red); color: #fff;
+  font-size: 9px; font-style: normal; line-height: 1;
+  padding: 2px 3px; border-radius: 4px 4px 4px 0;
+}
+.zjh_edit_btn {
+  margin-left: auto; display: inline-flex; align-items: center; gap: 5px;
+  height: 32px; padding: 0 14px; border-radius: 16px;
+  background: #f2f0ed; color: #3d3a35; font-size: 13px;
+}
+.zjh_edit_btn:active { background: #e9e5df; }
+
+/* ---------- 原唱调 / 演唱调 ---------- */
+.zjh_keys { display: flex; gap: 20px; padding: 2px 16px 10px; font-size: 12px; color: var(--zj-ink-3); }
+.zjh_keys b { color: var(--zj-ink-2); font-weight: 600; margin-left: 2px; }
+
+/* ---------- 谱面：段落色块 + 和弦行 + 歌词行 ---------- */
+.zjh_score { background: var(--zj-card); padding-bottom: 10px; }
+.zjh_sec { margin-bottom: 4px; }
+.zjh_band {
+  background: #f4f2ef; color: #5b554d;
+  font-size: 14px; letter-spacing: 0.5px;
+  padding: 8px 16px;
+}
+.zjh_line { padding: 14px 10px 4px; }
+.zjh_chordrow, .zjh_lyricrow { display: grid; grid-template-columns: repeat(var(--cols, 4), minmax(0, 1fr)); }
+.zjh_chordcell { display: flex; flex-direction: column; align-items: flex-start; }
+.zjh_cname {
+  font-size: 12px; font-weight: 700; color: var(--zj-red);
+  font-family: "DIN Alternate", "Arial Narrow", Arial, sans-serif;
+  margin-bottom: 2px;
+}
+.zjh_chordcell svg { color: #57534b; }
+.zjh_degree { font-size: 13px; font-weight: 700; color: var(--zj-red); }
+.zjh_lyricrow { padding-top: 7px; }
+.zjh_lyriccell {
+  font-size: 15.5px; line-height: 1.4; color: #2c2a26;
+  font-family: "Times New Roman", "Songti SC", "STSong", "SimSun", serif;
+  font-style: italic;
+  letter-spacing: 0.2px;
+  white-space: nowrap; overflow: visible;
+}
+.zjh_lyriccell:empty { min-height: 23px; }
+.zjh_dense .zjh_lyriccell { font-size: 13px; letter-spacing: 0; }
+.zjh_dense .zjh_cname { font-size: 11px; }
+.zjh_full .zjh_lyricrow { display: block; padding: 8px 4px 0; }
+.zjh_full .zjh_lyriccell { white-space: normal; font-size: 14px; line-height: 1.6; }
+.zjh_inst .zjh_lyricrow { display: none; }
+
+/* ---------- 练琴计时（弱化） ---------- */
+.zjh_practice {
+  display: flex; align-items: center; gap: 6px;
+  padding: 10px 16px 12px;
+  font-size: 11px; color: var(--zj-ink-3);
+}
+.zjh_practice b { color: var(--zj-ink-2); font-variant-numeric: tabular-nums; }
+.zjh_practice .zj_ic { color: var(--zj-ink-3); }
+
+/* ---------- 段落切换条 + 评分 ---------- */
+.zjh_secbar {
+  display: flex; align-items: center;
+  background: var(--zj-card); border-top: 1px solid var(--zj-line);
+  padding: 0 12px 0 14px; height: 42px;
+}
+.zjh_secbar_chips { flex: 1; display: flex; gap: 22px; overflow-x: auto; scrollbar-width: none; }
+.zjh_secbar_chips::-webkit-scrollbar { display: none; }
+.zjh_secchip {
+  position: relative; flex: none;
+  font-size: 14px; color: var(--zj-ink-2);
+  padding: 12px 0 10px; white-space: nowrap;
+}
+.zjh_secchip.zj_active { color: var(--zj-red); font-weight: 700; }
+.zjh_secchip.zj_active::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 4px;
+  height: 2px; border-radius: 2px; background: var(--zj-red);
+}
+.zjh_rate { display: flex; align-items: center; gap: 3px; padding-left: 10px; font-size: 14px; color: var(--zj-red); font-weight: 700; }
+.zjh_rate .zj_ic { color: var(--zj-red); fill: var(--zj-red); stroke: none; }
+
+/* ---------- 底部动作栏 ---------- */
+.zjh_actionbar {
+  position: relative;
+  display: flex; align-items: center;
+  background: var(--zj-card); border-top: 1px solid var(--zj-line);
+  padding: 8px 76px 8px 4px;
+}
+.zjh_action {
+  flex: 1; display: flex; flex-direction: column; align-items: center; gap: 4px;
+  font-size: 11px; color: var(--zj-ink-2);
+}
+.zjh_action .zj_ic { width: 24px; height: 24px; color: var(--zj-ink); }
+.zjh_action:active { color: var(--zj-red); }
+.zjh_action:active .zj_ic { color: var(--zj-red); }
+.zjh_fab {
+  position: absolute; right: 14px; top: 50%; transform: translateY(-50%);
+  width: 52px; height: 52px; border-radius: 50%;
+  background: var(--zj-red); color: #fff;
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 6px 16px rgba(214, 60, 47, 0.35);
+  transition: transform 0.2s, background 0.2s;
+}
+.zjh_fab .zj_ic { width: 24px; height: 24px; color: #fff; }
+.zjh_fab:active { transform: translateY(-50%) scale(0.92); }
+.zjh_fab.zj_scrolling { background: var(--zj-ink); }

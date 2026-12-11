@@ -1,7 +1,7 @@
 -- ============================================================
 -- 有谱么 APP 一比一复刻 · 数据库导出
 -- 姓名：张敬恒   学号：24001010904   课程：高级网页设计 I
--- 导出时间：2026-12-10 06:40:31
+-- 导出时间：2026-12-11 07:34:08
 -- 说明：先执行 database.md 中的建库语句，再执行本文件即可完整重建
 -- ============================================================
 
@@ -31,7 +31,7 @@ CREATE TABLE `zjh_user` (
   PRIMARY KEY (`id`),
   UNIQUE KEY `uk_user_account` (`account`),
   KEY `idx_user_role` (`role`)
-) ENGINE=InnoDB AUTO_INCREMENT=192 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci COMMENT='用户表';
+) ENGINE=InnoDB AUTO_INCREMENT=233 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci COMMENT='用户表';
 
 INSERT INTO `zjh_user` (`id`, `account`, `password_hash`, `nickname`, `avatar`, `instrument`, `minutes`, `role`, `status`, `created_at`, `location`, `gender`, `bio`, `wechat_openid`, `last_login_at`) VALUES (147, 'practice_01', '', '吉他小狂人', 'assets/images/avatar-1.svg', '木吉他', 3280, 'user', 1, '2026-12-09 06:01:06', '地球', '保密', '', '', NULL);
 INSERT INTO `zjh_user` (`id`, `account`, `password_hash`, `nickname`, `avatar`, `instrument`, `minutes`, `role`, `status`, `created_at`, `location`, `gender`, `bio`, `wechat_openid`, `last_login_at`) VALUES (148, 'practice_02', '', '尤克里里阿姨', 'assets/images/avatar-2.svg', '尤克里里', 2960, 'user', 1, '2026-12-08 06:01:06', '地球', '保密', '', '', NULL);
@@ -43,6 +43,7 @@ INSERT INTO `zjh_user` (`id`, `account`, `password_hash`, `nickname`, `avatar`, 
 INSERT INTO `zjh_user` (`id`, `account`, `password_hash`, `nickname`, `avatar`, `instrument`, `minutes`, `role`, `status`, `created_at`, `location`, `gender`, `bio`, `wechat_openid`, `last_login_at`) VALUES (154, 'practice_08', '', '鼓点阿伟', 'assets/images/avatar-3.svg', '架子鼓', 870, 'user', 1, '2026-12-02 06:01:06', '地球', '保密', '', '', NULL);
 INSERT INTO `zjh_user` (`id`, `account`, `password_hash`, `nickname`, `avatar`, `instrument`, `minutes`, `role`, `status`, `created_at`, `location`, `gender`, `bio`, `wechat_openid`, `last_login_at`) VALUES (155, 'admin', 'scrypt$50eba08e9454e46d8337132de1421591$e55d46543b4560de0184fb7e8f5295e229ae3ced7647383bb615b2442d107179', '有谱么管理员', 'assets/images/avatar-6.svg', '木吉他', 0, 'admin', 1, '2026-12-10 06:01:06', '地球', '保密', '', '', NULL);
 INSERT INTO `zjh_user` (`id`, `account`, `password_hash`, `nickname`, `avatar`, `instrument`, `minutes`, `role`, `status`, `created_at`, `location`, `gender`, `bio`, `wechat_openid`, `last_login_at`) VALUES (156, '24001010904', 'scrypt$844ffde190996439f5c0f886217873ba$a528dcb13e279ca55e66acd71077dde8b98161bc701a416c725a81641c7b39ca', 'Hengx1ng', 'assets/images/avatar-6.svg', '木吉他', 1260, 'user', 1, '2026-12-07 06:01:06', '地球', '男', '每天练一点，慢慢来。', '', NULL);
+INSERT INTO `zjh_user` (`id`, `account`, `password_hash`, `nickname`, `avatar`, `instrument`, `minutes`, `role`, `status`, `created_at`, `location`, `gender`, `bio`, `wechat_openid`, `last_login_at`) VALUES (202, 'wx_3d63e8ea', '', '恒星', 'assets/images/avatar-6.svg', '木吉他', 0, 'user', 1, '2026-12-10 08:14:24', '地球', '男', '', 'wx_demo_904', '2026-12-11 07:17:50');
 
 -- ------------------------------------------------------------
 -- 表 zjh_song
@@ -71,7 +72,7 @@ CREATE TABLE `zjh_song` (
   KEY `idx_song_status` (`status`)
 ) ENGINE=InnoDB AUTO_INCREMENT=25 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci COMMENT='曲谱表';
 
-INSERT INTO `zjh_song` (`id`, `name`, `artist`, `album`, `types`, `key_name`, `tempo`, `views`, `favors`, `difficulty`, `cover`, `uploader`, `status`, `payload`, `created_at`, `updated_at`) VALUES (1, '晴天', '周杰伦', '叶惠美', '吉他谱 / 弹唱', 'C', 92, 1286000, 23400, 2, 'assets/images/cover-1.svg', '谱友·老吉他', 1, '{"id":1,"key":"C","name":"晴天","rate":4.5,"album":"叶惠美","cover":"assets/images/cover-1.svg","tempo":92,"types":["吉他谱","弹唱"],"views":1286000,"artist":"周杰伦","favors":23400,"comments":5531,"sections":[{"name":"前奏","lines":[{"segments":[["C",""],["G",""],["Am",""],["Em",""],["F",""],["C",""],["F",""],["G",""]]}]},{"name":"主歌","lines":[{"segments":[["C","故事的小黄花"],["G","从出生那年就飘着"],["Am","童年的荡秋千"],["Em","随记忆一直晃到现在"]]},{"segments":[["F","Re So La Si Do"],["C","Si La So Mi Re"],["F","滴答滴答滴滴答"],["G","时针一直晃呀晃"]]}]},{"name":"副歌","lines":[{"segments":[["C","但故事的最后"],["G","还是不能说再见"],["Am","你的心中是否"],["Em","也有我的笑脸"]]},{"segments":[["F","从前从前"],["C","有个人爱你很久"],["F","但偏偏"],["G","风渐渐把距离吹得好远"]]}]},{"name":"尾奏","lines":[{"segments":[["C",""],["G",""],["Am",""],["Em",""],["F",""],["C",""],["F",""],["G",""]]}]}],"uploader":"谱友·老吉他","versions":["和弦谱","指弹谱"],"difficulty":2}', '2026-12-10 06:01:06', '2026-12-10 06:01:06');
+INSERT INTO `zjh_song` (`id`, `name`, `artist`, `album`, `types`, `key_name`, `tempo`, `views`, `favors`, `difficulty`, `cover`, `uploader`, `status`, `payload`, `created_at`, `updated_at`) VALUES (1, '晴天', '周杰伦', '叶惠美', '吉他谱 / 弹唱', 'G', 70, 1286000, 23400, 2, 'assets/images/cover-1.svg', '谱友·老吉他', 1, '{"id":1,"key":"G","name":"晴天","rate":4.1,"album":"叶惠美","cover":"assets/images/cover-1.svg","tempo":70,"types":["吉他谱","弹唱"],"views":1286000,"artist":"周杰伦","favors":23400,"origKey":"G","singKey":"G","comments":5531,"sections":[{"name":"主歌 A","lines":[{"segments":[["Em","故事的小黄花"],["C",""],["G","从出生那年就飘着"],["D",""]]},{"segments":[["Em","童年的荡秋千"],["C",""],["G","随记忆一直晃到现在"],["D",""]]},{"segments":[["Em","Re So So Si Do Si La"],["C",""]]},{"segments":[["G","So La Si Si Si La So"],["D",""]]},{"segments":[["Em","吹着前奏望着天空"],["C",""],["G","我想起花瓣试着掉落"],["D",""]]}]},{"name":"主歌 B","lines":[{"segments":[["Em","为你翘课的那一天"],["C","花落的那一天"],["G","教室的那一间"],["D","我怎么看不见"]]},{"segments":[["Em","消失的下雨天"],["C","我好想再淋一遍"],["G","没想到失去的勇气"],["D","我还留着"]]}]},{"name":"副歌","lines":[{"segments":[["G","好想再问一遍"],["D","你会等待还是离开"],["Em",""],["C",""]]},{"segments":[["G","刮风这天"],["D","我试过握着你手"],["Em","但偏偏雨渐渐"],["C","大到我看你不见"]]}]},{"name":"副歌","lines":[{"segments":[["G","从前从前"],["D","有个人爱你很久"],["Em","但偏偏风渐渐"],["C","把距离吹得好远"]]}]}],"uploader":"谱友·老吉他","versions":["和弦谱","指弹谱"],"difficulty":2,"playability":96}', '2026-12-10 06:01:06', '2026-12-11 07:28:14');
 INSERT INTO `zjh_song` (`id`, `name`, `artist`, `album`, `types`, `key_name`, `tempo`, `views`, `favors`, `difficulty`, `cover`, `uploader`, `status`, `payload`, `created_at`, `updated_at`) VALUES (2, '平凡之路', '朴树', '猎户星座', '吉他谱 / 弹唱', 'C', 86, 986000, 19800, 2, 'assets/images/cover-2.svg', '谱友·松果', 1, '{"id":2,"key":"C","name":"平凡之路","rate":4.6,"album":"猎户星座","cover":"assets/images/cover-2.svg","tempo":86,"types":["吉他谱","弹唱"],"views":986000,"artist":"朴树","favors":19800,"comments":4287,"sections":[{"name":"前奏","lines":[{"segments":[["Am",""],["F",""],["C",""],["G",""],["Am",""],["F",""],["C",""],["G",""]]}]},{"name":"主歌","lines":[{"segments":[["Am","徘徊着的"],["F","在路上的"],["C","我们要走吗"],["G","Via Via"]]},{"segments":[["Am","易碎的"],["F","骄傲着"],["C","那也曾是我的模样"],["G","沸腾着的"]]}]},{"name":"副歌","lines":[{"segments":[["F","我曾经跨过山和大海"],["C","也穿过人山人海"],["G","我曾经拥有着一切"],["Am","转眼都飘散如烟"]]},{"segments":[["F","我曾经失落失望失掉所有方向"],["C","直到看见平凡"],["G","才是唯一的答案"]]}]}],"uploader":"谱友·松果","versions":["和弦谱"],"difficulty":2}', '2026-12-10 06:01:06', '2026-12-10 06:01:06');
 INSERT INTO `zjh_song` (`id`, `name`, `artist`, `album`, `types`, `key_name`, `tempo`, `views`, `favors`, `difficulty`, `cover`, `uploader`, `status`, `payload`, `created_at`, `updated_at`) VALUES (3, '光辉岁月', 'Beyond', '命运派对', '吉他谱 / 弹唱', 'C', 96, 1120000, 26100, 3, 'assets/images/cover-3.svg', '谱友·家驹永在', 1, '{"id":3,"key":"C","name":"光辉岁月","rate":4.9,"album":"命运派对","cover":"assets/images/cover-3.svg","tempo":96,"types":["吉他谱","弹唱"],"views":1120000,"artist":"Beyond","favors":26100,"comments":4960,"sections":[{"name":"前奏","lines":[{"segments":[["Am",""],["G",""],["F",""],["C",""],["Am",""],["G",""],["F",""],["G",""]]}]},{"name":"主歌","lines":[{"segments":[["Am","钟声响起"],["G","归家的讯号"],["F","在他生命里"],["C","仿佛带点唏嘘"]]},{"segments":[["Am","黑色肌肤"],["G","给他的意义"],["F","是一生奉献"],["C","肤色斗争中"]]}]},{"name":"副歌","lines":[{"segments":[["F","今天只有"],["C","残留的躯壳"],["G","迎接光辉岁月"],["Am","风雨中抱紧自由"]]},{"segments":[["F","一生经过"],["C","彷徨的挣扎"],["G","自信可改变未来"],["Am","问谁又能做到"]]}]}],"uploader":"谱友·家驹永在","versions":["和弦谱","双吉他谱"],"difficulty":3}', '2026-12-10 06:01:06', '2026-12-10 06:01:06');
 INSERT INTO `zjh_song` (`id`, `name`, `artist`, `album`, `types`, `key_name`, `tempo`, `views`, `favors`, `difficulty`, `cover`, `uploader`, `status`, `payload`, `created_at`, `updated_at`) VALUES (4, '成都', '赵雷', '无法长大', '吉他谱 / 弹唱', 'C', 68, 1580000, 41200, 1, 'assets/images/cover-4.svg', '谱友·小酒馆', 1, '{"id":4,"key":"C","name":"成都","rate":4.6,"album":"无法长大","cover":"assets/images/cover-4.svg","tempo":68,"types":["吉他谱","弹唱"],"views":1580000,"artist":"赵雷","favors":41200,"comments":7107,"sections":[{"name":"前奏","lines":[{"segments":[["C",""],["G",""],["Am",""],["Em",""],["F",""],["C",""],["F",""],["G",""]]}]},{"name":"主歌","lines":[{"segments":[["C","让我掉下眼泪的"],["G","不止昨夜的酒"],["Am","让我依依不舍的"],["Em","不止你的温柔"]]},{"segments":[["F","余路还要走多久"],["C","你攥着我的手"],["F","让我感到为难的"],["G","是挣扎的自由"]]}]},{"name":"副歌","lines":[{"segments":[["C","和我在成都的街头走一走"],["G","直到所有的灯都熄灭了"],["Am","也不停留"]]},{"segments":[["F","你会挽着我的衣袖"],["C","我会把手揣进裤兜"],["F","走到玉林路的尽头"],["G","坐在小酒馆的门口"]]}]}],"uploader":"谱友·小酒馆","versions":["和弦谱","简单版"],"difficulty":1}', '2026-12-10 06:01:06', '2026-12-10 06:01:06');
@@ -169,7 +170,7 @@ CREATE TABLE `zjh_favorite` (
   `created_at` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '收藏时间',
   PRIMARY KEY (`id`),
   UNIQUE KEY `uk_fav_user_song` (`user_id`,`song_id`)
-) ENGINE=InnoDB AUTO_INCREMENT=73 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci COMMENT='收藏表';
+) ENGINE=InnoDB AUTO_INCREMENT=86 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci COMMENT='收藏表';
 
 INSERT INTO `zjh_favorite` (`id`, `user_id`, `song_id`, `created_at`) VALUES (57, 156, 1, '2026-12-10 06:01:06');
 INSERT INTO `zjh_favorite` (`id`, `user_id`, `song_id`, `created_at`) VALUES (58, 156, 4, '2026-12-10 06:01:06');
@@ -191,12 +192,17 @@ CREATE TABLE `zjh_auth_token` (
 
 INSERT INTO `zjh_auth_token` (`token`, `user_id`, `expires_at`, `created_at`) VALUES ('080446591fa633308ebb62cc5e6a489d07051f4251db279eb2ad612d8708f7a1', 155, '2026-12-17 06:17:24', '2026-12-10 06:17:24');
 INSERT INTO `zjh_auth_token` (`token`, `user_id`, `expires_at`, `created_at`) VALUES ('1247e8e79168a4e083459b60436efaff9643337ec2846dcbed0169bf4da7a337', 156, '2026-12-17 06:01:15', '2026-12-10 06:01:15');
+INSERT INTO `zjh_auth_token` (`token`, `user_id`, `expires_at`, `created_at`) VALUES ('14bf888031f3d69bff096da22150a3859864941d5075da21359b062bfe3f2f60', 155, '2026-12-17 06:41:56', '2026-12-10 06:41:56');
 INSERT INTO `zjh_auth_token` (`token`, `user_id`, `expires_at`, `created_at`) VALUES ('3ec8841376cd976c5994f3109f71528b39af8fd2385006bd7683b0a81d808412', 155, '2026-12-17 06:37:14', '2026-12-10 06:37:14');
 INSERT INTO `zjh_auth_token` (`token`, `user_id`, `expires_at`, `created_at`) VALUES ('410ed0eeb08db01f7f1f5bced8ccd2e11f5b7f4d14c82b744f8131641785b46d', 155, '2026-12-17 06:36:42', '2026-12-10 06:36:42');
 INSERT INTO `zjh_auth_token` (`token`, `user_id`, `expires_at`, `created_at`) VALUES ('58928e6e8477b69da716d1f7a57b160c994bebf7f97fee0c20b24e4b99436e9d', 156, '2026-12-16 06:01:06', '2026-12-10 04:01:06');
+INSERT INTO `zjh_auth_token` (`token`, `user_id`, `expires_at`, `created_at`) VALUES ('6ac656df0702aff4b54f0153352f2de313cba92c5b3199c03f691567ef0c76af', 202, '2026-12-17 08:24:13', '2026-12-10 08:24:13');
+INSERT INTO `zjh_auth_token` (`token`, `user_id`, `expires_at`, `created_at`) VALUES ('6db4214d8cff82bfaa380b5a48a79cf2aabdc7c4f92638e86894345543981f27', 155, '2026-12-17 08:13:14', '2026-12-10 08:13:14');
 INSERT INTO `zjh_auth_token` (`token`, `user_id`, `expires_at`, `created_at`) VALUES ('acfce2db6fb55335b5cabf45e3e79bb8c78137ba5a5c28998db839e7342f366a', 155, '2026-12-17 06:14:21', '2026-12-10 06:14:21');
 INSERT INTO `zjh_auth_token` (`token`, `user_id`, `expires_at`, `created_at`) VALUES ('cf47aed1cc54a1e1e34e1cf9238f7d297746839c7330c8d09e4eeba3705cb793', 155, '2026-12-17 06:37:25', '2026-12-10 06:37:25');
+INSERT INTO `zjh_auth_token` (`token`, `user_id`, `expires_at`, `created_at`) VALUES ('db354b8575d889e012805018a5c6e601b356ee2f0d5d8e302323f5e47b6aa851', 155, '2026-12-18 06:10:32', '2026-12-11 06:10:32');
 INSERT INTO `zjh_auth_token` (`token`, `user_id`, `expires_at`, `created_at`) VALUES ('e599b7b341c7683fe1f230ba6fc77847483d96c07f5a90860f84b15d93a08c2a', 155, '2026-12-17 06:36:49', '2026-12-10 06:36:49');
+INSERT INTO `zjh_auth_token` (`token`, `user_id`, `expires_at`, `created_at`) VALUES ('e5a2fb906e97377fa4bff8f8205de43de31f5439beb64eae3fe9d7c3c4aa0eb2', 155, '2026-12-18 06:10:24', '2026-12-11 06:10:24');
 INSERT INTO `zjh_auth_token` (`token`, `user_id`, `expires_at`, `created_at`) VALUES ('eeed1c9928d490f9605d6bdb4875d1d3cc6c570392cf5f2effba09104a3cf45e', 155, '2026-12-17 06:16:59', '2026-12-10 06:16:59');
 INSERT INTO `zjh_auth_token` (`token`, `user_id`, `expires_at`, `created_at`) VALUES ('fa9b483ed60ddd132d5e0668a16e0448956ba6e9d4c1a9cd609b44105bdd1e93', 156, '2026-12-16 06:01:06', '2026-12-09 04:01:06');
 
@@ -236,7 +242,7 @@ CREATE TABLE `zjh_ai_session` (
   `updated_at` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
   PRIMARY KEY (`id`),
   KEY `idx_session_updated` (`updated_at`)
-) ENGINE=InnoDB AUTO_INCREMENT=52 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci COMMENT='AI 会话表';
+) ENGINE=InnoDB AUTO_INCREMENT=53 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci COMMENT='AI 会话表';
 
 INSERT INTO `zjh_ai_session` (`id`, `title`, `platform`, `model`, `scene`, `message_count`, `round_count`, `summary`, `created_at`, `updated_at`) VALUES (1, 'C 调音阶怎么按最省力', 'siliconflow', 'deepseek-ai/DeepSeek-V4-Flash', 'chat', 6, 3, '用户询问吉他的 C 调音阶指法，已说明从 6 弦 3 品开始。', '2026-12-03 02:10:43', '2026-12-03 02:15:55');
 INSERT INTO `zjh_ai_session` (`id`, `title`, `platform`, `model`, `scene`, `message_count`, `round_count`, `summary`, `created_at`, `updated_at`) VALUES (2, '《晴天》副歌和弦走向', 'siliconflow', 'deepseek-ai/DeepSeek-V4-Flash', 'rag', 4, 2, '已从知识库检索到《晴天》副歌段落和弦为 Am-D-G-C。', '2026-12-03 02:10:43', '2026-12-03 02:10:43');
@@ -281,6 +287,7 @@ INSERT INTO `zjh_ai_session` (`id`, `title`, `platform`, `model`, `scene`, `mess
 INSERT INTO `zjh_ai_session` (`id`, `title`, `platform`, `model`, `scene`, `message_count`, `round_count`, `summary`, `created_at`, `updated_at`) VALUES (49, '尤克里里和弦只有四个键吗', 'qiniu', 'qiniu/conatus-free', 'chat', 2, 1, NULL, '2026-12-10 05:52:45', '2026-12-10 05:52:45');
 INSERT INTO `zjh_ai_session` (`id`, `title`, `platform`, `model`, `scene`, `message_count`, `round_count`, `summary`, `created_at`, `updated_at`) VALUES (50, '在线客服：营业时间与配送范围', 'siliconflow', 'deepseek-ai/DeepSeek-V4-Flash', 'chat', 6, 3, '客服人设：仅回答营业时间、配送范围、退换货三类问题。', '2026-12-10 05:52:45', '2026-12-10 05:52:45');
 INSERT INTO `zjh_ai_session` (`id`, `title`, `platform`, `model`, `scene`, `message_count`, `round_count`, `summary`, `created_at`, `updated_at`) VALUES (51, '曲谱评论情感批量分析', 'siliconflow', 'deepseek-ai/DeepSeek-V4-Flash', 'review', 0, 0, NULL, '2026-12-10 05:52:45', '2026-12-10 05:52:45');
+INSERT INTO `zjh_ai_session` (`id`, `title`, `platform`, `model`, `scene`, `message_count`, `round_count`, `summary`, `created_at`, `updated_at`) VALUES (52, '用一句话介绍吉他 C 和弦的按法', 'siliconflow', 'deepseek-ai/DeepSeek-V4-Flash', 'chat', 2, 1, NULL, '2026-12-10 08:13:14', '2026-12-10 08:13:14');
 
 -- ------------------------------------------------------------
 -- 表 zjh_ai_message
@@ -296,7 +303,7 @@ CREATE TABLE `zjh_ai_message` (
   `created_at` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
   PRIMARY KEY (`id`),
   KEY `idx_message_session` (`session_id`,`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=144 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci COMMENT='AI 消息表';
+) ENGINE=InnoDB AUTO_INCREMENT=146 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci COMMENT='AI 消息表';
 
 INSERT INTO `zjh_ai_message` (`id`, `session_id`, `role`, `content`, `tokens`, `compressed`, `created_at`) VALUES (1, 1, 'user', 'C 调音阶在吉他上怎么按？', 14, 0, '2026-12-03 02:10:43');
 INSERT INTO `zjh_ai_message` (`id`, `session_id`, `role`, `content`, `tokens`, `compressed`, `created_at`) VALUES (2, 1, 'assistant', 'C 大调音阶在吉他上从 6 弦 3 品开始，依次是 3-5-7-8-10-12-10-8。', 32, 0, '2026-12-03 02:10:43');
@@ -409,6 +416,8 @@ INSERT INTO `zjh_ai_message` (`id`, `session_id`, `role`, `content`, `tokens`, `
 INSERT INTO `zjh_ai_message` (`id`, `session_id`, `role`, `content`, `tokens`, `compressed`, `created_at`) VALUES (141, 7, 'user', '能送到宿舍吗', 8, 0, '2026-12-10 05:52:45');
 INSERT INTO `zjh_ai_message` (`id`, `session_id`, `role`, `content`, `tokens`, `compressed`, `created_at`) VALUES (142, 7, 'assistant', '支持校内配送至宿舍楼，需要在结算页填写楼栋与房间号。', 30, 0, '2026-12-10 05:52:45');
 INSERT INTO `zjh_ai_message` (`id`, `session_id`, `role`, `content`, `tokens`, `compressed`, `created_at`) VALUES (143, 8, 'user', '谱速调快一点', 8, 0, '2026-12-10 05:52:45');
+INSERT INTO `zjh_ai_message` (`id`, `session_id`, `role`, `content`, `tokens`, `compressed`, `created_at`) VALUES (144, 52, 'user', '用一句话介绍吉他 C 和弦的按法', 14, 0, '2026-12-10 08:13:14');
+INSERT INTO `zjh_ai_message` (`id`, `session_id`, `role`, `content`, `tokens`, `compressed`, `created_at`) VALUES (145, 52, 'assistant', '**C 和弦**的标准按法是：**中指按 4 弦 2 品、无名指按 5 弦 3 品、食指按 2 弦 1 品**（六线谱指法：**X 3 2 0 1 0**，其中 6 弦不弹，1、3 弦为空弦）。', 53, 0, '2026-12-10 08:13:14');
 
 -- ------------------------------------------------------------
 -- 表 zjh_kb_document
@@ -604,7 +613,7 @@ CREATE TABLE `zjh_ai_platform` (
   `created_at` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
   PRIMARY KEY (`id`),
   UNIQUE KEY `uk_platform_code` (`code`)
-) ENGINE=InnoDB AUTO_INCREMENT=34 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci COMMENT='大模型平台配置表';
+) ENGINE=InnoDB AUTO_INCREMENT=27 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci COMMENT='大模型平台配置表';
 
 INSERT INTO `zjh_ai_platform` (`id`, `code`, `name`, `base_url`, `model`, `env_key`, `is_default`, `remark`, `created_at`) VALUES (1, 'siliconflow', '硅基流动 SiliconFlow', 'https://api.siliconflow.cn/v1', 'deepseek-ai/DeepSeek-V4-Flash', 'SILICONFLOW_API_KEY', 1, '推荐平台，有新人免费额度，需实名认证并领取认证奖励券', '2026-12-03 02:10:43');
 INSERT INTO `zjh_ai_platform` (`id`, `code`, `name`, `base_url`, `model`, `env_key`, `is_default`, `remark`, `created_at`) VALUES (2, 'qiniu', '七牛云 AI 推理', 'https://api.qnaigc.com/v1', 'qiniu/conatus-free', 'QINIU_API_KEY', 0, 'OpenAI 兼容，切换时只改 baseURL 与 model', '2026-12-03 02:10:43');
@@ -617,4 +626,4 @@ INSERT INTO `zjh_ai_platform` (`id`, `code`, `name`, `base_url`, `model`, `env_k
 
 SET FOREIGN_KEY_CHECKS = 1;
 
--- 导出完成：14 张表，343 行数据
+-- 导出完成：14 张表，352 行数据
