@@ -42,7 +42,8 @@ youpume/
 │   ├── scripts/                 # init-db、seed-catalog、export-sql、migrations、schema.sql
 │   ├── uploads/                 # 知识库上传文件
 │   └── .env / .env.example / package.json
-├── zjh_prompt.md / zjh_interface.md / zjh_database.md / zjh_AGENTS.md
+├── AGENTS.md / zjh_AGENTS.md     # 项目规则：自含版 / 详版
+├── 24001010904-张敬恒-prompt.md  /  -interface.md  /  -database.md   # 提示词、接口、数据库三份记录
 ├── 24001010904-张敬恒.sql        # 数据库导出（14 表，可完整重建）
 └── README.md
 ```
@@ -82,11 +83,11 @@ youpume/
 
 ## 四、记录文件（一律追加写入，禁止覆盖已有内容）
 
-- `zjh_prompt.md`（项目根目录）：每次向 AI 发出开发指令后，追加一行
+- `24001010904-张敬恒-prompt.md`（项目根目录）：每次向 AI 发出开发指令后，追加一行
   `时间 | 提示词全文 | 大模型名称`
-- `zjh_interface.md`（项目根目录）：每次创建或修改接口后，追加
+- `24001010904-张敬恒-interface.md`（项目根目录）：每次创建或修改接口后，追加
   `接口路径 | HTTP 方法 | 请求参数（含示例）| 响应格式（含 JSON 示例）| 修改时间`
-- `zjh_database.md`（项目根目录）：每次建表、改表或插入数据后，按执行顺序追加对应 SQL
+- `24001010904-张敬恒-database.md`（项目根目录）：每次建表、改表或插入数据后，按执行顺序追加对应 SQL
   （含测试数据的 INSERT），要求仅凭此文件即可在新机器上完整重建数据库；
   改完库执行 `npm run export-sql`（在 backend 下）同步导出 `24001010904-张敬恒.sql`
 

@@ -5,6 +5,20 @@
 > 四级项目在此基础上新增 **LLM 应用设计模块**：Node.js + Express 中间层接入大模型 API，
 > 实现多轮对话、知识库问答（RAG）与评论情感分类（Harness Engineering）。
 
+## 项目地址
+
+| 平台 | 仓库地址 | 说明 |
+| --- | --- | --- |
+| Gitee（主） | <https://gitee.com/zhang-jingheng5614/web-design-904-siji> | 公开仓库，31 次提交，可按功能粒度回溯 |
+| GitHub（镜像） | <https://github.com/jinheng-zhang/web-design-qimoprojrct-zjh904> | 双远程同步，两端 SHA 一致 |
+
+本地克隆：
+
+```bash
+git clone https://gitee.com/zhang-jingheng5614/web-design-904-siji.git
+cd web-design-904-siji/youpume
+```
+
 ## 零、LLM 应用设计模块（四级项目）
 
 > 目录：`backend/`（Express 中间层）+ `frontend/`（AI 页面）　端口：**8904**（学号后三位 904）
@@ -156,11 +170,11 @@ npm start
 
 | 文件 | 内容 |
 | --- | --- |
-| `AGENTS.md` | 规则入口：指向 `zjh_AGENTS.md`，供 AI 工具自动读取 |
-| `zjh_AGENTS.md` | 本项目的工程规范：目录结构、命名约定（zjh_ 前缀）、记录文件、响应格式、错误码映射、安全红线 |
-| `zjh_prompt.md` | 提示词记录：`时间 \| 提示词全文 \| 大模型名称` |
-| `zjh_interface.md` | 接口文档：53 个接口（AI 18 + 业务 35），含路径、方法、请求参数与响应 JSON 示例 |
-| `zjh_database.md` | 数据库文档：建表 SQL + 每表 ≥8 条测试数据，可据此完整重建数据库 |
+| `AGENTS.md` | 项目规则（自含）：命名约定、目录约定、代码风格、分层约束、安全红线，AI 工具自动读取 |
+| `zjh_AGENTS.md` | 规则详版：目录结构逐层说明、14 张表清单、模型平台对照、前端约定 |
+| `24001010904-张敬恒-prompt.md` | 提示词记录：`时间 \| 提示词全文 \| 大模型名称`，不少于 10 条 |
+| `24001010904-张敬恒-interface.md` | 接口文档：53 个接口（AI 18 + 业务 35），含路径、方法、请求参数与响应 JSON 示例 |
+| `24001010904-张敬恒-database.md` | 数据库文档：建表 SQL + 每表 ≥8 条测试数据，可据此完整重建数据库 |
 | `24001010904-张敬恒.sql` | 数据库导出文件（14 张表 / 343 行），位于项目根目录，由 `npm run export-sql` 生成，实测可完整重建 |
 
 ---
@@ -179,7 +193,7 @@ npm start
 | 前端接口层 | 自动探测接口，失败回退本地 JSON | `frontend/js/common.js` |
 | Canvas 图表 | 柱状/折线/环形，无第三方库 | `frontend/js/zjh_chart.js` |
 
-启动后即可用 `admin / zjh@904` 进入 `admin.html`；接口文档见 `zjh_interface.md`，表结构见 `zjh_database.md`。
+启动后即可用 `admin / zjh@904` 进入 `admin.html`；接口文档见 `24001010904-张敬恒-interface.md`，表结构见 `24001010904-张敬恒-database.md`。
 
 ## 一、项目介绍
 
@@ -273,8 +287,11 @@ youpume/                                 # 项目根目录（独立仓库）
 │   ├── uploads/                         # 知识库上传文件
 │   ├── .env / .env.example              # 数据库与模型密钥（.env 不入库）
 │   └── package.json
-├── zjh_prompt.md / zjh_interface.md / zjh_database.md / zjh_AGENTS.md
-├── 24001010904-张敬恒.sql                # 数据库导出（建表 + 测试数据，可完整重建）
+├── AGENTS.md / zjh_AGENTS.md                              # 项目规则（自含）/ 详版
+├── 24001010904-张敬恒-prompt.md                            # 提示词记录（≥10 条）
+├── 24001010904-张敬恒-interface.md                         # 接口文档（53 个接口）
+├── 24001010904-张敬恒-database.md                          # 数据库文档（建表 + 测试数据）
+├── 24001010904-张敬恒.sql                                 # 数据库导出（建表 + 测试数据，可完整重建）
 └── README.md
 **后端分层职责**（按课堂结构：controller / model / route / middleware 各管一件事）
 
@@ -373,17 +390,24 @@ python -m http.server 8080
 
 `file://` 协议下 `fetch` 读取 JSON 会被浏览器拦截，仅适合查看静态结构，不建议用于演示。
 
-**方式四：部署到 Gitee Pages**
+**方式四：发布到 Git 仓库（已发布，无需重复）**
+
+本项目已托管并公开，无需重新初始化：
+
+| 远程名 | 地址 |
+| --- | --- |
+| `origin`（Gitee，主） | `https://gitee.com/zhang-jingheng5614/web-design-904-siji.git` |
+| `github`（镜像，SSH 443） | `ssh://git@ssh.github.com:443/jinheng-zhang/web-design-qimoprojrct-zjh904.git` |
 
 ```bash
-git init
-git add .
-git commit -m "feat: 有谱么 APP 一比一复刻 · 张敬恒 24001010904"
-git remote add origin https://gitee.com/<你的账号>/<仓库名>.git
-git push -u origin master
+git remote -v            # 确认双远程
+git push origin master   # 推 Gitee
+git push github master   # 推 GitHub
 ```
 
-在 Gitee 仓库「服务 → Gitee Pages」中开启即可在线访问。
+> 前端为 `express.static` 托管 + 真实 MySQL 后端（路径 A），静态 Pages 无法启动 Express，
+> 因此发布方式选「Git 发布」：仓库公开可 clone、提交 31 次、commit message 按 Conventional Commits 规范，
+> 本地按「五、运行方式」启动即可完整复现。
 
 ## 六、目录与命名规范说明
 
@@ -392,6 +416,9 @@ git push -u origin master
 - 布局选择器以姓名拼音 `zhangjingheng_` 开头（如 `zhangjingheng_phone`、`zhangjingheng_tabbar`、`zhangjingheng_songsec`）；
 - 每个 CSS / JS 文件头部注释均包含完整学号与姓名，每个页面 `<title>` 亦包含学号姓名；
 - 所有图片为本地 SVG，不含任何文字，避免「带文字的图」违规；
+- **图标方案**：全站图标为**内联 SVG**（159 处，统一定义在 `frontend/js/common.js` 的图标表，各页按需注入），
+  对应指导书「自定义图标不少于 3 处」的要求——与 iconfont 字形方案等价：全部本地、无字体文件网络请求、无 CDN、
+  可用 `currentColor` 随 CSS 变量换色；不使用 emoji 或外部图标库；
 - **LLM 模块新增类名**统一以 `zjh_ai_` 开头，后端变量、函数与数据库表名以 `zjh_` 开头。
 
 ## 七、已知限制（演示版）
