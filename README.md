@@ -9,7 +9,7 @@
 
 | 平台 | 仓库地址 | 说明 |
 | --- | --- | --- |
-| Gitee（主） | <https://gitee.com/zhang-jingheng5614/web-design-904-siji> | 公开仓库，31 次提交，可按功能粒度回溯 |
+| Gitee（主） | <https://gitee.com/zhang-jingheng5614/web-design-904-siji> | 公开仓库，35 次提交，可按功能粒度回溯 |
 | GitHub（镜像） | <https://github.com/jinheng-zhang/web-design-qimoprojrct-zjh904> | 双远程同步，两端 SHA 一致 |
 
 本地克隆：
