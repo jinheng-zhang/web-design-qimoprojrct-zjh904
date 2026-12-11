@@ -38,9 +38,15 @@
       <p class="zhangjingheng_auth_sub">未注册的将生成新账号</p>
 
       <form id="zhangjingheng_phone_form" novalidate>
-        <div class="zhangjingheng_auth_input">
+        <div class="zhangjingheng_auth_input" id="zhangjingheng_account_box">
           <input id="zhangjingheng_account" type="text" inputmode="text"
                  placeholder="请输入手机或邮箱" autocomplete="username" maxlength="60">
+          <span class="zjh_state_ic zjh_state_ok" id="zhangjingheng_account_ok" aria-hidden="true">
+            <svg class="zj_ic"><use href="#zj-check"/></svg>
+          </span>
+          <span class="zjh_state_ic zjh_state_bad" id="zhangjingheng_account_bad" aria-hidden="true">
+            <svg class="zj_ic"><use href="#zj-info"/></svg>
+          </span>
         </div>
 
         <p class="zhangjingheng_auth_tip" id="zhangjingheng_phone_tip"></p>

@@ -55,14 +55,16 @@
   function paintHeader() {
     var title = $('#zhangjingheng_reg_title');
     var sub = $('#zhangjingheng_reg_sub');
+    $('#zhangjingheng_reg_account').textContent = account;
+
     if (mode === 'login') {
       title.textContent = '验证码登录';
-      sub.textContent = account + ' 欢迎回来';
+      sub.textContent = '欢迎回来，输入验证码即可登录';
       document.title = '有谱么 · 验证码登录 — 张敬恒 24001010904';
       codeBtn.textContent = '获取验证码';
     } else {
       title.textContent = '创建账号';
-      sub.textContent = account + ' 账号不存在';
+      sub.textContent = '未注册的将生成新账号';
       document.title = '有谱么 · 创建账号 — 张敬恒 24001010904';
       codeBtn.textContent = '发送验证码';
     }
@@ -162,6 +164,9 @@
   $('#zhangjingheng_reg_back').addEventListener('click', function () {
     location.href = 'login-phone.html' + (account ? '?account=' + encodeURIComponent(account) : '');
   });
+  $('#zhangjingheng_reg_change').addEventListener('click', function () {
+    location.href = 'login-phone.html?account=' + encodeURIComponent(account);
+  });
   $('#zhangjingheng_reg_wechat').addEventListener('click', function () {
     location.href = 'login.html';
   });
@@ -176,6 +181,16 @@
    * ============================================================ */
   paintHeader();
   refresh();
+
+  /* 进入即下发验证码（上一页已点过「下一步」，这里不再让用户多点一次） */
+  if (isPhone(account) || isEmail(account)) {
+    setTimeout(function () {
+      sendCode();
+      input.focus();
+    }, 320);
+  } else {
+    input.focus();
+  }
 
   yoopu.api.probe().then(function (online) {
     if (!online) {

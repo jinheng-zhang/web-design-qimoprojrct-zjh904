@@ -16,6 +16,8 @@
 
   var input = $('#zhangjingheng_account');
   var next = $('#zhangjingheng_next');
+  var icOk = $('#zhangjingheng_account_ok');
+  var icBad = $('#zhangjingheng_account_bad');
   var busy = false;
 
   function isPhone(v) { return /^1[3-9]\d{9}$/.test(v); }
@@ -27,27 +29,37 @@
     el.className = 'zhangjingheng_auth_tip' + (type ? ' zj_' + type : '');
   }
 
-  /* 输入即校验：只有格式合法才点亮「下一步」（对应截图里的灰红/实红两种状态） */
-  function refresh() {
+  /* 输入即校验：只有格式合法才点亮「下一步」；
+     输入过程中只切右侧状态图标，离开输入框或点提交时才出文字提示 */
+  function refresh(withTip) {
     var value = input.value.trim();
     var valid = isPhone(value) || isEmail(value);
+
     next.disabled = !valid || busy;
-    if (value && !valid) {
-      tip('请输入 11 位手机号或完整邮箱地址', 'error');
-    } else if (tipTextIsFormatError()) {
+    icOk.classList.toggle('zj_show', valid);
+    icBad.classList.toggle('zj_show', !!value && !valid && !!withTip);
+
+    /* 按内容切换键盘：纯数字给数字键盘，含 @ 给邮箱键盘 */
+    if (/^\d+$/.test(value)) {
+      input.setAttribute('inputmode', 'tel');
+    } else if (value.indexOf('@') > -1) {
+      input.setAttribute('inputmode', 'email');
+    } else {
+      input.setAttribute('inputmode', 'text');
+    }
+
+    if (valid) {
       tip('');
+    } else if (withTip) {
+      tip(value ? '请输入 11 位手机号或完整邮箱地址' : '请先输入手机号或邮箱', 'error');
     }
     return valid;
-  }
-
-  function tipTextIsFormatError() {
-    return $('#zhangjingheng_phone_tip').textContent.indexOf('请输入 11 位') === 0;
   }
 
   /* 下一步：先问后端账号是否存在，再决定去哪一页 */
   function goNext() {
     var account = input.value.trim();
-    if (!(isPhone(account) || isEmail(account))) { return; }
+    if (!refresh(true)) { input.focus(); return; }
     busy = true;
     next.disabled = true;
     next.textContent = '正在查询账号…';
@@ -69,7 +81,8 @@
   /* ============================================================
    * 事件绑定
    * ============================================================ */
-  input.addEventListener('input', refresh);
+  input.addEventListener('input', function () { refresh(false); });
+  input.addEventListener('blur', function () { refresh(true); });
   input.addEventListener('keydown', function (event) {
     if (event.key === 'Enter') { event.preventDefault(); goNext(); }
   });
@@ -94,7 +107,7 @@
   });
 
   /* 初始化 */
-  refresh();
+  refresh(false);
   yoopu.api.probe().then(function (online) {
     if (!online) { tip('静态预览：离线演示验证码固定为 123456', 'ok'); }
   });

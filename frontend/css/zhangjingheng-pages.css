@@ -921,15 +921,14 @@
  *          红色主按钮（禁用态为浅粉）、底部第三方登录圆形图标
  * ============================================================ */
 
-/* 柔光渐变背景：多层径向渐变叠加，模拟截图中的粉紫光斑 */
+/* 柔光渐变背景：上半部纯白，粉紫光斑收窄半径、错位分布，让画面留出白色间隙 */
 .zhangjingheng_phone.zj_auth {
   background:
-    radial-gradient(circle at 12% 6%, #f9d6de 0%, rgba(249, 214, 222, 0) 42%),
-    radial-gradient(circle at 92% 4%, #e8dcf4 0%, rgba(232, 220, 244, 0) 38%),
-    radial-gradient(circle at 4% 44%, #e2e1f8 0%, rgba(226, 225, 248, 0) 40%),
-    radial-gradient(circle at 96% 36%, #fbd9d2 0%, rgba(251, 217, 210, 0) 42%),
-    radial-gradient(circle at 46% 74%, #f6e7f1 0%, rgba(246, 231, 241, 0) 52%),
-    linear-gradient(180deg, #fdf8f9 0%, #fbf7fb 46%, #ffffff 100%);
+    radial-gradient(circle at 86% 30%, rgba(224, 216, 246, 0.5) 0%, rgba(224, 216, 246, 0) 34%),
+    radial-gradient(circle at 12% 58%, rgba(251, 214, 222, 0.56) 0%, rgba(251, 214, 222, 0) 36%),
+    radial-gradient(circle at 84% 80%, rgba(232, 226, 250, 0.4) 0%, rgba(232, 226, 250, 0) 38%),
+    radial-gradient(circle at 34% 96%, rgba(252, 228, 233, 0.5) 0%, rgba(252, 228, 233, 0) 40%),
+    linear-gradient(180deg, #ffffff 0%, #ffffff 32%, #fefbfd 68%, #ffffff 100%);
 }
 .zj_auth .zhangjingheng_statusbar { background: transparent; }
 .zj_auth .zhangjingheng_page { background: transparent; }
@@ -1025,6 +1024,8 @@
   margin-bottom: 92px;
   padding: 0;
 }
+/* 手机邮箱 / 创建账号两页：按截图把三个圆形图标的横向间距拉开 */
+.zj_auth .zhangjingheng_auth_wrap.zj_form .zhangjingheng_auth_social { gap: 76px; }
 .zhangjingheng_auth_social.zj_bottom { margin-top: auto; }
 .zj_social {
   width: 44px; height: 44px;
@@ -1046,12 +1047,12 @@
   right: 0;
   bottom: 4px;
   text-align: center;
-  font-size: 12px;
-  color: var(--zj-ink-2);
+  font-size: 11.5px;
+  color: var(--zj-ink-3);
   padding: 0 24px 10px;
   margin: 0;
 }
-.zhangjingheng_auth_note a { color: var(--zj-ink-2); }
+.zhangjingheng_auth_note a { color: var(--zj-ink-3); }
 .zhangjingheng_auth_note span { margin: 0 6px; color: var(--zj-ink-3); }
 
 /* ---------- 手机邮箱登录 / 创建账号：左对齐大标题表单 ---------- */
@@ -1066,19 +1067,25 @@
   font-size: 13px;
   color: var(--zj-ink-2);
   margin-top: 10px;
-  margin-bottom: 26px;
+  margin-bottom: 34px;
 }
 .zhangjingheng_auth_input {
   display: flex;
   align-items: center;
   gap: 8px;
-  height: 52px;
+  height: 48px;
   padding: 0 16px;
-  border-radius: 11px;
+  border-radius: 13px;
   background: #fff;
-  box-shadow: 0 2px 10px rgba(120, 96, 112, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  box-shadow: 0 1px 6px rgba(126, 104, 120, 0.05), 0 6px 18px rgba(126, 104, 120, 0.05);
   margin-bottom: 12px;
-  transition: box-shadow 0.2s ease;
+  transition: box-shadow 0.22s ease, border-color 0.22s ease;
+}
+/* 聚焦：浮起一级，边框透出品牌红（截图未给出，按同一视觉语言补全） */
+.zhangjingheng_auth_input:focus-within {
+  border-color: rgba(232, 80, 63, 0.42);
+  box-shadow: 0 2px 10px rgba(232, 80, 63, 0.12), 0 10px 24px rgba(126, 104, 120, 0.08);
 }
 .zhangjingheng_auth_input input {
   flex: 1;
@@ -1095,35 +1102,39 @@
 
 .zhangjingheng_code_btn {
   flex: none;
-  height: 34px;
-  padding: 0 13px;
-  border-radius: 8px;
-  background: var(--zj-red);
-  color: #fff;
+  height: 32px;
+  padding: 0 12px;
+  border-radius: 10px;
+  background: rgba(232, 80, 63, 0.09);
+  color: var(--zj-red);
   font-size: 12.5px;
   font-weight: 600;
-  transition: background 0.2s ease;
+  letter-spacing: 0.2px;
+  transition: background 0.2s ease, color 0.2s ease;
 }
-.zhangjingheng_code_btn:active { background: var(--zj-red-deep); }
-.zhangjingheng_code_btn.zj_disabled { background: #f6cfc9; pointer-events: none; }
+.zhangjingheng_code_btn:active { background: rgba(232, 80, 63, 0.16); }
+.zhangjingheng_code_btn.zj_disabled { background: #f6f3f2; color: var(--zj-ink-3); pointer-events: none; }
 
-/* 主按钮：禁用态为浅粉底 + 浅红字（与截图完全一致） */
+/* 主按钮：圆角与输入框一致（截图里不是胶囊），禁用态为浅粉底 + 浅红字 */
 .zhangjingheng_btn_next {
   display: block;
   width: 100%;
-  height: 50px;
-  border-radius: 25px;
-  margin-top: 10px;
+  height: 48px;
+  border-radius: 14px;
+  margin-top: 22px;
   background: var(--zj-red);
   color: #fff;
   font-size: 16px;
   font-weight: 600;
-  transition: background 0.2s ease, color 0.2s ease, transform 0.15s ease;
+  letter-spacing: 0.3px;
+  box-shadow: 0 8px 20px rgba(232, 80, 63, 0.22);
+  transition: background 0.2s ease, color 0.2s ease, box-shadow 0.24s ease, transform 0.15s ease;
 }
 .zhangjingheng_btn_next:active { transform: scale(0.988); background: var(--zj-red-deep); }
 .zhangjingheng_btn_next[disabled] {
-  background: #fbe6e3;
-  color: #f2a79f;
+  background: #fbe9e6;
+  color: #f0a49c;
+  box-shadow: none;
   pointer-events: none;
 }
 
@@ -1135,13 +1146,61 @@
 }
 
 .zj_auth .zhangjingheng_auth_tip {
-  min-height: 18px;
-  padding: 2px 4px 6px;
+  min-height: 0;
+  padding: 0 2px;
   margin: 0;
   font-size: 12px;
   line-height: 1.5;
   color: var(--zj-ink-2);
 }
+/* 有内容时才成为一枚小胶囊，避免常驻空白把按钮推下去 */
+.zj_auth .zhangjingheng_auth_tip.zj_ok,
+.zj_auth .zhangjingheng_auth_tip.zj_error {
+  margin: 12px 0 0;
+  padding: 8px 12px;
+  border-radius: 10px;
+  font-size: 12.5px;
+  line-height: 1.55;
+}
+.zj_auth .zhangjingheng_auth_tip.zj_ok { background: rgba(46, 125, 50, 0.08); }
+.zj_auth .zhangjingheng_auth_tip.zj_error { background: rgba(207, 64, 48, 0.07); }
+
+/* 输入框右侧的格式状态图标：合法显示绿勾，非法显示红色感叹 */
+.zjh_state_ic {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  opacity: 0;
+  transform: scale(0.72);
+  transition: opacity 0.18s ease, transform 0.18s ease;
+}
+.zjh_state_ic.zj_show { opacity: 1; transform: scale(1); }
+.zjh_state_ok { color: #2f9e63; }
+.zjh_state_bad { color: var(--zj-red); }
+
+/* 验证码输入：等宽数字 + 拉开字距，更像原生 App 的六位码框 */
+.zhangjingheng_auth_input.zj_code input {
+  font-size: 16px;
+  letter-spacing: 5px;
+  font-variant-numeric: tabular-nums;
+}
+.zhangjingheng_auth_input.zj_code input::placeholder { letter-spacing: 0; font-size: 15px; }
+
+/* 创建账号页：把「正在为谁建号」显性化 */
+.zjh_account_pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: -22px 0 26px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.8);
+  box-shadow: 0 1px 4px rgba(126, 104, 120, 0.07);
+  font-size: 12.5px;
+  color: var(--zj-ink-2);
+}
+.zjh_account_pill b { color: var(--zj-ink); font-weight: 600; max-width: 190px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.zjh_account_pill a { color: var(--zj-red); font-weight: 500; }
 
 /* 密码登录页的演示账号提示 */
 .zhangjingheng_pass_demo {
