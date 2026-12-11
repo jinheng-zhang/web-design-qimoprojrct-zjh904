@@ -100,6 +100,20 @@
 .zhangjingheng_admin_ops button.zj_danger { background: #fdeeec; color: #cf4030; }
 .zhangjingheng_admin_ops button:disabled { opacity: 0.45; cursor: not-allowed; }
 
+/* 管理员账号在用户表中的身份标记（该行为只读，操作按钮全部禁用） */
+.zhangjingheng_admin_trow .zj_admin_tag {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 1px 6px;
+  border-radius: 6px;
+  background: rgba(232, 80, 63, 0.1);
+  color: var(--zj-red);
+  font-size: 11px;
+  font-style: normal;
+  font-weight: 600;
+  vertical-align: 1px;
+}
+
 /* ============================================================
  * 登录闸门
  * ============================================================ */

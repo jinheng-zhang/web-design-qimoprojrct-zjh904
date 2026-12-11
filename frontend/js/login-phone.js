@@ -22,6 +22,8 @@
 
   function isPhone(v) { return /^1[3-9]\d{9}$/.test(v); }
   function isEmail(v) { return /^[\w.-]+@[\w.-]+\.\w+$/.test(v); }
+  /* 短账号（如课程演示账号 904）同样允许直接登录 */
+  function isAccountName(v) { return /^[A-Za-z0-9_.-]{3,60}$/.test(v); }
 
   function tip(message, type) {
     var el = $('#zhangjingheng_phone_tip');
@@ -33,7 +35,7 @@
      输入过程中只切右侧状态图标，离开输入框或点提交时才出文字提示 */
   function refresh(withTip) {
     var value = input.value.trim();
-    var valid = isPhone(value) || isEmail(value);
+    var valid = isPhone(value) || isEmail(value) || isAccountName(value);
 
     next.disabled = !valid || busy;
     icOk.classList.toggle('zj_show', valid);
@@ -51,7 +53,7 @@
     if (valid) {
       tip('');
     } else if (withTip) {
-      tip(value ? '请输入 11 位手机号或完整邮箱地址' : '请先输入手机号或邮箱', 'error');
+      tip(value ? '请输入手机号、邮箱或账号（3 位以上）' : '请先输入手机号、邮箱或账号', 'error');
     }
     return valid;
   }

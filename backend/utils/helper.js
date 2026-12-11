@@ -25,9 +25,11 @@ function pagination(req, defaultSize) {
   return { page: page, pageSize: pageSize, offset: (page - 1) * pageSize };
 }
 
-/* 手机号 / 邮箱格式判断：登录页据此决定走注册还是登录 */
+/* 账号格式判断：手机号 / 邮箱 / 3–60 位字母数字（含 _ - .）的短账号 */
 function isAccount(value) {
-  return /^1[3-9]\d{9}$/.test(value) || /^[\w.-]+@[\w.-]+\.\w+$/.test(value);
+  return /^1[3-9]\d{9}$/.test(value) ||
+    /^[\w.-]+@[\w.-]+\.\w+$/.test(value) ||
+    /^[A-Za-z0-9_.-]{3,60}$/.test(value);
 }
 
 /* 账号脱敏：158****9056、ab***@qq.com */

@@ -1,7 +1,7 @@
 -- ============================================================
 -- 有谱么 APP 一比一复刻 · 数据库导出
 -- 姓名：张敬恒   学号：24001010904   课程：高级网页设计 I
--- 导出时间：2026-12-11 07:34:08
+-- 导出时间：2026-12-11 08:09:00
 -- 说明：先执行 database.md 中的建库语句，再执行本文件即可完整重建
 -- ============================================================
 
@@ -31,19 +31,9 @@ CREATE TABLE `zjh_user` (
   PRIMARY KEY (`id`),
   UNIQUE KEY `uk_user_account` (`account`),
   KEY `idx_user_role` (`role`)
-) ENGINE=InnoDB AUTO_INCREMENT=233 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci COMMENT='用户表';
+) ENGINE=InnoDB AUTO_INCREMENT=237 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci COMMENT='用户表';
 
-INSERT INTO `zjh_user` (`id`, `account`, `password_hash`, `nickname`, `avatar`, `instrument`, `minutes`, `role`, `status`, `created_at`, `location`, `gender`, `bio`, `wechat_openid`, `last_login_at`) VALUES (147, 'practice_01', '', '吉他小狂人', 'assets/images/avatar-1.svg', '木吉他', 3280, 'user', 1, '2026-12-09 06:01:06', '地球', '保密', '', '', NULL);
-INSERT INTO `zjh_user` (`id`, `account`, `password_hash`, `nickname`, `avatar`, `instrument`, `minutes`, `role`, `status`, `created_at`, `location`, `gender`, `bio`, `wechat_openid`, `last_login_at`) VALUES (148, 'practice_02', '', '尤克里里阿姨', 'assets/images/avatar-2.svg', '尤克里里', 2960, 'user', 1, '2026-12-08 06:01:06', '地球', '保密', '', '', NULL);
-INSERT INTO `zjh_user` (`id`, `account`, `password_hash`, `nickname`, `avatar`, `instrument`, `minutes`, `role`, `status`, `created_at`, `location`, `gender`, `bio`, `wechat_openid`, `last_login_at`) VALUES (149, 'practice_03', '', '夜练琴', 'assets/images/avatar-3.svg', '电吉他', 2740, 'user', 1, '2026-12-07 06:01:06', '地球', '保密', '', '', NULL);
-INSERT INTO `zjh_user` (`id`, `account`, `password_hash`, `nickname`, `avatar`, `instrument`, `minutes`, `role`, `status`, `created_at`, `location`, `gender`, `bio`, `wechat_openid`, `last_login_at`) VALUES (150, 'practice_04', '', '南山南的风', 'assets/images/avatar-4.svg', '木吉他', 2510, 'user', 1, '2026-12-06 06:01:06', '地球', '保密', '', '', NULL);
-INSERT INTO `zjh_user` (`id`, `account`, `password_hash`, `nickname`, `avatar`, `instrument`, `minutes`, `role`, `status`, `created_at`, `location`, `gender`, `bio`, `wechat_openid`, `last_login_at`) VALUES (151, 'practice_05', '', '张敬恒', 'assets/images/avatar-6.svg', '木吉他', 1260, 'user', 1, '2026-12-05 06:01:06', '地球', '保密', '', '', NULL);
-INSERT INTO `zjh_user` (`id`, `account`, `password_hash`, `nickname`, `avatar`, `instrument`, `minutes`, `role`, `status`, `created_at`, `location`, `gender`, `bio`, `wechat_openid`, `last_login_at`) VALUES (152, 'practice_06', '', '一指流沙', 'assets/images/avatar-5.svg', '指弹', 1180, 'user', 1, '2026-12-04 06:01:06', '地球', '保密', '', '', NULL);
-INSERT INTO `zjh_user` (`id`, `account`, `password_hash`, `nickname`, `avatar`, `instrument`, `minutes`, `role`, `status`, `created_at`, `location`, `gender`, `bio`, `wechat_openid`, `last_login_at`) VALUES (153, 'practice_07', '', '贝斯小红', 'assets/images/avatar-2.svg', '贝斯', 990, 'user', 1, '2026-12-03 06:01:06', '地球', '保密', '', '', NULL);
-INSERT INTO `zjh_user` (`id`, `account`, `password_hash`, `nickname`, `avatar`, `instrument`, `minutes`, `role`, `status`, `created_at`, `location`, `gender`, `bio`, `wechat_openid`, `last_login_at`) VALUES (154, 'practice_08', '', '鼓点阿伟', 'assets/images/avatar-3.svg', '架子鼓', 870, 'user', 1, '2026-12-02 06:01:06', '地球', '保密', '', '', NULL);
-INSERT INTO `zjh_user` (`id`, `account`, `password_hash`, `nickname`, `avatar`, `instrument`, `minutes`, `role`, `status`, `created_at`, `location`, `gender`, `bio`, `wechat_openid`, `last_login_at`) VALUES (155, 'admin', 'scrypt$50eba08e9454e46d8337132de1421591$e55d46543b4560de0184fb7e8f5295e229ae3ced7647383bb615b2442d107179', '有谱么管理员', 'assets/images/avatar-6.svg', '木吉他', 0, 'admin', 1, '2026-12-10 06:01:06', '地球', '保密', '', '', NULL);
-INSERT INTO `zjh_user` (`id`, `account`, `password_hash`, `nickname`, `avatar`, `instrument`, `minutes`, `role`, `status`, `created_at`, `location`, `gender`, `bio`, `wechat_openid`, `last_login_at`) VALUES (156, '24001010904', 'scrypt$844ffde190996439f5c0f886217873ba$a528dcb13e279ca55e66acd71077dde8b98161bc701a416c725a81641c7b39ca', 'Hengx1ng', 'assets/images/avatar-6.svg', '木吉他', 1260, 'user', 1, '2026-12-07 06:01:06', '地球', '男', '每天练一点，慢慢来。', '', NULL);
-INSERT INTO `zjh_user` (`id`, `account`, `password_hash`, `nickname`, `avatar`, `instrument`, `minutes`, `role`, `status`, `created_at`, `location`, `gender`, `bio`, `wechat_openid`, `last_login_at`) VALUES (202, 'wx_3d63e8ea', '', '恒星', 'assets/images/avatar-6.svg', '木吉他', 0, 'user', 1, '2026-12-10 08:14:24', '地球', '男', '', 'wx_demo_904', '2026-12-11 07:17:50');
+INSERT INTO `zjh_user` (`id`, `account`, `password_hash`, `nickname`, `avatar`, `instrument`, `minutes`, `role`, `status`, `created_at`, `location`, `gender`, `bio`, `wechat_openid`, `last_login_at`) VALUES (156, '904', 'scrypt$a8601a9b238966bd596e6e9053cfc166$b659e101c077682c66386a62522908db414eddb9dbf5fd47f0c34087e6fe5406', '恒星', 'assets/images/avatar-6.svg', '木吉他', 1260, 'admin', 1, '2026-12-07 06:01:06', '地球', '男', '课程演示账号（张敬恒 24001010904）', 'wx_demo_904', '2026-12-11 08:08:51');
 
 -- ------------------------------------------------------------
 -- 表 zjh_song
@@ -190,21 +180,16 @@ CREATE TABLE `zjh_auth_token` (
   KEY `idx_token_user` (`user_id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci COMMENT='登录令牌表';
 
-INSERT INTO `zjh_auth_token` (`token`, `user_id`, `expires_at`, `created_at`) VALUES ('080446591fa633308ebb62cc5e6a489d07051f4251db279eb2ad612d8708f7a1', 155, '2026-12-17 06:17:24', '2026-12-10 06:17:24');
-INSERT INTO `zjh_auth_token` (`token`, `user_id`, `expires_at`, `created_at`) VALUES ('1247e8e79168a4e083459b60436efaff9643337ec2846dcbed0169bf4da7a337', 156, '2026-12-17 06:01:15', '2026-12-10 06:01:15');
-INSERT INTO `zjh_auth_token` (`token`, `user_id`, `expires_at`, `created_at`) VALUES ('14bf888031f3d69bff096da22150a3859864941d5075da21359b062bfe3f2f60', 155, '2026-12-17 06:41:56', '2026-12-10 06:41:56');
-INSERT INTO `zjh_auth_token` (`token`, `user_id`, `expires_at`, `created_at`) VALUES ('3ec8841376cd976c5994f3109f71528b39af8fd2385006bd7683b0a81d808412', 155, '2026-12-17 06:37:14', '2026-12-10 06:37:14');
-INSERT INTO `zjh_auth_token` (`token`, `user_id`, `expires_at`, `created_at`) VALUES ('410ed0eeb08db01f7f1f5bced8ccd2e11f5b7f4d14c82b744f8131641785b46d', 155, '2026-12-17 06:36:42', '2026-12-10 06:36:42');
-INSERT INTO `zjh_auth_token` (`token`, `user_id`, `expires_at`, `created_at`) VALUES ('58928e6e8477b69da716d1f7a57b160c994bebf7f97fee0c20b24e4b99436e9d', 156, '2026-12-16 06:01:06', '2026-12-10 04:01:06');
-INSERT INTO `zjh_auth_token` (`token`, `user_id`, `expires_at`, `created_at`) VALUES ('6ac656df0702aff4b54f0153352f2de313cba92c5b3199c03f691567ef0c76af', 202, '2026-12-17 08:24:13', '2026-12-10 08:24:13');
-INSERT INTO `zjh_auth_token` (`token`, `user_id`, `expires_at`, `created_at`) VALUES ('6db4214d8cff82bfaa380b5a48a79cf2aabdc7c4f92638e86894345543981f27', 155, '2026-12-17 08:13:14', '2026-12-10 08:13:14');
-INSERT INTO `zjh_auth_token` (`token`, `user_id`, `expires_at`, `created_at`) VALUES ('acfce2db6fb55335b5cabf45e3e79bb8c78137ba5a5c28998db839e7342f366a', 155, '2026-12-17 06:14:21', '2026-12-10 06:14:21');
-INSERT INTO `zjh_auth_token` (`token`, `user_id`, `expires_at`, `created_at`) VALUES ('cf47aed1cc54a1e1e34e1cf9238f7d297746839c7330c8d09e4eeba3705cb793', 155, '2026-12-17 06:37:25', '2026-12-10 06:37:25');
-INSERT INTO `zjh_auth_token` (`token`, `user_id`, `expires_at`, `created_at`) VALUES ('db354b8575d889e012805018a5c6e601b356ee2f0d5d8e302323f5e47b6aa851', 155, '2026-12-18 06:10:32', '2026-12-11 06:10:32');
-INSERT INTO `zjh_auth_token` (`token`, `user_id`, `expires_at`, `created_at`) VALUES ('e599b7b341c7683fe1f230ba6fc77847483d96c07f5a90860f84b15d93a08c2a', 155, '2026-12-17 06:36:49', '2026-12-10 06:36:49');
-INSERT INTO `zjh_auth_token` (`token`, `user_id`, `expires_at`, `created_at`) VALUES ('e5a2fb906e97377fa4bff8f8205de43de31f5439beb64eae3fe9d7c3c4aa0eb2', 155, '2026-12-18 06:10:24', '2026-12-11 06:10:24');
-INSERT INTO `zjh_auth_token` (`token`, `user_id`, `expires_at`, `created_at`) VALUES ('eeed1c9928d490f9605d6bdb4875d1d3cc6c570392cf5f2effba09104a3cf45e', 155, '2026-12-17 06:16:59', '2026-12-10 06:16:59');
-INSERT INTO `zjh_auth_token` (`token`, `user_id`, `expires_at`, `created_at`) VALUES ('fa9b483ed60ddd132d5e0668a16e0448956ba6e9d4c1a9cd609b44105bdd1e93', 156, '2026-12-16 06:01:06', '2026-12-09 04:01:06');
+INSERT INTO `zjh_auth_token` (`token`, `user_id`, `expires_at`, `created_at`) VALUES ('06cdff751398c9b3c6d3802818f113d3a7fca9e8007b023cb8d81b6da79a76db', 156, '2026-12-18 08:02:38', '2026-12-11 08:02:38');
+INSERT INTO `zjh_auth_token` (`token`, `user_id`, `expires_at`, `created_at`) VALUES ('146be845a7db5a7d0ff2af3d2d808e6a18ea3e395670a857086a931b900dee50', 156, '2026-12-18 08:01:57', '2026-12-11 08:01:57');
+INSERT INTO `zjh_auth_token` (`token`, `user_id`, `expires_at`, `created_at`) VALUES ('2c917411c11f9f0233589ac080bf86538e27f4a285c6f3e1a4eb59f56660d995', 156, '2026-12-18 07:59:47', '2026-12-11 07:59:47');
+INSERT INTO `zjh_auth_token` (`token`, `user_id`, `expires_at`, `created_at`) VALUES ('58928e6e8477b69da716d1f7a57b160c994bebf7f97fee0c20b24e4b99436e9d', 156, '2026-12-17 08:01:19', '2026-12-11 06:01:19');
+INSERT INTO `zjh_auth_token` (`token`, `user_id`, `expires_at`, `created_at`) VALUES ('90dd900ffd38313fc7cc382bfcbe54900f0abb47e1a2ccee04f9bbb4d5dda263', 156, '2026-12-18 08:01:22', '2026-12-11 08:01:22');
+INSERT INTO `zjh_auth_token` (`token`, `user_id`, `expires_at`, `created_at`) VALUES ('9a498ffc1910442ddd47f1bd894fcf2f33a38a87863014a472f75872e8404391', 156, '2026-12-18 08:01:27', '2026-12-11 08:01:27');
+INSERT INTO `zjh_auth_token` (`token`, `user_id`, `expires_at`, `created_at`) VALUES ('a19c8b09dfc4d01b1c2d351c699a3ef2ea5ff370f437bb3af9cae2161fa47b02', 156, '2026-12-18 08:08:51', '2026-12-11 08:08:51');
+INSERT INTO `zjh_auth_token` (`token`, `user_id`, `expires_at`, `created_at`) VALUES ('b09a63972bf655eb9bb20a4b86e7939762cd81b84c5bf22655c5071d8d09a73d', 156, '2026-12-18 08:04:33', '2026-12-11 08:04:33');
+INSERT INTO `zjh_auth_token` (`token`, `user_id`, `expires_at`, `created_at`) VALUES ('c4ecff7e01fc67e3e65aaa471e70406902e7b1c1760bb8489c40d3682f5923ec', 156, '2026-12-18 07:59:53', '2026-12-11 07:59:53');
+INSERT INTO `zjh_auth_token` (`token`, `user_id`, `expires_at`, `created_at`) VALUES ('fa9b483ed60ddd132d5e0668a16e0448956ba6e9d4c1a9cd609b44105bdd1e93', 156, '2026-12-17 08:01:19', '2026-12-10 06:01:19');
 
 -- ------------------------------------------------------------
 -- 表 zjh_verify_code
@@ -221,9 +206,10 @@ CREATE TABLE `zjh_verify_code` (
   PRIMARY KEY (`id`),
   KEY `idx_code_account` (`account`,`scene`),
   KEY `idx_code_expire` (`expires_at`)
-) ENGINE=InnoDB AUTO_INCREMENT=7 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci COMMENT='验证码表';
+) ENGINE=InnoDB AUTO_INCREMENT=10 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci COMMENT='验证码表';
 
--- zjh_verify_code：暂无数据
+INSERT INTO `zjh_verify_code` (`id`, `account`, `code`, `scene`, `expires_at`, `used`, `created_at`) VALUES (8, '904', '308469', 'login', '2026-12-11 08:09:26', 0, '2026-12-11 08:04:26');
+INSERT INTO `zjh_verify_code` (`id`, `account`, `code`, `scene`, `expires_at`, `used`, `created_at`) VALUES (9, '904', '633274', 'login', '2026-12-11 08:13:51', 1, '2026-12-11 08:08:51');
 
 -- ------------------------------------------------------------
 -- 表 zjh_ai_session
@@ -626,4 +612,4 @@ INSERT INTO `zjh_ai_platform` (`id`, `code`, `name`, `base_url`, `model`, `env_k
 
 SET FOREIGN_KEY_CHECKS = 1;
 
--- 导出完成：14 张表，352 行数据
+-- 导出完成：14 张表，339 行数据

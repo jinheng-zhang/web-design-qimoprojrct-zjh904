@@ -46,7 +46,7 @@ async function create(req, res, next) {
     const nickname = text(req.body.nickname, 60);
     if (!nickname) { return fail(res, 400, 4005, '昵称不能为空'); }
 
-    const password = text(req.body.password, 32) || 'zjh123456';
+    const password = text(req.body.password, 32) || '123456';
     if (password.length < 6) { return fail(res, 400, 4006, '密码至少 6 位'); }
 
     if (await userModel.findByAccount(account)) { return fail(res, 409, 4090, '该账号已存在'); }

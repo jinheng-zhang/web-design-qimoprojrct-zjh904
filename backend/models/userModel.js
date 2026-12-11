@@ -18,6 +18,7 @@ function toAdminItem(row) {
     avatar: row.avatar,
     instrument: row.instrument,
     minutes: row.minutes,
+    role: row.role,
     status: row.status,
     createdAt: row.created_at
   };
@@ -58,9 +59,9 @@ async function findBrief(account) {
   return rows.length ? rows[0] : null;
 }
 
-/* 后台列表：只列普通用户，按累计练琴时长排序 */
+/* 后台列表：列出全部账号（含管理员），按累计练琴时长排序 */
 async function listAdmin(keyword, pager) {
-  const where = ["role = 'user'"];
+  const where = ['1 = 1'];
   const params = [];
 
   if (keyword) {
@@ -78,10 +79,10 @@ async function listAdmin(keyword, pager) {
   return { rows: rows.map(toAdminItem), total: totalRows[0].cnt };
 }
 
-/* 后台统计用：普通用户的账号数与禁用数、累计练琴分钟 */
+/* 后台统计用：账号总数与禁用数、累计练琴分钟 */
 async function statsOfUsers() {
   const rows = await db.query(
-    "SELECT COUNT(*) AS total, SUM(status = 0) AS disabled, SUM(minutes) AS minutes FROM zjh_user WHERE role = 'user'"
+    'SELECT COUNT(*) AS total, SUM(status = 0) AS disabled, SUM(minutes) AS minutes FROM zjh_user'
   );
   return rows[0];
 }
@@ -90,7 +91,7 @@ async function statsOfUsers() {
 async function recentRegistrations() {
   return db.query(
     "SELECT DATE_FORMAT(created_at, '%m-%d') AS label, COUNT(*) AS value FROM zjh_user " +
-    "WHERE role = 'user' AND created_at >= DATE_SUB(CURDATE(), INTERVAL 6 DAY) " +
+    'WHERE created_at >= DATE_SUB(CURDATE(), INTERVAL 6 DAY) ' +
     'GROUP BY label ORDER BY label ASC'
   );
 }

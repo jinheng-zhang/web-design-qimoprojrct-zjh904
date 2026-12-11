@@ -349,19 +349,27 @@
     var q = state.users;
     var disabled = online ? '' : ' disabled';
     yoopu.$('#zhangjingheng_admin_users').innerHTML = q.list.length ? q.list.map(function (user) {
+      /* 管理员账号受保护：后台只能看，不可禁用/删除，编辑请在前台资料页进行 */
+      var isAdmin = user.role === 'admin';
+      var ops = isAdmin
+        ? '<button disabled title="管理员账号受保护">编辑</button>' +
+          '<button disabled title="管理员账号受保护">禁用</button>' +
+          '<button class="zj_danger" disabled title="管理员账号受保护">删除</button>'
+        : '<button data-user-action="edit" data-id="' + user.id + '"' + disabled + '>编辑</button>' +
+          '<button data-user-action="toggle" data-id="' + user.id + '"' + disabled + '>' +
+          (user.status === 1 ? '禁用' : '启用') + '</button>' +
+          '<button class="zj_danger" data-user-action="delete" data-id="' + user.id + '"' + disabled + '>删除</button>';
+
       return '<div class="zhangjingheng_admin_trow zj_cols_user">' +
         '<div class="zhangjingheng_admin_trow_name">' +
         '<img class="zhangjingheng_admin_avatar" src="' + esc(user.avatar) + '" alt="' + esc(user.nickname) + '头像">' +
-        '<div><b>' + esc(user.nickname) + '</b><small>' + esc(user.account) + ' · ID ' + user.id + '</small></div></div>' +
+        '<div><b>' + esc(user.nickname) + '</b>' +
+        (isAdmin ? '<i class="zj_admin_tag">管理员</i>' : '') +
+        '<small>' + esc(user.account) + ' · ID ' + user.id + '</small></div></div>' +
         '<span>' + esc(user.instrument) + '</span>' +
         '<span>' + yoopu.formatMinutes(user.minutes) + '</span>' +
         '<span>' + statusBadge(user.status, '正常', '已禁用') + '</span>' +
-        '<div class="zhangjingheng_admin_ops">' +
-        '<button data-user-action="edit" data-id="' + user.id + '"' + disabled + '>编辑</button>' +
-        '<button data-user-action="toggle" data-id="' + user.id + '"' + disabled + '>' +
-        (user.status === 1 ? '禁用' : '启用') + '</button>' +
-        '<button class="zj_danger" data-user-action="delete" data-id="' + user.id + '"' + disabled + '>删除</button>' +
-        '</div></div>';
+        '<div class="zhangjingheng_admin_ops">' + ops + '</div></div>';
     }).join('') : emptyRow('zj_cols_user', '没有匹配的用户');
     yoopu.$('#zjh_user_total').textContent = '共 ' + q.total + ' 人';
 
@@ -725,7 +733,7 @@
         })) +
         fieldText('instrument', '主修乐器', row ? row.instrument : '木吉他') +
         fieldText('minutes', '累计练琴（分钟）', row ? row.minutes : 0, { type: 'number' }) +
-        fieldText('password', row ? '重置密码（留空不改）' : '初始密码（留空为 zjh123456）', '', {
+        fieldText('password', row ? '重置密码（留空不改）' : '初始密码（留空为 123456）', '', {
           type: 'password', placeholder: '至少 6 位'
         }) +
         fieldPick('status', '状态', row ? row.status : 1, STATUS_PAIRS);

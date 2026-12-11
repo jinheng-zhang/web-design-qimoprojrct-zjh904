@@ -62,42 +62,25 @@ async function seedSongs(conn) {
 
 /* ============================================================
  * 功能名称：导入用户
- * 作用：练琴榜 8 位琴友 + 管理员 + 演示账号写入 zjh_user
- * 关键实现思路：练琴榜用户没有密码（不可登录），仅作为后台用户数据；
- *              管理员与演示账号使用 scrypt 哈希，注册时间按天错开，
- *              使后台「近 7 日新增用户」折线图有真实数据
+ * 作用：写入唯一的课程演示账号 904 / 123456（管理员）
+ * 关键实现思路：全站只保留一个可登录账号，前台、后台、微信、验证码登录
+ *              都进入它；wechat_openid 预先绑定，微信一键登录不再新建账号
  * ============================================================ */
 async function seedUsers(conn) {
-  const ranking = readJSON('ranking.json');
-  const rows = [];
-
-  ranking.practiceUsers.forEach(function (u) {
-    rows.push([
-      'practice_' + String(u.rank).padStart(2, '0'),
-      '', u.name, u.avatar || '', u.instrument || '木吉他', u.minutes || 0,
-      '地球', '保密', '', 'user', 1,
-      new Date(Date.now() - u.rank * 86400000)
-    ]);
-  });
-
-  rows.push([
-    'admin', auth.hashPassword('zjh@904'), '有谱么管理员',
-    'assets/images/avatar-6.svg', '木吉他', 0, '地球', '保密', '', 'admin', 1, new Date()
-  ]);
-  rows.push([
-    '24001010904', auth.hashPassword('zjh123456'), 'Hengx1ng',
-    'assets/images/avatar-6.svg', '木吉他', 1260, '地球', '男', '每天练一点，慢慢来。', 'user', 1,
-    new Date(Date.now() - 3 * 86400000)
-  ]);
+  const rows = [[
+    '904', auth.hashPassword('123456'), '恒星',
+    'assets/images/avatar-6.svg', '木吉他', 1260, '地球', '男',
+    '课程演示账号（张敬恒 24001010904）', 'admin', 1, 'wx_demo_904', new Date()
+  ]];
 
   const [result] = await conn.query(
     'INSERT IGNORE INTO zjh_user ' +
-    '(account, password_hash, nickname, avatar, instrument, minutes, location, gender, bio, role, status, created_at) VALUES ?',
+    '(account, password_hash, nickname, avatar, instrument, minutes, location, gender, bio, role, status, wechat_openid, created_at) VALUES ?',
     [rows]
   );
 
   /* 演示数据：给主账号补两条历史设备令牌，让「当前登录」显示 3 台设备 */
-  const me = await conn.query('SELECT id FROM zjh_user WHERE account = ? LIMIT 1', ['24001010904']);
+  const me = await conn.query('SELECT id FROM zjh_user WHERE account = ? LIMIT 1', ['904']);
   if (me[0].length) {
     const userId = me[0][0].id;
     await conn.query(

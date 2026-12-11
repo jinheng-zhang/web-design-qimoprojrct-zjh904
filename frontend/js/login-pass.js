@@ -21,7 +21,7 @@
   function isPhone(v) { return /^1[3-9]\d{9}$/.test(v); }
   function isEmail(v) { return /^[\w.-]+@[\w.-]+\.\w+$/.test(v); }
   /* 账号兼容学号与自定义账号：6–30 位字母、数字、下划线 */
-  function isAccount(v) { return isPhone(v) || isEmail(v) || /^[A-Za-z0-9_.-]{6,30}$/.test(v); }
+  function isAccount(v) { return isPhone(v) || isEmail(v) || /^[A-Za-z0-9_.-]{3,60}$/.test(v); }
 
   function tip(message, type) {
     var el = $('#zhangjingheng_pass_tip');
@@ -49,9 +49,9 @@
     }
     markInvalid(accountInput, false);
 
-    if (passwordInput.value.length < 8) {
+    if (passwordInput.value.length < 6) {
       markInvalid(passwordInput, true);
-      tip('密码至少 8 位', 'error');
+      tip('密码至少 6 位', 'error');
       passwordInput.focus();
       return;
     }

@@ -35,6 +35,7 @@
 
   function isPhone(v) { return /^1[3-9]\d{9}$/.test(v); }
   function isEmail(v) { return /^[\w.-]+@[\w.-]+\.\w+$/.test(v); }
+  function isAccountName(v) { return /^[A-Za-z0-9_.-]{3,60}$/.test(v); }
 
   var input = $('#zhangjingheng_code');
   var next = $('#zhangjingheng_reg_btn');
@@ -183,7 +184,7 @@
   refresh();
 
   /* 进入即下发验证码（上一页已点过「下一步」，这里不再让用户多点一次） */
-  if (isPhone(account) || isEmail(account)) {
+  if (isPhone(account) || isEmail(account) || isAccountName(account)) {
     setTimeout(function () {
       sendCode();
       input.focus();
@@ -195,7 +196,7 @@
   yoopu.api.probe().then(function (online) {
     if (!online) {
       tip('静态预览：离线演示验证码固定为 123456', 'ok');
-    } else if (!isPhone(account) && !isEmail(account)) {
+    } else if (!isPhone(account) && !isEmail(account) && !isAccountName(account)) {
       tip('该账号格式无法接收验证码，请返回重新输入', 'error');
     }
   });
