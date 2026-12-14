@@ -3,7 +3,7 @@
  * 姓名：张敬恒 | 学号：24001010904 | 时间：2026-12-10 | 大模型：DeepSeek-V4.1-Flash
  * 数据接口：data/user.json
  * 功能：昵称/头像、乐器与黑夜模式切换（本地持久化）、通知红点、
- *       客服/关于等入口、退出登录、后台管理隐藏入口
+ *       客服/关于等入口、退出登录
  * ============================================================ */
 (function () {
   'use strict';
@@ -123,10 +123,7 @@
       });
     });
 
-    /* 后台管理隐藏入口：点击底部版本文字进入 */
-    yoopu.$('#zhangjingheng_mine_footer').addEventListener('click', function () {
-      location.href = 'admin.html';
-    });
+    /* 后台管理不再从 App 内进入：后台只走 login-pass.html 的账号密码登录 */
   }
 
   yoopu.fetchJSON('data/user.json').then(function (data) {

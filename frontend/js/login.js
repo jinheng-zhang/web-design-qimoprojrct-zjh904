@@ -10,9 +10,10 @@
 
   var $ = yoopu.$;
 
-  /* 已登录直接回首页（?force=1 可停留在登录页，便于截图演示） */
+  /* 已登录直接回首页（?force=1 可停留在登录页，便于截图演示）
+     移动端登录一律进 App 首页，后台只从「账号密码登录」进入 */
   if (yoopu.auth.isLogged() && location.search.indexOf('force=1') === -1) {
-    location.replace(yoopu.auth.isAdmin() ? 'admin.html' : 'index.html');
+    location.replace('index.html');
     return;
   }
 
@@ -47,7 +48,8 @@
         yoopu.store.set('lastWechatNick', data.user ? data.user.nickname : '恒星');
         tip('授权成功，正在进入有谱么…', 'ok');
         setTimeout(function () {
-          location.href = data.user && data.user.role === 'admin' ? 'admin.html' : 'index.html';
+          /* 微信登录固定进 App 首页，不再按角色跳后台 */
+          location.href = 'index.html';
         }, 600);
       })
       .catch(function (err) {

@@ -9,8 +9,9 @@
   var yoopu = window.yoopu;
   var $ = yoopu.$;
 
+  /* 已登录直接回 App 首页；后台只从账号密码登录（login-pass.html）进入 */
   if (yoopu.auth.isLogged() && location.search.indexOf('force=1') === -1) {
-    location.replace(yoopu.auth.isAdmin() ? 'admin.html' : 'index.html');
+    location.replace('index.html');
     return;
   }
 
@@ -138,7 +139,8 @@
       yoopu.toast(data.created ? '账号创建成功，已自动登录' : '登录成功，欢迎回来');
       tip(data.created ? '账号创建成功，正在进入…' : '登录成功，正在进入…', 'ok');
       setTimeout(function () {
-        location.href = data.user && data.user.role === 'admin' ? 'admin.html' : 'index.html';
+        /* 验证码登录固定进 App 首页 */
+        location.href = 'index.html';
       }, 700);
     }).catch(function (err) {
       busy = false;

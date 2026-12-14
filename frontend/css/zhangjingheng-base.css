@@ -24,7 +24,7 @@
 html { font-size: 16px; }
 body {
   font-family: -apple-system, "PingFang SC", "HarmonyOS Sans SC", "Microsoft YaHei", sans-serif;
-  background: #d7dae0;
+  background: #e9ecf1;
   color: var(--zj-ink);
   line-height: 1.6;
 }
@@ -41,7 +41,9 @@ ul, ol { list-style: none; }
 .zj_ic_fill { fill: currentColor; stroke: none; }
 
 /* ============================================================
- * 手机外壳：桌面端呈现为手机，移动端自动全屏
+ * 页面主体：单列居中，等同「移动端网页」
+ * 说明：桌面端不再模拟手机机身（无边框、无圆角、无阴影），
+ *       与网页版表现一致；移动端自动满屏
  * ============================================================ */
 .zhangjingheng_phone {
   position: relative;
@@ -58,20 +60,16 @@ ul, ol { list-style: none; }
   body {
     display: flex;
     justify-content: center;
-    align-items: center;
+    align-items: stretch;
     min-height: 100vh;
-    padding: 28px 0;
-    background: radial-gradient(circle at 30% 20%, #3d444c, #23262b 70%);
+    background: #e9ecf1;
   }
   .zhangjingheng_phone {
-    height: min(858px, calc(100vh - 56px));
-    min-height: 0;
-    border-radius: 46px;
-    box-shadow: 0 0 0 12px #17140f, 0 0 0 14px #453f37, 0 36px 70px rgba(0, 0, 0, 0.45);
+    height: 100vh;
   }
 }
 
-/* ---------- 状态栏 ---------- */
+/* ---------- 状态栏（真机模拟样式，已隐藏，仅留作对照） ---------- */
 .zhangjingheng_statusbar {
   height: 46px;
   display: flex;
@@ -108,6 +106,10 @@ ul, ol { list-style: none; }
 .zhangjingheng_dynamic_island img { width: 20px; height: 20px; border-radius: 50%; display: block; }
 .zhangjingheng_island_dot { width: 11px; height: 11px; border-radius: 50%; background: #34c759; display: block; }
 
+/* ---------- 网页版：不显示状态栏与 Home 指示条（结构保留，便于回退） ---------- */
+.zhangjingheng_statusbar,
+.zhangjingheng_homebar { display: none; }
+
 /* ---------- 页面滚动容器（隐藏滚动条，保持 App 观感） ---------- */
 .zhangjingheng_page { flex: 1; overflow-y: auto; overflow-x: hidden; position: relative; scrollbar-width: none; -ms-overflow-style: none; }
 .zhangjingheng_page::-webkit-scrollbar { width: 0; height: 0; }
@@ -118,7 +120,7 @@ ul, ol { list-style: none; }
   position: relative;
   background: var(--zj-card);
   border-top: 1px solid var(--zj-line);
-  padding: 7px 6px 0;
+  padding: 7px 6px calc(9px + env(safe-area-inset-bottom));
   z-index: 20;
 }
 .zhangjingheng_tabbar_items { display: flex; }

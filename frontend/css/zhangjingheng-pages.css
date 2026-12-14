@@ -936,7 +936,7 @@
 /* 返回箭头：浮在背景上，不占布局 */
 .zhangjingheng_auth_back {
   position: absolute;
-  top: 52px;
+  top: 10px;
   left: 10px;
   width: 44px;
   height: 44px;

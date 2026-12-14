@@ -1,0 +1,1753 @@
+{
+  "info": {
+    "name": "有谱么接口回归 · 24001010904（张敬恒）",
+    "description": "共 51 个请求，覆盖 7 个模块：健康检查与登录、前台内容、后台管理、AI 能力、知识库、AI 会话、收尾清理。\n\n【怎么用】\n1. Apifox → 导入数据 → Postman → 选择本 JSON。\n2. 无需配置环境：所有 URL 已写死为 http://localhost:8904，不依赖前置 URL 与 baseUrl 变量。\n3. 直接「运行」整个集合（自动化测试），或按编号顺序逐个发送。\n4. 必须先跑「密码登录（写 token）」，它会自动写入 token 与 userId；后台管理分组依赖它。\n5. 「发送验证码」会按时间戳生成唯一手机号，并自动完成建号、权限反例、结尾注销，不污染数据库。\n\n【超时设置】AI 能力分组会真实调用大模型：普通对话 2–15 秒，多角色对比 10–30 秒。\n请在 Apifox「设置 → 请求超时」调到 60 秒，否则会误报失败。\n\n【预期结果】全部请求应为 200 通过；带「反例」字样的请求断言的本身就是 401 / 403 / 404 / 400，属于正常通过。",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "01 健康检查与登录",
+      "item": [
+        {
+          "name": "健康检查",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "http://localhost:8904/api/health",
+            "description": "确认后端与数据库都在线。db 必须为 connected。"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "const j = pm.response.json();",
+                  "pm.test('业务码为 0', () => pm.expect(j.code).to.eql(0));",
+                  "pm.test('服务名正确', () => pm.expect(j.data.service).to.eql('youpume-llm-backend'));",
+                  "pm.test('数据库已连接', () => pm.expect(j.data.db).to.eql('connected'));",
+                  "pm.test('返回模型名', () => pm.expect(j.data.model).to.be.a('string'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "密码登录（写 token）",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "http://localhost:8904/api/auth/login",
+            "description": "演示账号 904 / 123456，管理员。成功后自动把 token 写入变量，后续带鉴权的接口都靠它。",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"account\": \"904\",\n  \"password\": \"123456\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "const j = pm.response.json();",
+                  "pm.test('业务码为 0', () => pm.expect(j.code).to.eql(0));",
+                  "pm.test('返回 token', () => pm.expect(j.data.token).to.be.a('string').and.not.empty);",
+                  "pm.test('角色为管理员', () => pm.expect(j.data.user.role).to.eql('admin'));",
+                  "function setVar(k, v) {",
+                  "  try { pm.environment.set(k, v); } catch (e) {}",
+                  "  try { pm.variables.set(k, v); } catch (e) {}",
+                  "  try { pm.globals.set(k, v); } catch (e) {}",
+                  "}",
+                  "setVar('token', j.data.token);",
+                  "console.log('已写入 token：' + String(j.data.token).slice(0, 12));",
+                  "function setVar(k, v) {",
+                  "  try { pm.environment.set(k, v); } catch (e) {}",
+                  "  try { pm.variables.set(k, v); } catch (e) {}",
+                  "  try { pm.globals.set(k, v); } catch (e) {}",
+                  "}",
+                  "setVar('userId', j.data.user.id);",
+                  "console.log('已写入 userId：' + String(j.data.user.id).slice(0, 12));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "当前登录人",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": "http://localhost:8904/api/auth/me",
+            "description": ""
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "const j = pm.response.json();",
+                  "pm.test('业务码为 0', () => pm.expect(j.code).to.eql(0));",
+                  "pm.test('账号为 904', () => pm.expect(j.data.account).to.eql('904'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "无 token 访问（401 反例）",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "http://localhost:8904/api/auth/me",
+            "description": "不带 Authorization 头，验证鉴权拦截。"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 401', () => pm.response.to.have.status(401));",
+                  "const j = pm.response.json();",
+                  "pm.test('业务码为 4010', () => pm.expect(j.code).to.eql(4010));",
+                  "pm.test('提示文案含「登录已失效」', () => pm.expect(j.message).to.include('登录已失效'));",
+                  "pm.test('data 为空', () => pm.expect(j.data).to.be.null);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "账号是否已注册",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "http://localhost:8904/api/auth/exists",
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"account\": \"904\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "const j = pm.response.json();",
+                  "pm.test('业务码为 0', () => pm.expect(j.code).to.eql(0));",
+                  "pm.test('exists 为 true', () => pm.expect(j.data.exists).to.eql(true));",
+                  "pm.test('返回昵称', () => pm.expect(j.data.nickname).to.be.a('string'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "账号格式非法（400 反例）",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "http://localhost:8904/api/auth/exists",
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"account\": \"a\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 400', () => pm.response.to.have.status(400));",
+                  "const j = pm.response.json();",
+                  "pm.test('业务码为 4001', () => pm.expect(j.code).to.eql(4001));",
+                  "pm.test('提示文案含「请输入正确的手机号或邮箱」', () => pm.expect(j.message).to.include('请输入正确的手机号或邮箱'));",
+                  "pm.test('data 为空', () => pm.expect(j.data).to.be.null);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "发送验证码（自动生成测试账号）",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "http://localhost:8904/api/auth/send-code",
+            "description": "前置脚本按当前时间戳生成唯一的 139 开头手机号，避免 60 秒冷却与账号重复。",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"account\": \"{{testAccount}}\",\n  \"scene\": \"register\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "function setVar(k, v) {",
+                  "  try { pm.environment.set(k, v); } catch (e) {}",
+                  "  try { pm.variables.set(k, v); } catch (e) {}",
+                  "  try { pm.globals.set(k, v); } catch (e) {}",
+                  "}",
+                  "setVar('testAccount', '139' + String(Date.now()).slice(-8));",
+                  "console.log('本次测试账号：' + String(Date.now()));"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "const j = pm.response.json();",
+                  "pm.test('业务码为 0', () => pm.expect(j.code).to.eql(0));",
+                  "pm.test('验证码为 6 位数字', () => pm.expect(j.data.code).to.match(/^\\d{6}$/));",
+                  "pm.test('演示环境直接返回', () => pm.expect(j.data.mock).to.eql(true));",
+                  "function setVar(k, v) {",
+                  "  try { pm.environment.set(k, v); } catch (e) {}",
+                  "  try { pm.variables.set(k, v); } catch (e) {}",
+                  "  try { pm.globals.set(k, v); } catch (e) {}",
+                  "}",
+                  "setVar('code', j.data.code);",
+                  "console.log('已写入 code：' + String(j.data.code).slice(0, 12));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "验证码登录（写 userToken）",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "http://localhost:8904/api/auth/login-code",
+            "description": "未注册账号会自动建号，created 为 true。token 写入 userToken，不覆盖管理员 token，供后面的权限反例与收尾注销使用。",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"account\": \"{{testAccount}}\",\n  \"code\": \"{{code}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "const j = pm.response.json();",
+                  "pm.test('业务码为 0', () => pm.expect(j.code).to.eql(0));",
+                  "pm.test('返回 userToken', () => pm.expect(j.data.token).to.be.a('string').and.not.empty);",
+                  "pm.test('自动建号', () => pm.expect(j.data.created).to.eql(true));",
+                  "function setVar(k, v) {",
+                  "  try { pm.environment.set(k, v); } catch (e) {}",
+                  "  try { pm.variables.set(k, v); } catch (e) {}",
+                  "  try { pm.globals.set(k, v); } catch (e) {}",
+                  "}",
+                  "setVar('userToken', j.data.token);",
+                  "console.log('已写入 userToken：' + String(j.data.token).slice(0, 12));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "微信一键登录（模拟授权）",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "http://localhost:8904/api/auth/wechat",
+            "description": "固定 openid 复用演示账号，不新建用户。",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"openid\": \"wx_demo_904\",\n  \"nickname\": \"恒星\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "const j = pm.response.json();",
+                  "pm.test('业务码为 0', () => pm.expect(j.code).to.eql(0));",
+                  "pm.test('复用 904', () => pm.expect(j.data.user.account).to.eql('904'));",
+                  "pm.test('标记为模拟授权', () => pm.expect(j.data.mock).to.eql(true));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "我的资料",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": "http://localhost:8904/api/me/profile",
+            "description": ""
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "const j = pm.response.json();",
+                  "pm.test('业务码为 0', () => pm.expect(j.code).to.eql(0));",
+                  "pm.test('含设备数', () => pm.expect(j.data.deviceCount).to.be.a('number'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "修改我的资料",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": "http://localhost:8904/api/me/profile",
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nickname\": \"恒星\",\n  \"location\": \"地球\",\n  \"bio\": \"练琴第 100 天\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "const j = pm.response.json();",
+                  "pm.test('业务码为 0', () => pm.expect(j.code).to.eql(0));",
+                  "pm.test('资料已保存', () => pm.expect(j.data.nickname).to.eql('恒星'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "登录设备列表",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": "http://localhost:8904/api/me/devices",
+            "description": ""
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "const j = pm.response.json();",
+                  "pm.test('业务码为 0', () => pm.expect(j.code).to.eql(0));",
+                  "pm.test('设备数 ≥ 1', () => pm.expect(j.data.count).to.be.at.least(1));",
+                  "pm.test('含当前设备标记', () => pm.expect(j.data.list.some(function (d) { return d.current; })).to.eql(true));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "02 前台内容",
+      "item": [
+        {
+          "name": "曲谱列表（分页）",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "http://localhost:8904/api/songs?page=1&pageSize=3",
+            "description": ""
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "const j = pm.response.json();",
+                  "pm.test('业务码为 0', () => pm.expect(j.code).to.eql(0));",
+                  "pm.test('有数据', () => pm.expect(j.data.songs.length).to.be.at.least(1));",
+                  "pm.test('每页不超过 3 条', () => pm.expect(j.data.songs.length).to.be.at.most(3));",
+                  "pm.test('含热门搜索词', () => pm.expect(j.data.hotSearch).to.be.an('array'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "曲谱详情（晴天）",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "http://localhost:8904/api/songs/1",
+            "description": ""
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "const j = pm.response.json();",
+                  "pm.test('业务码为 0', () => pm.expect(j.code).to.eql(0));",
+                  "pm.test('曲名为晴天', () => pm.expect(j.data.name).to.eql('晴天'));",
+                  "pm.test('调性为 G', () => pm.expect(j.data.key).to.eql('G'));",
+                  "pm.test('含和弦段落', () => pm.expect(j.data.sections).to.be.an('array'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "曲谱不存在（404 反例）",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "http://localhost:8904/api/songs/9999",
+            "description": ""
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 404', () => pm.response.to.have.status(404));",
+                  "const j = pm.response.json();",
+                  "pm.test('业务码为 4041', () => pm.expect(j.code).to.eql(4041));",
+                  "pm.test('提示文案含「曲谱不存在」', () => pm.expect(j.message).to.include('曲谱不存在'));",
+                  "pm.test('data 为空', () => pm.expect(j.data).to.be.null);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "搜索（关键词）",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "http://localhost:8904/api/search?kw=%E6%99%B4%E5%A4%A9",
+            "description": "关键词：晴天"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "const j = pm.response.json();",
+                  "pm.test('业务码为 0', () => pm.expect(j.code).to.eql(0));",
+                  "pm.test('命中结果', () => pm.expect(j.data.total).to.be.at.least(1));",
+                  "pm.test('回显关键词', () => pm.expect(j.data.keyword).to.eql('晴天'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "搜索无关键词（400 反例）",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "http://localhost:8904/api/search",
+            "description": ""
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 400', () => pm.response.to.have.status(400));",
+                  "const j = pm.response.json();",
+                  "pm.test('业务码为 4001', () => pm.expect(j.code).to.eql(4001));",
+                  "pm.test('提示文案含「请输入搜索关键词」', () => pm.expect(j.message).to.include('请输入搜索关键词'));",
+                  "pm.test('data 为空', () => pm.expect(j.data).to.be.null);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "曲谱分类",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "http://localhost:8904/api/categories",
+            "description": ""
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "const j = pm.response.json();",
+                  "pm.test('业务码为 0', () => pm.expect(j.code).to.eql(0));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "人气榜单",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "http://localhost:8904/api/ranking",
+            "description": ""
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "const j = pm.response.json();",
+                  "pm.test('业务码为 0', () => pm.expect(j.code).to.eql(0));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "动态列表",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "http://localhost:8904/api/posts",
+            "description": ""
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "const j = pm.response.json();",
+                  "pm.test('业务码为 0', () => pm.expect(j.code).to.eql(0));",
+                  "pm.test('返回数组', () => pm.expect(j.data.posts).to.be.an('array'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "动态不存在（404 反例）",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "http://localhost:8904/api/posts/99999",
+            "description": ""
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 404', () => pm.response.to.have.status(404));",
+                  "const j = pm.response.json();",
+                  "pm.test('业务码为 4044', () => pm.expect(j.code).to.eql(4044));",
+                  "pm.test('提示文案含「动态不存在」', () => pm.expect(j.message).to.include('动态不存在'));",
+                  "pm.test('data 为空', () => pm.expect(j.data).to.be.null);"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "03 后台管理（需管理员 token）",
+      "item": [
+        {
+          "name": "仪表盘统计",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": "http://localhost:8904/api/admin/stats",
+            "description": ""
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "const j = pm.response.json();",
+                  "pm.test('业务码为 0', () => pm.expect(j.code).to.eql(0));",
+                  "pm.test('含卡片数据', () => pm.expect(j.data.cards).to.be.an('object'));",
+                  "pm.test('含图表数据', () => pm.expect(j.data.charts).to.be.an('object'));",
+                  "pm.test('曲谱数 ≥ 1', () => pm.expect(j.data.cards.songs).to.be.at.least(1));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "后台曲谱列表",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": "http://localhost:8904/api/admin/songs?pageSize=5&status=1",
+            "description": ""
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "const j = pm.response.json();",
+                  "pm.test('业务码为 0', () => pm.expect(j.code).to.eql(0));",
+                  "pm.test('含分页字段', () => pm.expect(j.data).to.include.keys('total', 'page', 'pageSize', 'totalPages'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "新增曲谱（写 newSongId）",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": "http://localhost:8904/api/admin/songs",
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Apifox 测试曲\",\n  \"artist\": \"测试歌手\",\n  \"album\": \"测试专辑\",\n  \"types\": \"弹唱 / 指弹\",\n  \"key\": \"G\",\n  \"tempo\": 90,\n  \"difficulty\": 2,\n  \"status\": 1\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "const j = pm.response.json();",
+                  "pm.test('业务码为 0', () => pm.expect(j.code).to.eql(0));",
+                  "pm.test('返回新 id', () => pm.expect(j.data.id).to.be.a('number'));",
+                  "function setVar(k, v) {",
+                  "  try { pm.environment.set(k, v); } catch (e) {}",
+                  "  try { pm.variables.set(k, v); } catch (e) {}",
+                  "  try { pm.globals.set(k, v); } catch (e) {}",
+                  "}",
+                  "setVar('newSongId', j.data.id);",
+                  "console.log('已写入 newSongId：' + String(j.data.id).slice(0, 12));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "编辑曲谱",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": "http://localhost:8904/api/admin/songs/{{newSongId}}",
+            "description": "注意：编辑接口会走曲名校验，body 必须带 name，只传 tempo 会返回 400/4005。",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Apifox 测试曲\",\n  \"tempo\": 100,\n  \"artist\": \"测试歌手（已改）\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "const j = pm.response.json();",
+                  "pm.test('业务码为 0', () => pm.expect(j.code).to.eql(0));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "编辑曲谱缺名称（400 反例）",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": "http://localhost:8904/api/admin/songs/{{newSongId}}",
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"tempo\": 120\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 400', () => pm.response.to.have.status(400));",
+                  "const j = pm.response.json();",
+                  "pm.test('业务码为 4005', () => pm.expect(j.code).to.eql(4005));",
+                  "pm.test('提示文案含「曲名不能为空」', () => pm.expect(j.message).to.include('曲名不能为空'));",
+                  "pm.test('data 为空', () => pm.expect(j.data).to.be.null);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "曲谱下架",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": "http://localhost:8904/api/admin/songs/{{newSongId}}/status",
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": 0\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "const j = pm.response.json();",
+                  "pm.test('业务码为 0', () => pm.expect(j.code).to.eql(0));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "删除曲谱（收尾）",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": "http://localhost:8904/api/admin/songs/{{newSongId}}",
+            "description": ""
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "const j = pm.response.json();",
+                  "pm.test('业务码为 0', () => pm.expect(j.code).to.eql(0));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "新增曲谱缺名称（400 反例）",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": "http://localhost:8904/api/admin/songs",
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"artist\": \"x\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 400', () => pm.response.to.have.status(400));",
+                  "const j = pm.response.json();",
+                  "pm.test('业务码为 4005', () => pm.expect(j.code).to.eql(4005));",
+                  "pm.test('提示文案含「曲名不能为空」', () => pm.expect(j.message).to.include('曲名不能为空'));",
+                  "pm.test('data 为空', () => pm.expect(j.data).to.be.null);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "拍速越界（400 反例）",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": "http://localhost:8904/api/admin/songs",
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"t\",\n  \"tempo\": 500\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 400', () => pm.response.to.have.status(400));",
+                  "const j = pm.response.json();",
+                  "pm.test('业务码为 4005', () => pm.expect(j.code).to.eql(4005));",
+                  "pm.test('提示文案含「拍速」', () => pm.expect(j.message).to.include('拍速'));",
+                  "pm.test('data 为空', () => pm.expect(j.data).to.be.null);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "后台用户列表",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": "http://localhost:8904/api/admin/users?pageSize=10",
+            "description": ""
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "const j = pm.response.json();",
+                  "pm.test('业务码为 0', () => pm.expect(j.code).to.eql(0));",
+                  "pm.test('至少 1 个用户', () => pm.expect(j.data.total).to.be.at.least(1));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "新增用户账号过短（400 反例）",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": "http://localhost:8904/api/admin/users",
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"account\": \"ab\",\n  \"nickname\": \"x\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 400', () => pm.response.to.have.status(400));",
+                  "const j = pm.response.json();",
+                  "pm.test('业务码为 4005', () => pm.expect(j.code).to.eql(4005));",
+                  "pm.test('提示文案含「账号需为」', () => pm.expect(j.message).to.include('账号需为'));",
+                  "pm.test('data 为空', () => pm.expect(j.data).to.be.null);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "谱豆数量为 0（400 反例）",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": "http://localhost:8904/api/admin/beans",
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"action\": \"测试\",\n  \"amount\": 0\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 400', () => pm.response.to.have.status(400));",
+                  "const j = pm.response.json();",
+                  "pm.test('业务码为 4006', () => pm.expect(j.code).to.eql(4006));",
+                  "pm.test('提示文案含「谱豆数量」', () => pm.expect(j.message).to.include('谱豆数量'));",
+                  "pm.test('data 为空', () => pm.expect(j.data).to.be.null);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "普通用户访问后台（403 反例）",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{userToken}}"
+              }
+            ],
+            "url": "http://localhost:8904/api/admin/stats",
+            "description": "用验证码登录得到的普通用户 token，验证 requireAdmin 拦截。"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 403', () => pm.response.to.have.status(403));",
+                  "const j = pm.response.json();",
+                  "pm.test('业务码为 4030', () => pm.expect(j.code).to.eql(4030));",
+                  "pm.test('提示文案含「仅管理员」', () => pm.expect(j.message).to.include('仅管理员'));",
+                  "pm.test('data 为空', () => pm.expect(j.data).to.be.null);"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "04 AI 能力（真实调用模型，耗时较长）",
+      "item": [
+        {
+          "name": "模型平台清单",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "http://localhost:8904/api/ai/platforms",
+            "description": ""
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "const j = pm.response.json();",
+                  "pm.test('业务码为 0', () => pm.expect(j.code).to.eql(0));",
+                  "pm.test('当前平台可用', () => pm.expect(j.data.current.ready).to.eql(true));",
+                  "pm.test('非 Mock 模式', () => pm.expect(j.data.current.mock).to.eql(false));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "对话空消息（业务码 4001 反例）",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "http://localhost:8904/api/ai/chat",
+            "description": "AI 类接口校验失败仍返回 HTTP 200，靠 code 判断。",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"message\": \"\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "const j = pm.response.json();",
+                  "pm.test('业务码为 4001', () => pm.expect(j.code).to.eql(4001));",
+                  "pm.test('提示文案含「消息内容不能为空」', () => pm.expect(j.message).to.include('消息内容不能为空'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "AI 对话",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "http://localhost:8904/api/ai/chat",
+            "description": "约 2–15 秒。",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"message\": \"用一句话说明G和弦怎么按\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "const j = pm.response.json();",
+                  "pm.test('业务码为 0', () => pm.expect(j.code).to.eql(0));",
+                  "pm.test('有回答', () => pm.expect(j.data.reply).to.be.a('string').and.not.empty);",
+                  "pm.test('返回模型名', () => pm.expect(j.data.model).to.be.a('string'));",
+                  "pm.test('token 用量 > 0', () => pm.expect(j.data.usage.tokens).to.be.above(0));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "RAG 知识库问答",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "http://localhost:8904/api/ai/rag",
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"question\": \"会员有哪些权益\",\n  \"topK\": 2\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "const j = pm.response.json();",
+                  "pm.test('业务码为 0', () => pm.expect(j.code).to.eql(0));",
+                  "pm.test('有回答', () => pm.expect(j.data.answer).to.be.a('string').and.not.empty);",
+                  "pm.test('带引用片段', () => pm.expect(j.data.citations).to.be.an('array'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "评论情感分析（结构化）",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "http://localhost:8904/api/ai/review",
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"text\": \"这个谱子标得很清楚，新手也能弹\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "const j = pm.response.json();",
+                  "pm.test('业务码为 0', () => pm.expect(j.code).to.eql(0));",
+                  "pm.test('返回结构化结果', () => pm.expect(j.data.result).to.be.an('object'));",
+                  "pm.test('情感为正向', () => pm.expect(j.data.result.sentiment).to.eql('positive'));",
+                  "pm.test('置信度 0–1', () => pm.expect(j.data.result.confidence).to.be.within(0, 1));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "情感分析历史记录",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "http://localhost:8904/api/ai/review/list?limit=2",
+            "description": ""
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "const j = pm.response.json();",
+                  "pm.test('业务码为 0', () => pm.expect(j.code).to.eql(0));",
+                  "pm.test('返回列表', () => pm.expect(j.data.list).to.be.an('array'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "多角色回答对比",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "http://localhost:8904/api/ai/compare",
+            "description": "并行调 3 次模型，约 10–30 秒。",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"question\": \"我想学指弹，先练什么？\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "const j = pm.response.json();",
+                  "pm.test('业务码为 0', () => pm.expect(j.code).to.eql(0));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "05 知识库 RAG",
+      "item": [
+        {
+          "name": "已入库文档列表",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "http://localhost:8904/api/knowledge/documents",
+            "description": ""
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "const j = pm.response.json();",
+                  "pm.test('业务码为 0', () => pm.expect(j.code).to.eql(0));",
+                  "pm.test('返回列表', () => pm.expect(j.data.list).to.be.an('array'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "检索测试（不调模型）",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "http://localhost:8904/api/knowledge/search",
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"query\": \"会员\",\n  \"topK\": 3\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "const j = pm.response.json();",
+                  "pm.test('业务码为 0', () => pm.expect(j.code).to.eql(0));",
+                  "pm.test('返回命中片段', () => pm.expect(j.data.list).to.be.an('array'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "检索词为空（业务码 4001 反例）",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "http://localhost:8904/api/knowledge/search",
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "const j = pm.response.json();",
+                  "pm.test('业务码为 4001', () => pm.expect(j.code).to.eql(4001));",
+                  "pm.test('提示文案含「检索词不能为空」', () => pm.expect(j.message).to.include('检索词不能为空'));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "06 AI 会话",
+      "item": [
+        {
+          "name": "新建会话（写 sessionId）",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "http://localhost:8904/api/session",
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Apifox 会话\",\n  \"scene\": \"chat\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "const j = pm.response.json();",
+                  "pm.test('业务码为 0', () => pm.expect(j.code).to.eql(0));",
+                  "pm.test('返回会话 id', () => pm.expect(j.data.id).to.be.a('number'));",
+                  "function setVar(k, v) {",
+                  "  try { pm.environment.set(k, v); } catch (e) {}",
+                  "  try { pm.variables.set(k, v); } catch (e) {}",
+                  "  try { pm.globals.set(k, v); } catch (e) {}",
+                  "}",
+                  "setVar('sessionId', j.data.id);",
+                  "console.log('已写入 sessionId：' + String(j.data.id).slice(0, 12));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "会话列表",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "http://localhost:8904/api/session",
+            "description": ""
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "const j = pm.response.json();",
+                  "pm.test('业务码为 0', () => pm.expect(j.code).to.eql(0));",
+                  "pm.test('返回列表', () => pm.expect(j.data.list).to.be.an('array'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "重命名会话",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "http://localhost:8904/api/session/{{sessionId}}",
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Apifox 会话（已改名）\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "const j = pm.response.json();",
+                  "pm.test('业务码为 0', () => pm.expect(j.code).to.eql(0));",
+                  "pm.test('标题已更新', () => pm.expect(j.data.title).to.eql('Apifox 会话（已改名）'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "回放会话消息",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "http://localhost:8904/api/session/{{sessionId}}/messages",
+            "description": ""
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "const j = pm.response.json();",
+                  "pm.test('业务码为 0', () => pm.expect(j.code).to.eql(0));",
+                  "pm.test('返回消息数组', () => pm.expect(j.data.list).to.be.an('array'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "触发历史压缩",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": "http://localhost:8904/api/session/{{sessionId}}/compress",
+            "description": ""
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "const j = pm.response.json();",
+                  "pm.test('业务码为 0', () => pm.expect(j.code).to.eql(0));",
+                  "pm.test('返回压缩条数', () => pm.expect(j.data.compressedCount).to.be.a('number'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "删除会话（收尾）",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": "http://localhost:8904/api/session/{{sessionId}}",
+            "description": ""
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "const j = pm.response.json();",
+                  "pm.test('业务码为 0', () => pm.expect(j.code).to.eql(0));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "07 收尾清理",
+      "item": [
+        {
+          "name": "注销验证码测试账号",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{userToken}}"
+              }
+            ],
+            "url": "http://localhost:8904/api/me",
+            "description": "用验证码登录生成的普通账号自助注销，保证测试后库里只剩 904，不影响报告里的统计数字。"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "const j = pm.response.json();",
+                  "pm.test('业务码为 0', () => pm.expect(j.code).to.eql(0));",
+                  "pm.test('账号已删除', () => pm.expect(j.message).to.include('删除'));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "token",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "userId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "userToken",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "newSongId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "sessionId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "testAccount",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "code",
+      "value": "",
+      "type": "string"
+    }
+  ]
+}

@@ -9,8 +9,9 @@
   var yoopu = window.yoopu;
   var $ = yoopu.$;
 
+  /* 已登录直接回 App 首页；后台只从账号密码登录（login-pass.html）进入 */
   if (yoopu.auth.isLogged() && location.search.indexOf('force=1') === -1) {
-    location.replace(yoopu.auth.isAdmin() ? 'admin.html' : 'index.html');
+    location.replace('index.html');
     return;
   }
 
