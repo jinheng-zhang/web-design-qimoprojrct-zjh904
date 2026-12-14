@@ -130,6 +130,15 @@
     'data/practice.json': 'practice'
   };
 
+  /* 详情接口配置：在线走 /api/{type}/{id}，离线回退同结构静态 JSON */
+  var DETAIL_SOURCES = {
+    songs: { url: 'data/songs.json', key: 'songs', label: '曲谱' },
+    posts: { url: 'data/community.json', key: 'posts', label: '动态' }
+  };
+
+  /* 统一超时：后端卡住时不再无限转圈，超时后按 5002 回退 */
+  var REQUEST_TIMEOUT = 12000;
+
   var apiProbePromise = null;
   var apiOnline = false;
 
@@ -154,7 +163,13 @@
     return apiProbePromise;
   }
 
-  /* 统一请求封装：自动附带令牌，非 0 业务码转为异常 */
+  /* ============================================================
+   * 统一请求封装
+   * 1) 自动附带 Bearer Token（auth:false 的公共接口不带）
+   * 2) 12 秒超时：超时中断请求并转成 code=5002 的错误，由调用方决定回退
+   * 3) 错误归一：HTTP 状态 + 业务 code + 文案全部挂在 Error 上
+   * 4) 请求与响应打印到控制台，便于报告取证
+   * ============================================================ */
   function apiRequest(path, options) {
     options = options || {};
     var headers = { Accept: 'application/json' };
@@ -163,14 +178,29 @@
       var saved = store.get('token', '');
       if (saved) { headers.Authorization = 'Bearer ' + saved; }
     }
-    return fetch('api/' + String(path).replace(/^\/+/, ''), {
-      method: options.method || 'GET',
+
+    var url = 'api/' + String(path).replace(/^\/+/, '');
+    var method = options.method || 'GET';
+    var timeout = options.timeout === 0 ? 0 : (options.timeout || REQUEST_TIMEOUT);
+    var controller = typeof AbortController === 'function' ? new AbortController() : null;
+    var timer = null;
+
+    if (controller && timeout > 0) {
+      timer = setTimeout(function () { controller.abort(); }, timeout);
+    }
+
+    console.log('[接口] → ' + method + ' /' + url);
+
+    return fetch(url, {
+      method: method,
       headers: headers,
-      body: options.body === undefined ? undefined : JSON.stringify(options.body)
+      body: options.body === undefined ? undefined : JSON.stringify(options.body),
+      signal: controller ? controller.signal : undefined
     }).then(function (res) {
       return res.json().catch(function () {
         throw new Error('接口返回不是 JSON（HTTP ' + res.status + '）');
       }).then(function (json) {
+        console.log('[接口] ← ' + res.status + ' /' + url, json);
         if (!res.ok || json.code !== 0) {
           var err = new Error(json.message || json.msg || ('接口请求失败：HTTP ' + res.status));
           err.code = json.code;
@@ -179,6 +209,23 @@
         }
         return json.data;
       });
+    }).catch(function (err) {
+      if (err && err.name === 'AbortError') {
+        var timeoutErr = new Error('接口超时（' + Math.round(timeout / 1000) + ' 秒）');
+        timeoutErr.code = 5002;
+        timeoutErr.status = 0;
+        timeoutErr.timeout = true;
+        console.error('[接口] 超时 /' + url);
+        throw timeoutErr;
+      }
+      console.error('[接口] 失败 /' + url + '：' + (err && err.message));
+      throw err;
+    }).then(function (data) {
+      if (timer) { clearTimeout(timer); }
+      return data;
+    }, function (err) {
+      if (timer) { clearTimeout(timer); }
+      throw err;
     });
   }
 
@@ -192,6 +239,46 @@
         console.warn('[接口回退] ' + route + '：' + err.message);
         return fetchFileJSON(url);
       });
+    });
+  }
+
+  /* ============================================================
+   * 详情统一入口（2026-12-14 新增）
+   * 作用：按 id 取单条数据，在线调用 /api/{type}/{id}，
+   *       离线或接口失败时从同结构静态 JSON 里筛出同一条
+   * 使用：yoopu.fetchDetail('songs', 3) / yoopu.fetchDetail('posts', 1)
+   * 约定：返回 Promise，成功给单条对象，失败给带 code 的 Error
+   * ============================================================ */
+  function detailFromFile(conf, id) {
+    return fetchFileJSON(conf.url).then(function (data) {
+      var list = (data && data[conf.key]) || [];
+      return list.filter(function (item) { return Number(item.id) === id; })[0] || null;
+    });
+  }
+
+  function fetchDetail(type, id) {
+    var conf = DETAIL_SOURCES[type];
+    var targetId = parseInt(id, 10) || 0;
+    var source = 'static';
+
+    if (!conf) { return Promise.reject(new Error('未配置的详情类型：' + type)); }
+    if (!targetId) { return Promise.reject(new Error(conf.label + '编号无效')); }
+
+    return probeAPI().then(function (online) {
+      if (!online) { return detailFromFile(conf, targetId); }
+      source = 'api';
+      return apiRequest(type + '/' + targetId, { auth: false }).catch(function (err) {
+        /* 404 表示确实没有这条数据，不再回退；其余异常（超时、5xx、断网）走静态兜底 */
+        if (err.status === 404) { throw err; }
+        console.warn('[详情回退] /api/' + type + '/' + targetId + '：' + err.message);
+        source = 'static';
+        return detailFromFile(conf, targetId);
+      });
+    }).then(function (item) {
+      if (!item) { throw new Error(conf.label + '不存在（id=' + targetId + '）'); }
+      console.log('[详情] ' + conf.label + ' #' + targetId + ' ← ' +
+        (source === 'api' ? '接口 /api/' + type + '/' + targetId : '静态 ' + conf.url));
+      return item;
     });
   }
 
@@ -661,6 +748,7 @@
   /* 暴露公共 API 给各页面脚本使用 */
   window.yoopu = {
     fetchJSON: fetchJSON,
+    fetchDetail: fetchDetail,
     toast: toast,
     store: store,
     $: $,
@@ -679,7 +767,8 @@
     api: {
       probe: probeAPI,
       isOnline: function () { return apiOnline; },
-      request: apiRequest
+      request: apiRequest,
+      detail: fetchDetail
     },
     auth: {
       login: login,

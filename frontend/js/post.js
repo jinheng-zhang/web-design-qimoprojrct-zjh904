@@ -1,7 +1,7 @@
 /* ============================================================
  * 有谱么 APP 一比一复刻 · 动态详情页脚本
- * 姓名：张敬恒  学号：24001010904  课程：高级网页设计 I  时间：2026-12-07
- * 数据接口：data/community.json
+ * 姓名：张敬恒  学号：24001010904  课程：高级网页设计 I  时间：2026-12-14
+ * 数据接口：GET /api/posts/:id（关联曲谱再调 GET /api/songs/:id；离线回退静态 JSON）
  * 功能：动态正文、评论列表、发表评论（本地追加）
  * ============================================================ */
 (function () {
@@ -12,6 +12,8 @@
   var localComments = [];
 
   function renderDetail(song) {
+    /* 接口字段兜底：作者与时间缺失时不出现 undefined 文案 */
+    var author = post.user || { name: '匿名谱友', avatar: 'assets/images/avatar-6.svg' };
     var songChip = '';
     if (song) {
       songChip = '<a class="zhangjingheng_post_song" href="song.html?id=' + song.id + '" style="margin:10px 0">' +
@@ -22,9 +24,9 @@
     yoopu.$('#zhangjingheng_post_detail').innerHTML =
       '<div class="zj_card">' +
       '<div class="zhangjingheng_post_head">' +
-      '<img src="' + post.user.avatar + '" alt="' + yoopu.escapeHTML(post.user.name) + '头像">' +
-      '<div><div class="zhangjingheng_post_name">' + yoopu.escapeHTML(post.user.name) + '</div>' +
-      '<div class="zhangjingheng_post_time">' + yoopu.escapeHTML(post.time) + '</div></div>' +
+      '<img src="' + author.avatar + '" alt="' + yoopu.escapeHTML(author.name) + '头像">' +
+      '<div><div class="zhangjingheng_post_name">' + yoopu.escapeHTML(author.name) + '</div>' +
+      '<div class="zhangjingheng_post_time">' + yoopu.escapeHTML(post.time || post.createdAt || '') + '</div></div>' +
       '<span class="zhangjingheng_post_topic">#' + yoopu.escapeHTML(post.topic) + '</span>' +
       '</div>' +
       '<p class="zhangjingheng_post_text">' + yoopu.escapeHTML(post.text) + '</p>' +
@@ -69,18 +71,21 @@
 
   var id = parseInt(new URLSearchParams(location.search).get('id'), 10) || 1;
 
-  Promise.all([
-    yoopu.fetchJSON('data/community.json'),
-    yoopu.fetchJSON('data/songs.json')
-  ]).then(function (results) {
-    post = results[0].posts.filter(function (p) { return p.id === id; })[0] || results[0].posts[0];
-    var song = results[1].songs.filter(function (s) { return s.id === post.songId; })[0];
-    renderDetail(song);
+  /* ============================================================
+   * 功能名称：加载动态详情
+   * 作用：调 /api/posts/:id 取单条动态，再用其中的 songId 调 /api/songs/:id
+   * 实现思路：两次详情接口串行（第二条依赖第一条的 songId），
+   *          关联曲谱取不到时只隐藏曲谱卡片，不影响正文与评论渲染
+   * ============================================================ */
+  yoopu.fetchDetail('posts', id).then(function (item) {
+    post = item;
+    return yoopu.fetchDetail('songs', post.songId || 1).then(renderDetail, function () { return null; });
+  }).then(function () {
     renderComments();
     bindComment();
   }).catch(function (err) {
-    console.error('接口加载失败', err);
+    console.error('动态详情加载失败', err);
     yoopu.$('#zhangjingheng_post_detail').innerHTML =
-      '<div class="zj_empty">' + yoopu.icon('zj-note') + '<p>数据加载失败，请通过本地服务器打开页面</p></div>';
+      '<div class="zj_empty">' + yoopu.icon('zj-note') + '<p>数据加载失败：' + yoopu.escapeHTML(err.message) + '</p></div>';
   });
 })();

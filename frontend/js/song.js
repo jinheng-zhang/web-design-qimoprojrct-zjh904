@@ -1,7 +1,7 @@
 /* ============================================================
  * 有谱么 APP 一比一复刻 · 曲谱详情页脚本（移动端谱面版）
- * 姓名：张敬恒  学号：24001010904  课程：高级网页设计 I  时间：2026-12-11
- * 数据接口：data/songs.json（按 id 查询单曲）
+ * 姓名：张敬恒  学号：24001010904  课程：高级网页设计 I  时间：2026-12-14
+ * 数据接口：GET /api/songs/:id（id 取自 location.search；离线回退 data/songs.json）
  * 核心功能：一键转调（和弦实时重算）/ 变调夹 / 拍速 / 名称显示（图示·名称·级数）
  *           段落切换 / 自动滚屏 / 收藏 / 练琴计时
  * ============================================================ */
@@ -453,10 +453,16 @@
     yoopu.$('#zhangjingheng_page').addEventListener('scroll', paintActiveSection);
   }
 
+  /* ============================================================
+   * 功能名称：加载曲谱详情
+   * 作用：从 URL 取 id，调用详情接口 /api/songs/:id 拿单条曲谱
+   * 实现思路：统一走 yoopu.fetchDetail，由接口层决定走接口还是静态 JSON；
+   *          成功后写入 state.song 并渲染谱面，失败给空状态提示
+   * ============================================================ */
   function loadSong() {
     var id = parseInt(new URLSearchParams(location.search).get('id'), 10) || 1;
-    yoopu.fetchJSON('data/songs.json').then(function (data) {
-      state.song = data.songs.filter(function (s) { return s.id === id; })[0] || data.songs[0];
+    yoopu.fetchDetail('songs', id).then(function (song) {
+      state.song = song;
       state.tempo = state.song.tempo;
       /* 记录最近浏览（收藏页「最近浏览」选项卡数据源） */
       var recent = yoopu.store.get('recentViews', []).filter(function (rid) { return rid !== state.song.id; });
@@ -467,9 +473,9 @@
       renderScore();
       startPracticeTimer();
     }).catch(function (err) {
-      console.error('songs 接口失败', err);
+      console.error('曲谱详情加载失败', err);
       yoopu.$('#zhangjingheng_score').innerHTML =
-        '<div class="zj_empty">' + yoopu.icon('zj-note') + '<p>曲谱加载失败，请通过本地服务器打开页面</p></div>';
+        '<div class="zj_empty">' + yoopu.icon('zj-note') + '<p>曲谱加载失败：' + yoopu.escapeHTML(err.message) + '</p></div>';
     });
   }
 
